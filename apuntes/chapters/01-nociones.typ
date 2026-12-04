@@ -150,7 +150,7 @@ También existen tipos de interés a "corto plazo", con los que los bancos se pr
 Esto también establece "restricciones".
 Los dos ejemplos más relevantes en nuestro contexto son:
 
-- LIBOR es el acrónimo del _London Interbank Offered Rate_. Es un tipo de préstamo a corto plazo entre bancos, sin garantías. Se calcula cada día laborable en 10 monedas y 15 periodos (desde 1 día hasta 1 año).
+- LIBOR es el acrónimo del _London Interbank Offered Rate_. Era un tipo de préstamo a corto plazo entre bancos, sin garantías, que llegó a calcularse cada día laborable en 10 monedas y 15 periodos (desde 1 día hasta 1 año). Tras los escándalos de manipulación, dejó de publicarse entre 2021 y 2024, y ha sido sustituido por tipos como el SOFR (dólar) o el SONIA (libra). Seguiremos usando el nombre LIBOR para referirnos genéricamente a un tipo interbancario de referencia.
 
 - El euríbor (del inglés euribor), acrónimo de _Euro Interbank Offered Rate_ es un índice de referencia publicado diariamente que indica el tipo de interés promedio al que un gran número de bancos europeos dicen concederse préstamos a corto plazo entre ellos para prestárselo a terceros —particulares y empresas—.
 
@@ -319,8 +319,8 @@ $
   "Euríbor" + "Diferencial".
 $
 El diferencial se pacta con el banco en la hipoteca, y el euríbor es anunciado periódicamente.
-En este caso, $r$ va cambiando. Es habitual que se revise cada 6 meses, utilizando como TIN anual el correspondiente #link("https://www.euribor-rates.eu/es/tipos-euribor-actualmente/4/euribor-valor-12-meses/")[«euríbor a 12 meses»].
-El capital amortizado cada mes no cambia, pero se pagan los intereses que correspondan.
+En este caso, $r$ va cambiando. Es habitual que se revise cada 6 meses o cada año, utilizando como TIN anual el correspondiente #link("https://www.euribor-rates.eu/es/tipos-euribor-actualmente/4/euribor-valor-12-meses/")[«euríbor a 12 meses»] más el diferencial.
+En cada revisión se recalcula la cuota $c$ con la fórmula anterior, tomando como $p_0$ el principal pendiente, como $N$ el número de meses restantes y como $r$ el nuevo tipo mensual.
 
 *Otros tipos de amortización:* Existen hipotecas con otros tipos de amortización como el alemán, pero no son muy relevantes en nuestro contexto.
 
@@ -332,8 +332,9 @@ Cuando se usa un valor en riesgo se expresa:
 ]
 Si supiésemos la distribución de los retornos, y esta fuese continua, definiríamos
 $
-  op("VaR") N"-días al" X% := v "tal que" PP lr(("ganancia en" N "días" <= v), size: #200%) = 1 - X/100.
+  op("VaR") N"-días al" X% := v "tal que" PP lr(("ganancia en" N "días" <= -v), size: #200%) = 1 - X/100.
 $
+Es decir, la pérdida supera $v$ solo con probabilidad $1 - X/100$.
 Por motivos que veremos más adelante, la ganancia/pérdida se suele modelizar con distribuciones normales independientes
 y por tanto se suele aproximar
 $
@@ -361,15 +362,16 @@ En el periodo de 10 días, la volatilidad es de $sqrt(10) dot 2% approx 6.3%$.
 Sobre esta cartera esto significa que $sigma = 200 thin 000$\$.
 Busquemos el VaR de 1 día al 99% de confianza
 $
-  0.01 = PP(10 dot Normal(0, sigma^2) < v) = PP(Normal(0, 1) < v / sigma).
+  0.01 = PP(Normal(0, sigma^2) < -v) = PP(Normal(0, 1) < -v / sigma).
 $
 con lo que, utilizando las tablas de la normal (o algún método más novedoso) $v/(sigma) = 2.326$ y deducimos que el VaR de un día resulta $v = 465 thin 300$\$.
 El VaR de 10 días es $sqrt(10) dot 465 thin 300 approx 1 thin 471 thin 300$\$.
 
 En resumen, supuesto un comportamiento normal de media nula
 $
-  "VaR" N"-días al" X% = sqrt(N) dot sigma_(1 "día") dot "erf"(1-X/100)
+  "VaR" N"-días al" X% = sqrt(N) dot sigma_(1 "día") dot Phi^(-1)(X/100),
 $
+donde $Phi$ es la función de distribución de una $Normal(0,1)$.
 
 
 ==== Ejemplo para varios activos
@@ -396,7 +398,7 @@ $
 $
 Esta matriz es simétrica. La matriz de covarianzas se puede escribir en términos de la matriz de correlaciones
 $
-  cov(X, X) = var(X)^trans
+  cov(X, X) = D_sigma
   underbrace(
     mat(
       1, corr(X_1, X_2), dots, corr(X_1, X_N);
@@ -406,7 +408,7 @@ $
     ),
     corr(X, X)
   )
-  var(X)
+  D_sigma
 $
-donde $var(X) = (var(X_1), dots.c, var(X_N))^trans$.
+donde $D_sigma = op("diag")(sigma_1, dots.c, sigma_N)$ es la matriz diagonal de desviaciones típicas, $sigma_i = sqrt(var(X_i))$.
 

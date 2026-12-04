@@ -37,14 +37,15 @@ Recordamos el teorema central del límite:
   $
     overline(Z)_n := 1/n sum_(k=1)^n Z_k
   $
-  convergen en distribución a una normal
+  satisfacen, en distribución,
   $
-    overline(Z)_n ->^d Normal(mu_Z, sigma_Z^2).
+    sqrt(n) (overline(Z)_n - mu_Z) ->^d Normal(0, sigma_Z^2).
   $
 ]
+Informalmente, $overline(Z)_n approx Normal(mu_Z, sigma_Z^2 \/ n)$ para $n$ grande.
 Equivalentemente, este teorema puede reescribirse como
 $
-  (overline(Z)_n - mu_Z)/(sigma_Z) ->^d Normal(0,1).
+  sqrt(n) (overline(Z)_n - mu_Z)/(sigma_Z) ->^d Normal(0,1).
 $
 Escalando, también deducimos el comportamiento de las sumas
 $
@@ -116,15 +117,16 @@ entonces
 $
   mu_xi := EE[xi] = 2p - 1.
 $
-Aplicando un razonamiento similar al anterior
+Si $p != 1/2$ está fijo, la suma reescalada no converge: su media es $floor(t n) mu_xi \/ sqrt(n) approx sqrt(n) mu_xi t -> plus.minus oo$.
+Para obtener un límite el sesgo debe ser pequeño: si $p = p_n$ con $sqrt(n) (2 p_n - 1) -> mu$, aplicando un razonamiento similar al anterior
 $
-  1 / sqrt(n)sum_(k=1)^( floor(t n) ) xi_k ->^d mu_xi t + W_t
+  1 / sqrt(n)sum_(k=1)^( floor(t n) ) xi_k ->^d mu t + W_t
 $
 donde $W_t$ es un movimiento browniano.
 
 #figure(
   image("../figures/random-walk-limit.pdf"),
-  caption: [Algunas muestras de paseos aleatorios reescalados $h X_(h^2 t)$. Nótese que $W_t^((n))$ son constantes a trozos.],
+  caption: [Algunas muestras de paseos aleatorios reescalados $h X_(t \/ h^2)$, es decir $W_t^((n))$ con $h = 1 \/ sqrt(n)$. Nótese que $W_t^((n))$ son constantes a trozos.],
 )
 
 == Cálculo de Itô
@@ -149,18 +151,19 @@ Ahora debemos construir estas integrales estocásticas.
 
 Como $X_t : Omega -> RR$ y $(Omega, cal(F), PP)$ es un espacio de probabilidad, daremos por conocida la integral de Lebesgue (o Bochner), que nos permite controlar la primera integral. Llamaremos
 $
-  LL^2(0,T) = { (X_t)_t | integral_0^T X_t^2 dif t < oo}
+  LL^2(0,T) = { (X_t)_t "no anticipativo" | EE[integral_0^T X_t^2 dif t] < oo},
 $
-Las funciones de este espacio pueden aproximarse en $LL^2$ por funciones constantes a trozos.
+donde no anticipativo quiere decir que $X_t$ solo depende de la información disponible hasta tiempo $t$ (es decir, de $W_s$ con $s <= t$).
+Los procesos de este espacio pueden aproximarse en $LL^2$ por procesos constantes a trozos.
 
 Construimos ahora la integral respecto del movimiento browniano.
-Recordamos que si $X_t$ es constante a trozos en $(t_i, t_(i+1))$ donde $t_N = T$, entonces sabemos que
+Recordamos que si $A_t$ es constante a trozos en $[t_i, t_(i+1))$ donde $0 = t_0 < t_1 < dots.c < t_N = T$, entonces sabemos que
 $
-  integral_0^T A_s dif s & = sum_(i=0)^N A_(t_i) (t_(i+1) - t_i).
+  integral_0^T A_s dif s & = sum_(i=0)^(N-1) A_(t_i) (t_(i+1) - t_i).
 $
 Definimos la integral de Itô
 $
-  integral_0^T A_s dif W_s & := sum_(i=0)^N A_(t_i) (W_(t_(i+1)) - W_(t_i)).
+  integral_0^T A_s dif W_s & := sum_(i=0)^(N-1) A_(t_i) (W_(t_(i+1)) - W_(t_i)).
 $
 Y esta construcción puede extenderse por continuidad a todo $LL^2(0,T)$.
 
@@ -173,7 +176,7 @@ Y esta construcción puede extenderse por continuidad a todo $LL^2(0,T)$.
 
 La elección del punto $A_(t_i)$ en la suma de Riemann es completamente intencional. También se puede construir la integral de Stratonovich
 $
-  integral_0^T A_s compose dif W_s & := sum_(i=0)^N (A_(t_(i+1)) + A_(t_i))/2 (W_(t_(i+1)) - W_(t_i)).
+  integral_0^T A_s compose dif W_s & := sum_(i=0)^(N-1) (A_(t_(i+1)) + A_(t_i))/2 (W_(t_(i+1)) - W_(t_i)).
 $
 Veremos que son distintas.
 
@@ -193,7 +196,7 @@ $
 De esta forma, obtenemos que asintóticamente $(W_(t + Delta t) - W_(t))^2 approx Delta t$ es una cantidad determinista.
 
 #exercise[][
-  Sean $a,b in RR$ y $G, H in LL^2(0,T)$. Demostrar rigurosamente que
+  Sean $G, H in LL^2(0,T)$. Demostrar rigurosamente que
 
   + $EE [(integral_0^T G_t dif W_t)^2] = EE[integral_0^T G_t^2 dif t]$
 
@@ -207,7 +210,7 @@ De esta forma, obtenemos que asintóticamente $(W_(t + Delta t) - W_(t))^2 appro
 
 Sea $X_t$ solución de @eq-Itodifferential y $u : [0,T] times RR -> RR$ regular. Queremos ver qué ecuación satisface $Y_t = u(t, X_t)$. Usando desarrollos de Taylor escribimos
 $
-  Y_(t + Delta t) &= Y_t + (partial u)/(partial t)(t, X_t) (Delta t) + (partial u)/(partial x) (X_(t + Delta t) - X_t) + 1/2 (partial^2 u)/(partial x^2) (X_(t + Delta t) - X_t)^2 + O((Delta t)^2)
+  Y_(t + Delta t) &= Y_t + (partial u)/(partial t)(t, X_t) (Delta t) + (partial u)/(partial x) (X_(t + Delta t) - X_t) + 1/2 (partial^2 u)/(partial x^2) (X_(t + Delta t) - X_t)^2 + O((Delta t)^(3/2))
 $
 Ahora escribimos
 $
@@ -328,6 +331,11 @@ Vamos a empezar esta sección con el siguiente resultado:
   $
     nu := lim_(Delta t -> 0) nu^((Delta t)) / (Delta t) quad "y" quad sigma := lim_(Delta t -> 0) sigma^((Delta t)) / sqrt(Delta t).
   $<eq-BlackScholes-condicionud2>
+  Supongamos además que la probabilidad de subida $p = p^((Delta t))$ satisface
+  $
+    theta := lim_(Delta t -> 0) (2 p^((Delta t)) - 1) / sqrt(Delta t) in RR
+  $
+  (por ejemplo, $p = 1\/2$ y $theta = 0$).
   Entonces se tiene que
   $S_t^((Delta t)) ->^d S_t$
   donde $S_t$ viene dada por @eq-BlackScholes-St-P y $W_t$ es un movimiento browniano.
@@ -352,8 +360,9 @@ Vamos a empezar esta sección con el siguiente resultado:
   Así
   $
     log S^((Delta t))_(n Delta t) & = log S_0 + n nu^((Delta t)) + sigma^((Delta t)) sum_(k=1)^(n)xi_k \
-                                  & ->^d log S_0 + underbrace((nu + 2p-1), kappa) t + sigma W_t,
+                                  & ->^d log S_0 + underbrace((nu + sigma theta), kappa) t + sigma W_t,
   $
+  porque $sigma^((Delta t)) sum_(k=1)^n xi_k approx sigma sqrt(Delta t) sum_(k=1)^(t \/ Delta t) xi_k$ es un paseo aleatorio reescalado con sesgo $2p^((Delta t)) - 1 approx theta sqrt(Delta t)$, que converge a $sigma (theta t + W_t)$.
   Es decir que $S_t$ es log-normal. No solo eso, sino que para cualquier $Delta t$
   $
     log S_(t + Delta t) - log S_t = kappa Delta t + sigma (W_(t+Delta t) - W_t).
@@ -493,22 +502,17 @@ En esta función $S_0, K, r, T$ son conocidos a la hora de hacer el contrato, pe
   Este valor es habitualmente conocido como _vega_ (que no es una letra griega) y se denota $nu$ (nu sí es una letra griega). En algunos contextos se utiliza el nombre kappa: $kappa$.
 ]
 
-Además, es fácil ver que
+Además, es fácil ver que cuando $sigma -> oo$ se tiene $d_1 -> oo$ y $d_2 -> -oo$, mientras que cuando $sigma -> 0$
 $
-  d_1 -> cases(
-    oo & "si" sigma -> oo,
-    oo & "si" sigma -> 0
-  )
-  #h(2cm)
-  d_2 -> cases(
-    -oo & "si" sigma -> oo,
-    oo & "si" sigma -> 0
+  d_1, d_2 -> cases(
+    +oo & "si" S_0 > K e^(-r T),
+    -oo & "si" S_0 < K e^(-r T),
   )
 $
-y, por tanto, se tiene
+(y $d_1, d_2 -> 0$ si $S_0 = K e^(-r T)$). Por tanto, se tiene
 $
   lim_(sigma -> oo) & "Call"_"BS" (sigma,S_0, K,r,T) = S_0 \
-   lim_(sigma -> 0) & "Call"_"BS" (sigma,S_0, K,r,T) = S_0 - K e^(-r T).
+   lim_(sigma -> 0) & "Call"_"BS" (sigma,S_0, K,r,T) = (S_0 - K e^(-r T))_+.
 $<eq-BlackScholes-call-limits-sigma>
 
 
@@ -516,7 +520,7 @@ A su inversa, cuando existe, se la conoce como _volatilidad implícita_
 $
   sigma_"BS" (C_0, S_0, K, r, T)
   := cases(
-    "si" C_0 in (S_0 - K e^(-r T), S_0),
+    "si" C_0 in ((S_0 - K e^(-r T))_+, S_0),
     "único valor" sigma in (0,oo) "tal que",
     "Call"_"BS" (sigma,S_0, K,r,T) =C_0.
   )
@@ -618,9 +622,9 @@ $
 $
 cuya solución es
 $
-  log S_t^((i)) = (mu^((i)) - (sigma^((i)))^2/2) t + sigma^((i)) W_t^((i))
+  log S_t^((i)) = log S_0^((i)) + (mu^((i)) - (sigma^((i)))^2/2) t + sigma^((i)) W_t^((i))
 $
-Dado que los activos son "independientes", estamos ante un movimiento browniano multidimensional $W_t = (W_t^((i)))$. Podemos pensar en medir
+Cada activo está dirigido por su propio movimiento browniano, de modo que estamos ante un movimiento browniano multidimensional $W_t = (W_t^((i)))$, cuyas componentes pueden estar correlacionadas. Podemos pensar en medir
 $
   corr(W_(t + h)^((i)) - W_t^((i)), W_(t+h)^((j)) - W_t^((j)))
   &= (EE[(W_(t + h)^((i)) - W_t^((i)))( W_(t+h)^((j)) - W_t^((j)))])/sqrt(var(W_(t+h)^((i)) - W_t^((i))) var(W_(t+h)^((j)) - W_t^((j))))
@@ -630,7 +634,7 @@ $
 Si seguimos una construcción como la de Cox-Ross-Rubinstein, llegaremos a que esta cantidad es constante en $h$, y la podemos llamar $rho^((i j))$.
 Para un browniano multidimensional asumimos que este valor es constante, y en términos de cálculo de Itô se denota
 $
-  dif W_t^((i)) dot.c dif W_t^((j)) := rho^((i j)).
+  dif W_t^((i)) dot.c dif W_t^((j)) := rho^((i j)) dif t.
 $
 Dado que
 $

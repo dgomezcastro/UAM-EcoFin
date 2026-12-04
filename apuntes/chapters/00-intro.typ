@@ -188,7 +188,7 @@ $
 )<fig:binomial>
 
 Esto nos permitirá hacer algunas observaciones interesantes y pasar al límite hacia un modelo más realista, donde $S_(t+Delta t)/S_t$ viene dada por una log-normal.
-Este es el modelo más sencillo que se remonta a Bachelier.
+La idea de modelizar los precios mediante procesos estocásticos se remonta a Bachelier (1900), que utilizó incrementos normales; el modelo log-normal, que es el que usaremos, se popularizó en los años sesenta (Osborne, Samuelson).
 
 #figure(
   image("../figures/lognormality.pdf", width: 75%),

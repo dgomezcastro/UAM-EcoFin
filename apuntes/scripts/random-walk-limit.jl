@@ -30,4 +30,4 @@ for (i, log2h) = enumerate(log2hs)
 end
 plot(p3)
 
-savefig("src/figures/random-walk-limit.pdf")
+savefig("apuntes/figures/random-walk-limit.pdf")

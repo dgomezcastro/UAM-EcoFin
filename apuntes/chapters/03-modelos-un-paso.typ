@@ -346,11 +346,13 @@ El motivo por el que se pide la equivalencia es
 #lemma[Valor esperado de una oportunidad de arbitraje][
   Si un derivado $H$ es una oportunidad de arbitraje y $QQ ~ PP$ entonces
   $
-    EE^QQ [H_T] > 0.
+    EE^QQ [H_T] >= 0,
   $
+  y si es del primer tipo ($H_0 <= 0$, $H_T >= 0$, $PP(H_T > 0) > 0$) entonces $EE^QQ [H_T] > 0$.
 ]<lem-binomial-esperanza-oportunidad-arbitraje>
 #proof[
-  Existe un elemento $omega_0 in Omega$ con $PP({omega_0}) > 0$ y $H_T (omega_0) > 0$. Dado que $QQ ~ PP$ entonces $QQ({omega_0}) > 0$.
+  En ambos tipos $H_T >= 0$, luego $EE^QQ [H_T] >= 0$.
+  En el primer tipo existe un elemento $omega_0 in Omega$ con $PP({omega_0}) > 0$ y $H_T (omega_0) > 0$. Dado que $QQ ~ PP$ entonces $QQ({omega_0}) > 0$.
   Así, dado que $H_T >= 0$ tenemos
   $
     EE^QQ [H_T] = sum_(omega in Omega) QQ({omega}) H_T (omega) >= QQ({omega_0}) H_T (omega_0) > 0. #qedhere
@@ -456,16 +458,16 @@ Veamos, por último, que este precio garantiza la ausencia de arbitraje.
   entonces el mercado ${S, B, H}$ es libre de arbitraje.
 ]<prop-binomial-esperanza-implica-noarbitraje>
 #proof[
-  Sea $hat(bold(theta))$ una cartera en el mercado ${S,B,H}$.
+  Sea $hat(bold(theta))$ una cartera en el mercado ${S,B,H}$ con valor $hat(V)_t$.
   Vamos a calcular el valor de la cartera descontada
   $
-    e^(-r T) EE^QQ [V^(hat(bold(theta)))_t]
-    &= hat(theta)^((1)) e^(-r T)EE^QQ [S_t] + hat(theta)^((2)) e^(-r T) EE^QQ [B_t] + hat(theta)^((3)) e^(-r T) EE^QQ [H_T]
+    e^(-r T) EE^QQ [hat(V)_T]
+    &= hat(theta)^((1)) e^(-r T)EE^QQ [S_T] + hat(theta)^((2)) e^(-r T) EE^QQ [B_T] + hat(theta)^((3)) e^(-r T) EE^QQ [H_T]
     \
     &= hat(theta)^((1)) S_0 + hat(theta)^((2)) + hat(theta)^((3)) H_0
-    = V_0,
+    = hat(V)_0.
   $
-  con lo que, recordando el @lem-binomial-esperanza-oportunidad-arbitraje, $hat(V)_t$ no puede ser una oportunidad de arbitraje.
+  Si $hat(V)$ fuese una oportunidad de arbitraje, por el @lem-binomial-esperanza-oportunidad-arbitraje tendríamos $hat(V)_0 > 0$ en el primer tipo (donde $hat(V)_0 <= 0$) o $hat(V)_0 >= 0$ en el segundo (donde $hat(V)_0 < 0$). En ambos casos llegamos a una contradicción, luego $hat(V)$ no puede ser una oportunidad de arbitraje.
 ]
 
 
@@ -576,13 +578,16 @@ que reescribimos como
 $
   q_d = (m - e^(r T) )/(m-d) + q_u (u-m)/(m-d).
 $
-Además debemos pedir que $q_i > 0$ con lo que basta pedir $q_u + q_d in (0,1)$. Cuando $q_u in (0,1)$ entonces $q_d in ((m - e^(r T) )/(m-d), (u - e^(r T) )/(m-d) )$. La pregunta es si este intervalo interseca $(0,1)$.
+Además debemos pedir que $q_u > 0$, $q_d > 0$ y $q_m = 1 - q_u - q_d > 0$. Sustituyendo la expresión de $q_d$:
+- $q_d > 0$ si y solo si $q_u > (e^(r T) - m)/(u - m)$;
+- $q_u + q_d < 1$ si y solo si $q_u (u - d) < e^(r T) - d$, es decir $q_u < (e^(r T) - d)/(u - d)$.
+Por tanto, las medidas de riesgo neutro equivalentes a $PP$ corresponden exactamente a
+$
+  max {0, (e^(r T) - m)/(u - m)} < q_u < (e^(r T) - d)/(u - d).
+$
+Este intervalo es no vacío bajo la condición de no arbitraje: $0 < (e^(r T) - d)/(u - d)$ porque $d < e^(r T)$, y $(e^(r T) - m)/(u - m) < (e^(r T) - d)/(u - d)$ equivale (desarrollando) a $e^(r T) (m - d) < u (m - d)$, es decir, a $e^(r T) < u$.
 
-Hay dos opciones:
-- Si $m >= e^(r T)$ entonces, si además tenemos la condición de no arbitraje $d < e^(r T)$ deducimos $(m-e^(r T))/(m-d) in [0,1)$ y existen soluciones.
-- Si $m <= e^(r T)$ entonces $(m - e^(r T) )/(m-d) <=0$, pero con la condición $u > e^(r T)$ deducimos que $(u - e^(r T) )/(m-d) > 0$ y, por tanto, hay soluciones.
-
-De hecho, la intersección es siempre un intervalo y, por tanto,
+Así, la intersección es siempre un intervalo abierto no vacío y, por tanto,
 #proposition[
   En el mercado de la @fig-trinomial, bajo la hipótesis @eq-binomial-condicion-no-arbitraje existen infinitas medidas de riesgo neutro.
 ]
@@ -608,9 +613,10 @@ Siguiendo el mismo razonamiento que en la @prop-binomial-esperanza-implica-noarb
   $
   Pero entonces calculando el valor esperado
   $
-    0 < e^(-r T) EE^QQ [hat(V)_T] &= hat(theta)^((1)) e^(-r T) EE^QQ [S_T] + hat(theta)^((2)) e^(-r T) EE^QQ [B_T] + hat(theta)^((3)) e^(-r T) EE^QQ [C_T] \
-    &= hat(theta)^((1)) S_0 + hat(theta)^((2)) + hat(theta)^((3)) C_0 = hat(V)_0 <= 0.
+    e^(-r T) EE^QQ [hat(V)_T] &= hat(theta)^((1)) e^(-r T) EE^QQ [S_T] + hat(theta)^((2)) e^(-r T) EE^QQ [B_T] + hat(theta)^((3)) e^(-r T) EE^QQ [C_T] \
+    &= hat(theta)^((1)) S_0 + hat(theta)^((2)) + hat(theta)^((3)) C_0 = hat(V)_0.
   $
+  Por el @lem-binomial-esperanza-oportunidad-arbitraje, si la oportunidad es del primer tipo el lado izquierdo es $> 0$, mientras que $hat(V)_0 <= 0$; y si es del segundo tipo el lado izquierdo es $>= 0$, mientras que $hat(V)_0 < 0$.
   Esto es una contradicción.
 ]
 Esto nos permite definir el conjunto de precios de no arbitraje
@@ -658,17 +664,17 @@ Así, existe una oportunidad de arbitraje si y solo si existe $bold(theta) in RR
 $
   lr((bold(S)_0 dot bold(theta) <= 0 & " y " D^trans bold(theta) gt.neq 0), size: #150%)
   "o"
-  lr((bold(S)_0 dot bold(theta) < 0 & " y " D^trans bold(theta) gt 0), size: #150%).
+  lr((bold(S)_0 dot bold(theta) < 0 & " y " D^trans bold(theta) >= 0), size: #150%).
 $
 Para estudiar las oportunidades de arbitraje miramos la imagen de la aplicación
 $
   A := { (-bold(S)_0 dot bold(theta), D^trans bold(theta) ): bold(theta) in RR^N}.
 $
-Este es un subespacio lineal de $RR^(N+1)$.
-Consideremos el cuadrante positivo $K := [0,+oo)^(N+1)$.
+Este es un subespacio lineal de $RR^(1+M)$.
+Consideremos el cuadrante positivo $K := [0,+oo)^(1+M)$.
 Se tiene que
 $
-  "existen oportunidades de arbitraje" <=> {bold(0)_(RR^(N+1))} subset.neq (A inter K)
+  "existen oportunidades de arbitraje" <=> {bold(0)_(RR^(1+M))} subset.neq (A inter K)
 $
 Introducimos el siguiente objeto:
 #definition[Vector de estado][
@@ -681,8 +687,9 @@ Introducimos el siguiente objeto:
 Consideremos $(alpha, bold(phi)) in A^perp$.
 Si tomamos cualquier $theta in RR^N$ esto significa $x=-bold(S)_0 dot bold(theta)$ y $bold(y) = D^trans bold(theta)$. Entonces, podemos escribir
 $
-  0 = alpha x + bold(phi) dot bold(y) = (- alpha bold(S)_0 + D^trans bold(phi)) dot bold(theta)
+  0 = alpha x + bold(phi) dot bold(y) = (- alpha bold(S)_0 + D bold(phi)) dot bold(theta)
 $
+para todo $bold(theta)$, es decir, $alpha bold(S)_0 = D bold(phi)$.
 La idea fundamental es que $(1, bold(psi)) in A^perp$.
 Nos permite probar este teorema.
 
@@ -704,15 +711,19 @@ Nos permite probar este teorema.
 
 #proof[
   Supongamos que existe un vector de estado $bold(psi)$. Entonces $(1, bold(psi)) in A^perp$.
-  Si $(x, bold(y)) in K inter A$ como todas las entradas son no negativas, si $x + bold(y) dot bold(psi) = 0$ entonces $x = 0, bold(y) = bold(0)$. Deducimos que
-  $K inter A = {bold(0)_(RR^(N+1))}.$
+  Si $(x, bold(y)) in K inter A$ entonces $x + bold(y) dot bold(psi) = 0$ y, como todas las entradas de $(x, bold(y))$ son no negativas y las de $bold(psi)$ positivas, $x = 0, bold(y) = bold(0)$. Deducimos que
+  $K inter A = {bold(0)_(RR^(1+M))}.$
   Por tanto, no hay oportunidades de arbitraje.
 
-  Por el contrario, supongamos que ${bold(0)_(RR^(N+1))}= K inter A$.
-  Sea $(alpha, bold(phi)) in A^perp$. Como $K$ es conexo tenemos que la función
-  $F(bold(z)) := (alpha, bold(phi)) dot bold(z)$
-  no cambia de signo en $K without {bold(0)_(RR^(N+1))}$. Supongamos, sin pérdida de generalidad, que $F(bold(z)) > 0$ en $K without {bold(0)_(RR^(N+1))}$.
-  Se tiene $alpha = F(bold(e)_1) > 0$ y $phi_k = F(bold(e)_(k+1)) > 0$. Tomamos
+  Por el contrario, supongamos que ${bold(0)_(RR^(1+M))}= K inter A$.
+  Consideremos el símplex $Delta := {bold(z) in K : z_1 + dots.c + z_(M+1) = 1}$, que es convexo, compacto y disjunto de $A$.
+  Por el teorema de separación de convexos (consecuencia del teorema de Hahn-Banach), existen $(alpha, bold(phi)) in RR^(1+M)$ y $c in RR$ tales que
+  $
+    (alpha, bold(phi)) dot bold(a) < c < (alpha, bold(phi)) dot bold(z) quad "para todo" bold(a) in A, bold(z) in Delta.
+  $
+  Como $A$ es un subespacio, la función lineal $bold(a) |-> (alpha, bold(phi)) dot bold(a)$ está acotada superiormente en $A$ solo si es idénticamente nula; luego $(alpha, bold(phi)) in A^perp$ y, tomando $bold(a) = bold(0)$, $c > 0$.
+  Sea $F(bold(z)) := (alpha, bold(phi)) dot bold(z)$.
+  Se tiene $alpha = F(bold(e)_1) > 0$ y $phi_k = F(bold(e)_(k+1)) > 0$, porque $bold(e)_j in Delta$. Tomamos
   $bold(psi) := bold(phi)/alpha.$
   Comprobamos que para cualquier $bold(theta) in RR^N$
   $
@@ -721,8 +732,8 @@ Nos permite probar este teorema.
   De modo que $bold(psi)$ es un vector de estado.
 ]
 
-La base de la prueba es que los conjuntos $K$ y $A$ pueden separarse por una función lineal, al estilo del teorema de Hahn-Banach.
-Una prueba usando este teorema puede verse en #cite(<etheridgeCourseFinancialCalculus>, supplement: "Teorema 1.5.2").
+La base de la prueba es que el subespacio $A$ y el símplex $Delta subset K$ pueden separarse por un hiperplano, al estilo del teorema de Hahn-Banach.
+Otra prueba usando este teorema puede verse en #cite(<etheridgeCourseFinancialCalculus>, supplement: "Teorema 1.5.2").
 
 #exercise[Escribir el modelo binomial y el modelo trinomial con $bold(S) = (S, B)$. Escribir la matriz $D$ en cada uno de los casos:
   + Estudiar la completitud del mercado usando el @thm-unperiodo-sistema-completitud.
@@ -745,7 +756,7 @@ $
 #exercise[Dados una medida libre de riesgo $QQ$ y un factor de descuento $psi_0$, construir un vector de estado.]
 
 Si existe este factor de descuento se puede construir el bono natural dado por $B_0 = 1$ y $B_T = 1/psi_0$.
-El precio descontado $tilde(bold(S)_t) = psi_0 bold(S)_t$ es una martingala respecto de $QQ$.
+El precio descontado $tilde(bold(S))_t = bold(S)_t \/ B_t$, es decir $tilde(bold(S))_0 = bold(S)_0$ y $tilde(bold(S))_T = psi_0 bold(S)_T$, es una martingala respecto de $QQ$.
 
 De manera similar a la @eq-binomial-measure-gives-prize, si $C$ es un derivado podemos dar un precio libre de arbitraje
 $
@@ -758,7 +769,7 @@ $<eq-Nestados-valoracion-riesgoneutro>
     exists bold(psi)
     <=>
     exists (QQ,psi_0)
-    => {S,B} "es libre de arbitraje donde " B_0 = 1, B_T = psi_0.
+    => {S,B} "es libre de arbitraje donde " B_0 = 1, B_T = 1 \/ psi_0.
   $
   La última implicación es sencilla.
 
@@ -772,7 +783,7 @@ $<eq-Nestados-valoracion-riesgoneutro>
     <=>
     (QQ, psi_0) "es único"
   $
-  En el resultado anterior se tiene también $arrow.l.double$ si $bold(psi)$ es único para todo $bold(S_0)$.
+  En el resultado anterior se tiene también $arrow.l.double$: si $op("rango")(D) < M$, existe $bold(k) in ker D$ no nulo, y $bold(psi) + epsilon bold(k)$ es otro vector de estado para $epsilon$ suficientemente pequeño.
 ]
 
 #exercise[

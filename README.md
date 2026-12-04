@@ -5,7 +5,7 @@
 
 ### [Descargar PDF de las notas](https://github.com/dgomezcastro/UAM-EcoFin/releases/latest/download/ecofin.pdf)
 
-Las notas del curso están creadas con `typst` y las fuentes del documento y las figuras se encuentran en la carpeta [src](src).
+Las notas del curso están creadas con `typst` y las fuentes del documento y las figuras se encuentran en la carpeta [apuntes](apuntes).
 
 ### Distribución horaria del curso
 

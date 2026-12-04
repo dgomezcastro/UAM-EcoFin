@@ -48,5 +48,5 @@ plot!(p, df.DATE, df.EURIBOR_12M,
 plot!(p, df.DATE, df.SPAIN_10Y, label="Spain 10Y Yield", linewidth=2)
 
 # Save to PDF in current working directory
-output_file = "src/figures/euribor-vs-bono.pdf"
+output_file = "apuntes/figures/euribor-vs-bono.pdf"
 savefig(p, output_file)

@@ -95,7 +95,7 @@ $<eq-bonocuponfijo>
     ),
     caption: "Tipos cero del Tesoro",
   )<table-interes-tiposzerotesoro>
-  Supongamos un bono cuyo principal es de $100$\$ con un cupón del 6% semestral (es decir $r_i = 6%$ y $T_i - T_(i-1) = 0.5$). Es decir, cada 6 meses recibimos un cupón de 3\$.
+  Supongamos un bono cuyo principal es de $100$\$ con un cupón del 6% anual pagado semestralmente (es decir $r_i = 6%$ y $T_i - T_(i-1) = 0.5$). Es decir, cada 6 meses recibimos un cupón de 3\$.
   El precio actual del bono es
   $
     p(t) & = underbrace(3, "primer cupón") underbrace(e^(-underbrace(0.050, "tipo") times underbrace(0.5, "6 meses")), "descontando") + 3 e^(-0.058 times 1.0) + 3 e^(-0.064 times 1.5)
@@ -107,7 +107,7 @@ $<eq-bonocuponfijo>
 
 El rendimiento de un bono es el tipo de descuento que da el mismo valor. Es decir, $y$ tal que
 $
-  p_"fijo" (t) = sum_(i=1)^n c_i e^(-y (T_i - t)).
+  p_"fijo" (t) = sum_(i=1)^n c_i e^(-y (T_i - t)) + K e^(-y (T_n - t)).
 $
 En el ejemplo
 $
@@ -177,7 +177,7 @@ Hay diferentes tipos de bonos en los que el tipo de interés no se fija cuando s
 
 
 #proposition(breakable: true)[Valor de un cupón LIBOR][
-  El cupón $i$-ésimo se fija a tiempo $T_i$ como
+  El cupón $i$-ésimo se fija a tiempo $T_(i-1)$ como
   $
     c_i = (T_i - T_(i-1)) L(T_(i-1), T_i) K
   $
@@ -189,7 +189,7 @@ Hay diferentes tipos de bonos en los que el tipo de interés no se fija cuando s
   $
 ]<lem-cupon-LIBOR>
 #proof[
-  Pongamos por ejemplo el caso del LIBOR. Entonces el cupón $i$-ésimo se fija a tiempo $T_i$ como
+  Pongamos por ejemplo el caso del LIBOR. Entonces el cupón $i$-ésimo se fija a tiempo $T_(i-1)$ como
   $
     c_i = (T_i - T_(i-1)) L(T_(i-1), T_i) K
   $
@@ -203,13 +203,13 @@ Hay diferentes tipos de bonos en los que el tipo de interés no se fija cuando s
   - A tiempo $T_(i-1)$ esto da 1\$.
   - Dedicamos este dólar a comprar bonos con vencimiento $T_i$, es decir obtenemos $1/p(T_(i-1), T_i)$.
   - A tiempo $T_i$ recibimos 1\$ por cada bono, es decir $1/p(T_(i-1), T_i)$\$.
-  Así, invirtiendo $p(t, T_i)$\$ a tiempo $t$ se obtienen $1/p(T_(i-1), T_i)$ \$ a tiempo $T_i$. Luego este es el valor de no arbitraje de la inversión.
+  Así, invirtiendo $p(t, T_(i-1))$\$ a tiempo $t$ se obtienen $1/p(T_(i-1), T_i)$ \$ a tiempo $T_i$. Luego este es el valor de no arbitraje de la inversión.
 ]
 Así deducimos que el valor a tiempo $t$ del bono con tipo variable LIBOR es
 $
   p_"var" (t) = p(t, T_n) + sum_(i=1)^n [p(t, T_(i-1)) - p(t, T_i)] = p(t, T_0).
 $<eq-bonolibor>
-Es decir $p_"var" (0) = 1$.
+En particular, si el bono se emite en $T_0 = 0$, entonces $p_"var" (0) = 1$.
 
 #exercise[][
   Deducir @eq-bonolibor directamente
@@ -245,7 +245,7 @@ El resultado contable se muestra en la @table-forward-arbitrage1. El resultado e
   table(
     columns: (auto, auto, auto),
     table.header([*Transacción*], [*Pago ahora (€) \ $t = 0$*], [*Pago a vencimiento (€) \ $t = T$*]),
-    [Comprar el contrato], [#text(fill: red)[0]], [$F_0 - S_T$ \ (positivo o negativo)],
+    [Vender el contrato], [#text(fill: red)[0]], [$F_0 - S_T$ \ (positivo o negativo)],
     [Comprar el activo], [$-$#text(fill: red)[$S_0$]], [$S_T$],
     [Pedir prestado], [+$S_0$], [$-$#text(fill: red)[$S_0 e^(r T)$]],
     table.hline(stroke: 3pt),
@@ -258,8 +258,8 @@ Por contra, si hubiese alguien dispuesto a hacer el contrato con $F_0 < S_0 e^(r
   table(
     columns: (auto, auto, auto),
     table.header([*Transacción*], [*Pago ahora (€) \ $t = 0$*], [*Pago a vencimiento (€) \ $t = T$*]),
-    [Vender el contrato], [#text(fill: black)[0]], [$-$#text(fill: red)[$(S_T - F_0)$]],
-    [Comprar el activo], [#text(fill: black)[$S_0$]], [$-$#text(fill: red)[$S_T$]],
+    [Comprar el contrato], [#text(fill: black)[0]], [$S_T - F_0$ \ (positivo o negativo)],
+    [Vender el activo \ en corto], [#text(fill: black)[$S_0$]], [$-$#text(fill: red)[$S_T$]],
     [Prestar \
       a un tercero],
     [$-$#text(fill: red)[$S_0$]],

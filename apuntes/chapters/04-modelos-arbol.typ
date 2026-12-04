@@ -92,7 +92,7 @@ Tomamos
 - $Omega = {0,1}^N$ donde $N Delta t = T$. Para $bold(omega) in Omega$ usaremos la notación $bold(omega) = (omega_(Delta t), omega_(2Delta t), dots.c , omega_T)$.
 - $cal(F) = 2^Omega$, la $sigma$-álgebra de puntos.
 - La medida de probabilidad es
-  $ PP(bold(omega)) := p^(a) (1-p)^(N-a) quad "donde" quad a := "número de unos en "bold(omega) = sum_(t=1)^N omega_t. $
+  $ PP(bold(omega)) := p^(a) (1-p)^(N-a) quad "donde" quad a := "número de unos en "bold(omega) = sum_(n=1)^N omega_(n Delta t). $
 
 #exercise[Comprobar que la medida $PP$ así construida es la única medida de probabilidad en $Omega$ tal que
   + $PP({bold(omega) in Omega : omega_t = 1}) = p$ y
@@ -101,7 +101,7 @@ Tomamos
 
 Tomamos $S_0$ determinista y
 $
-  S_t := R_t S_(t-1)
+  S_t := R_t S_(t-Delta t)
 $
 donde los retornos $R_t$ vienen dados por
 $
@@ -131,7 +131,7 @@ Una presentación introductoria de esta sección se puede encontrar en #cite(<et
   $
     H_t = h_t (S_0, dots.c, S_t)
   $
-  donde si $t = n Delta t$ entonces $h_t : RR^n -> RR$ y puede depender de los parámetros del modelo.
+  donde si $t = n Delta t$ entonces $h_t : RR^(n+1) -> RR$ y puede depender de los parámetros del modelo.
 ]
 En inglés se habla de _contingent claim_.
 
@@ -140,7 +140,7 @@ En inglés se habla de _contingent claim_.
   Las escribimos en un vector $bold(theta)$.
   Fijamos por convención $bold(theta)_0 = bold(theta)_(Delta t)$.
   Una cartera es un proceso estocástico $bold(theta)_t = (theta_t^((1)), dots.c, theta_t^((N)))$
-  definido para $t = 0, ..., T-Delta t$
+  definido para $t = Delta t, ..., T$
   adaptado a la información conocida, es decir tal que
   $
     bold(theta)_t = bold(F)_t (bold(S)_0, bold(S)_(Delta t), bold(S)_(2 Delta t), dots.c, bold(S)_(t-Delta t)).
@@ -166,14 +166,15 @@ $
 $<eq:arbol-autofinanciacion2>
 Desarrollando
 $
-  Delta V_t & = (Delta bold(theta)_t) dot bold(S)_(t) + bold(theta)_t dot Delta bold(S)_t
+  Delta V_t = bold(theta)_(t + Delta t) dot bold(S)_(t + Delta t) - bold(theta)_t dot bold(S)_t & = (Delta bold(theta)_t) dot bold(S)_(t) + bold(theta)_(t + Delta t) dot Delta bold(S)_t
 $
 obtenemos la formulación equivalente
 #definition[Cartera autofinanciada][
   Diremos que una cartera $bold(theta)_t$ es autofinanciada si satisface
   $
-    Delta V^(bold(theta))_t = bold(theta)_t dot Delta bold(S)_t " para todo " t = 0, ... , T - Delta t.
+    Delta V^(bold(theta))_t = bold(theta)_(t + Delta t) dot Delta bold(S)_t " para todo " t = 0, ... , T - Delta t.
   $<eq:arbol-autofinanciacion>
+  Nótese que $bold(theta)_(t + Delta t)$ es la cartera que se mantiene en $[t, t + Delta t]$.
 ]
 La idea de arbitraje sigue siendo que conseguiremos dinero sin poner nada de nuestra parte. Esto quiere decir no hacer inversión inicial, y no tener que hacer inversiones posteriores. De aquí que nuestra nueva definición incluya la autofinanciación.
 #definition[Oportunidad de arbitraje en el modelo discreto en tiempo][
@@ -199,40 +200,30 @@ La idea de arbitraje sigue siendo que conseguiremos dinero sin poner nada de nue
 Veamos ahora que dos derivados con el mismo valor final deben tener el mismo valor en todo tiempo.
 
 #theorem[Valoración por replicación][
-  Si $V_t$ y $H_t$ son dos derivados tales que $H_T = V_T != 0$, entonces $H_t = V_t$ para todo $t in [0,T]$ o el mercado ${S, B, H}$ admite arbitrajes.
+  Sea $V_t$ el valor de una cartera autofinanciada en el mercado ${S, B}$ y $H_t$ un derivado tales que $H_T = V_T$. Entonces $H_t = V_t$ para todo $t in [0,T]$ o el mercado ${S, B, H}$ admite arbitrajes.
 ]<thm-arbol-valor-replicacion>
 #proof[
-  Veamos que si $V_t != H_t$ para algún $t$ entonces el mercado admite una oportunidad de arbitraje.
-  Sea $t_0$ el último tiempo en el que $V_(t_0) != H_(t_0)$ con probabilidad positiva.
-  Por construcción $t_0 < T$.
-  En el mercado de derivados $(V_t, H_t)$ construimos una nueva cartera formada por $hat(theta)_t^((1))$ unidades de la cartera replicante, y $hat(theta)_t^((2))$ unidades del derivado donde
+  Veamos que si $V_t != H_t$ con probabilidad positiva para algún $t$ entonces el mercado admite una oportunidad de arbitraje.
+  Sea $t_0$ un tiempo en el que $V_(t_0) != H_(t_0)$ con probabilidad positiva.
+  Como $V_T = H_T$, se tiene $t_0 < T$.
+  Construimos una nueva cartera, en el mercado formado por la cartera replicante $V$, el derivado $H$ y el bono $B$, que no tiene nada hasta $t_0$ y desde $t_0$ hasta $T$ mantiene
   $
-    hat(theta)_t^((1)) & := cases(0 & "si" t<=t_0, -sign(V_(t_0) - H_(t_0))H_(t_0) & "si" t>=t_0+Delta t) \
-    hat(theta)_t^((2)) & := cases(0 & "si" t<=t_0, sign(V_(t_0) - H_(t_0))V_(t_0) & "si" t>=t_0+Delta t)
+    hat(theta)^((1)) := -sign(V_(t_0) - H_(t_0)) "unidades de" V, quad
+    hat(theta)^((2)) := sign(V_(t_0) - H_(t_0)) "unidades de" H, quad
+    hat(theta)^((3)) := abs(V_(t_0) - H_(t_0)) / B_(t_0) "unidades de" B,
   $
   donde $sign(0) = 0$.
-  Esta es una cartera admisible, porque mira solo al pasado.
+  Esta es una cartera admisible, porque solo usa la información conocida en $t_0$. Como $V$ es a su vez una cartera autofinanciada en ${S, B}$, es una cartera en el mercado ${S, B, H}$.
 
-  Comprobamos que es autofinanciada verificando @eq:arbol-autofinanciacion2.
-  Si $t != t_0$ entonces la condición es trivial porque $Delta theta_t = 0$.
-  Tenemos que $theta_(t_0) = 0$.
-  Por la elección de $t_0$ tenemos que $V_(t_0 + Delta t) = H_(t_0 + Delta t)$ de modo que
+  Es autofinanciada: hasta $t_0$ y después de $t_0$ las cantidades no cambian, y en $t_0$ la nueva cartera tiene coste
   $
-    Delta hat(theta)_(t_0)^((1)) dot V_(t_0) + Delta hat(theta)_(t_0)^((2)) dot H_(t_0) &= hat(theta)_(t_0+Delta t)^((1)) dot V_(t_0) + hat(theta)_(t_0 + Delta t )^((2)) dot H_(t_0)
-    \
-    &= -sign(V_(t_0) - H_(t_0)) V_(t_0) H_(t_0) + sign(V_(t_0) - H_(t_0))H_(t_0) V_(t_0)
-    \
-    &= 0.
+    -sign(V_(t_0) - H_(t_0)) V_(t_0) + sign(V_(t_0) - H_(t_0)) H_(t_0) + abs(V_(t_0) - H_(t_0)) = 0.
   $
-
-  Además, el valor de esta cartera resulta
+  Así, su valor es $hat(V)_t = 0$ para $t <= t_0$ y, a tiempo final,
   $
-    hat(V)_t := cases(
-      0 & "si" t in [0,t_0],
-      sign(V_(t_0) - H_(t_0))(V_(t_0) H_t - H_(t_0) V_t) & "si" t in [t_0 + Delta t,T]
-    )
+    hat(V)_T = sign(V_(t_0) - H_(t_0)) (H_T - V_T) + abs(V_(t_0) - H_(t_0)) e^(r (T - t_0)) = abs(V_(t_0) - H_(t_0)) e^(r (T - t_0)) >= 0.
   $
-  De este modo $V_0 = 0$, $V_T = |V_(t_0) - H_(t_0)| H_T >= 0$. Como $V_(t_0) != H_(t_0)$ entonces $V_T > 0$ con probabilidad positiva.
+  Como $V_(t_0) != H_(t_0)$ con probabilidad positiva, $hat(V)_T > 0$ con probabilidad positiva, y $hat(V)_0 = 0$. Es una oportunidad de arbitraje.
 ]
 
 == Medida libre de riesgo
@@ -307,15 +298,21 @@ Las carteras autofinanciadas son martingalas. Para evitar introducir ahora la no
   $
 ]
 #proof[
-  Multiplicando @eq:arbol-autofinanciacion2 por $e^(-r (t + Delta t))$ obtenemos la versión descontada
+  Multiplicando @eq:arbol-autofinanciacion2 por $e^(-r t)$ obtenemos la versión descontada
   $
-    (Delta bold(theta)_t) dot tilde(bold(S))_(t+Delta t) = 0.
+    (Delta bold(theta)_t) dot tilde(bold(S))_t = 0.
   $
-  Así, desarrollamos la resta
+  Así, desarrollamos la resta como antes
   $
-    Delta tilde(V_t) & = bold(theta)_t dot Delta tilde(bold(S))_t.
+    Delta tilde(V_t) = (Delta bold(theta)_t) dot tilde(bold(S))_t + bold(theta)_(t + Delta t) dot Delta tilde(bold(S))_t = bold(theta)_(t + Delta t) dot Delta tilde(bold(S))_t.
   $
-  Aplicando @eq-arbol-martingala con $s = 0$ deducimos que $EE^QQ [tilde(S)_t] = S_0$ y, por tanto, $EE^QQ [tilde(V)_(t + Delta t)] = EE^QQ [tilde(V)_t]$. Inductivamente deducimos el resultado.
+  La cartera $bold(theta)_(t + Delta t)$ es aleatoria, pero solo depende de $S_0, dots.c, S_t$. Bajo $QQ$ el salto en $[t, t + Delta t]$ es independiente de $S_0, dots.c, S_t$, así que, condicionando a estos valores y usando @eq-arbol-medida-libre-de-riesgo,
+  $
+    EE^QQ [bold(theta)_(t + Delta t) dot Delta tilde(bold(S))_t]
+    = EE^QQ lr([bold(theta)_(t + Delta t) dot EE^QQ [Delta tilde(bold(S))_t | S_0, dots.c, S_t]], size: #150%)
+    = 0.
+  $
+  Por tanto, $EE^QQ [tilde(V)_(t + Delta t)] = EE^QQ [tilde(V)_t]$. Inductivamente deducimos el resultado.
 ]
 
 
@@ -350,7 +347,7 @@ De manera similar al caso de un periodo, las opciones _call_ europeas se pueden 
   $<eq-arbol-call>
   donde $T = N Delta t$ y, si $u^N S_0 > K$ entonces definimos
   $
-                  a & := ceil((log K/S_0 - N log d)/(log u - log d)) \
+                  a & := max {0, ceil((log K/S_0 - N log d)/(log u - log d))} \
                   q & := (e^(r Delta t) - d)/(u-d) \
                 rho & := e^(-r Delta t) u q \
     op("B")(a; N,p) & := sum_(j=a)^N binom(N, j) p^j (1-p)^(N-j)
@@ -518,7 +515,7 @@ Una vez tenemos la construcción rigurosa, señalamos que la condición de "util
 
 Para facilitar la analogía al caso continuo, también podemos escribir
 $
-  cal(F)_t = {S_s^(-1) (B) : B in cal(B), s in [0,t] inter NN_(Delta t)}
+  cal(F)_t = sigma({S_s^(-1) (B) : B in cal(B), s in [0,t] inter NN_(Delta t)})
 $
 donde $NN_(Delta t) := {0, Delta t, 2 Delta t, dots.c}$.
 // Si $A in cal(F)_t$ entonces
