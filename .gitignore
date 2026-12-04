@@ -6,3 +6,5 @@ Manifest.toml
 .vscode/settings.json
 
 !.vscode/ltex.dictionary.es.txt
+diapositivas/fuentes/
+diapositivas/*.pdf

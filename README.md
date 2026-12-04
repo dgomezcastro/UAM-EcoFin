@@ -7,6 +7,12 @@
 
 Las notas del curso están creadas con `typst` y las fuentes del documento y las figuras se encuentran en la carpeta [apuntes](apuntes).
 
+### [Descargar PDF de las diapositivas](https://github.com/dgomezcastro/UAM-EcoFin/releases/latest/download/diapositivas-handout.pdf)
+
+También está disponible la [versión con animaciones](https://github.com/dgomezcastro/UAM-EcoFin/releases/latest/download/diapositivas.pdf), la que se proyecta en clase.
+
+Las diapositivas de clase están creadas con `typst` y [touying](https://touying-typ.github.io) (tema Metropolis) y sus fuentes se encuentran en la carpeta [diapositivas](diapositivas). Se compilan con `diapositivas/compilar.sh` (todo el curso) o `diapositivas/compilar.sh 5` (solo la semana 5); con `HANDOUT=true` delante se obtiene la versión sin animaciones.
+
 ### Distribución horaria del curso
 
 Estas notas corresponde al curso impartido en 2026-2027 por David Gómez-Castro.
