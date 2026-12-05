@@ -15,16 +15,31 @@ cd "$(dirname "$0")/.."
 FUENTES=diapositivas/fuentes
 mkdir -p "$FUENTES"
 
-descargar() {
-  [ -s "$FUENTES/$1" ] || curl -sSfL -o "$FUENTES/$1" "$2"
+descargar() { # archivo url [url alternativas...]
+  local archivo=$1
+  shift
+  [ -s "$FUENTES/$archivo" ] && return 0
+  for url in "$@"; do
+    curl -sSfL --retry 3 --retry-all-errors -o "$FUENTES/$archivo" "$url" && return 0
+  done
+  rm -f "$FUENTES/$archivo"
+  echo "No se ha podido descargar $archivo" >&2
+  return 1
+}
+
+# mirrors.ctan.org redirige a un espejo al azar, y alguno falla (p. ej. con un certificado SSL
+# incompleto): se reintenta y, si no, se usan espejos fijos.
+ctan() { # ruta dentro de CTAN
+  descargar "$(basename "$1")" "https://mirrors.ctan.org/$1" \
+    "https://mirrors.mit.edu/CTAN/$1" "https://ctan.math.illinois.edu/$1"
 }
 
 # Lato 2.0 completa (Google Fonts solo distribuye la versión 1, sin pesos intermedios).
 for estilo in Light LightItalic Regular Italic Medium MediumItalic Semibold SemiboldItalic Bold BoldItalic; do
-  descargar "Lato-$estilo.ttf" "https://mirrors.ctan.org/fonts/lato/truetype/Lato-$estilo.ttf"
+  ctan "fonts/lato/truetype/Lato-$estilo.ttf"
 done
 descargar FiraMono-Regular.ttf https://github.com/google/fonts/raw/main/ofl/firamono/FiraMono-Regular.ttf
-descargar LeteSansMath.otf https://mirrors.ctan.org/fonts/lete-sans-math/LeteSansMath.otf
+ctan fonts/lete-sans-math/LeteSansMath.otf
 
 compilar() { # salida [opciones extra]
   local salida=$1
