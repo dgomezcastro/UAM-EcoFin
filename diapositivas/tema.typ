@@ -617,8 +617,13 @@
       receive-body-for-new-section-slide-fn: true,
       handout: sys.inputs.at("handout", default: "false") == "true",
     ),
-    // touying muestra `*texto*` con el método `alert`: color de acento y seminegrita.
-    config-methods(alert: (self: none, body) => text(fill: self.colors.primary, weight: "semibold", body)),
+    // touying muestra `*texto*` con el método `alert`: color de acento y seminegrita. Le pasa el
+    // propio elemento `strong`; se toma su contenido, porque su `delta` lo llevaría a negrita.
+    config-methods(alert: (self: none, body) => text(
+      fill: self.colors.primary,
+      weight: "semibold",
+      if body.func() == strong { body.body } else { body },
+    )),
   )
 
   body
