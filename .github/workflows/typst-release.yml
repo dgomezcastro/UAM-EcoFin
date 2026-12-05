@@ -15,6 +15,14 @@ jobs:
             - name: Checkout repository
               uses: actions/checkout@v4
 
+            # Las fuentes que descarga compilar.sh desde CTAN se guardan entre ejecuciones:
+            # solo se vuelven a descargar si cambia el script.
+            - name: Cache fonts
+              uses: actions/cache@v6
+              with:
+                  path: diapositivas/fuentes
+                  key: fuentes-${{ hashFiles('diapositivas/compilar.sh') }}
+
             - name: Set up Typst
               uses: typst-community/setup-typst@v3
 
