@@ -39,6 +39,6 @@ Para clasificar un ejercicio, lee qué viene después de su llamada. Omite las e
 
 ## Soluciones del profesorado
 
-El repositorio privado del profesorado suele estar en `../UAM-EcoFin-soluciones/`. Su `ecofin-soluciones.typ` reúne las respuestas por capítulo y número de los apuntes. Los materiales semanales se encuentran en `soluciones/semana-NN.md`. [Repositorio de soluciones](https://github.com/dgomezcastro/UAM-EcoFin-soluciones).
+El repositorio privado del profesorado suele estar en `../UAM-EcoFin-soluciones/`. Su `ecofin-soluciones.typ` reúne las respuestas por capítulo y número de los apuntes. [Repositorio de soluciones](https://github.com/dgomezcastro/UAM-EcoFin-soluciones).
 
 La solución proyectada en clase puede abreviarse para que quepa en la diapositiva. Conserva el planteamiento, los pasos y los resultados numéricos del solucionario. Si detectas un error, avisa para que la corrección llegue también al material del profesorado.
