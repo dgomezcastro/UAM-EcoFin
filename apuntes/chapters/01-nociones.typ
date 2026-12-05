@@ -33,9 +33,7 @@ $
   "dinero recibido \n el 1 de enero de 2027" = (1 + r)^2 times "dinero invertido \n el 1 de enero de 2025".
 $
 
-#exercise[
-  Supongamos que si invertimos 1€ en el índice S&P500 obtenemos una rentabilidad del 7% anual en promedio. Si invertimos 500€ hoy y cada año reinvertimos el principal y los intereses acumulados, ¿cuánto dinero tendremos en 5, 10, 15 años?
-]<ex-interes-compuesto>
+#ejercicio-apuntes("2.1")<ex-interes-compuesto>
 
 
 
@@ -49,12 +47,7 @@ Habitualmente se habla de Tipo de Interés Nominal cuando $r = "TIN" / N$.
 
 Esta es la idea detrás de la TAE, que es un asunto más profundo del que hablaremos más adelante.
 
-#exercise[
-  El 1 de enero de 2007, invirtió 1000€ en su libreta. El 1 de enero de 2008 el banco le informa que ha recibido 40€ de intereses a lo largo del año.
-  - ¿Cuáles son los intereses brutos asociados?
-  - ¿Qué intereses recibirá a lo largo de 2008?
-  - ¿Cuánto habría recibido de haber cerrado su cuenta el 1 de julio?
-]
+#ejercicio-apuntes("2.2")
 
 === Midiendo tipos de interés. Interés compuesto
 
@@ -94,13 +87,7 @@ Vemos más ejemplos en la @table-interes-compuesto.
   caption: "Interés compuesto",
 )<table-interes-compuesto>
 
-#exercise[
-  Ordenar de menor a mayor los siguientes tipos de interés:
-  - 6% anual;
-  - 0.5% mensual;
-  - 30% a 5 años;
-  - 10% el primer año y 4% los dos siguientes.
-]
+#ejercicio-apuntes("2.3")
 
 
 === Tipo de interés continuo
@@ -119,11 +106,7 @@ $
   1 + r_"anual" = e^r.
 $
 
-#exercise[
-  Responder a las siguientes preguntas:
-  - Dado un tipo del 10% compuesto semestralmente, ¿cuál es el tipo continuo equivalente?
-  - Un prestamista pretende conseguir el 8% continuo y cobra trimestralmente. ¿Cuál es el tipo anual para composición trimestral equivalente?
-]
+#ejercicio-apuntes("2.4")
 
 === ¿Quién fija los tipos de interés?
 

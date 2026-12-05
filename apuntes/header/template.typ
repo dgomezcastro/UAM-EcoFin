@@ -1,4 +1,5 @@
 #import "math.typ": *
+#import "../ejercicios/indice.typ": ficha
 
 #import "@preview/itemize:0.2.0" as el
 
@@ -82,6 +83,15 @@
     get-symbol: get-quaternary-symbol,
   ),
 )
+
+#let ejercicio-apuntes(numero, ..opciones) = {
+  let datos = ficha(numero)
+  if datos.titulo == none {
+    exercise(..opciones, datos.enunciado)
+  } else {
+    exercise(..opciones, datos.titulo, datos.enunciado)
+  }
+}
 
 #let apuntes(doc, title: none, author: none, date: none, abstract: none, bibliography: none, lang: "es") = {
   show: show-theorion

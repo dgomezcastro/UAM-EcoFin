@@ -86,9 +86,7 @@ Nótese que como $cal(F)$ es la $sigma$-álgebra discreta, cualquier derivado cu
 Lo más habitual es que el valor de estos derivados a tiempo $T$ se escriba en función de $S_T$, en lugar de $Omega$. Por esto, es frecuente hablar de _contingent claims_.
 
 
-#exercise[
-  Calcular $EE[S_T]$ y cuál es la probabilidad de que $S_T > B_T$.
-]
+#ejercicio-apuntes("4.3")
 
 // TODO FINISH
 
@@ -118,24 +116,7 @@ Algunos autores la denotan $V^(bold(theta))$ para especificar que lo importante 
   caption: "Evolución de una cartera",
 )<fig:binomial_cartera>
 
-#exercise(breakable: true)[Volatilidad de una cartera][
-  Hemos visto que
-  $
-    EE [V^(bold(theta))_T] = theta^((1)) EE [S_T] + theta^((2)) e^(r T) = theta^((1)) (p u S_0 + (1-p) d S_0) + theta^((2)) e^(r T).
-  $
-  Comprobar que
-  $
-    var (V_T)
-    //= EE [(V_T - overline(V)_T)^2] = EE [(theta^((1)) (S_t - overline(S)_t))^2]
-    = (theta^((1)))^2 var (S_T).
-  $
-  Con la misma inversión inicial $V_0 = theta^((1)) S_0 + theta^((2))$, podemos controlar el "riesgo" decidiendo cuánto invertimos en el "activo de riesgo" y cuánto en el activo seguro.
-
-  Pensemos en el ejemplo más sencillo, donde $p=1/2$, $S_0 = 1$, $u = 2$, $d=1/2$ y $r = 0$.
-  Supongamos que tenemos una cantidad inicial para invertir en una cartera de $V_0 = 1$. Escribir $theta^((2))$ en función de $theta^((1))$. Representar $EE[V_T]$ y $sqrt(var(V_T))$ en función de $theta^((1))$. Representar también los valores de $V_T$.
-
-  ¿Qué sugiere esta gráfica?
-]
+#ejercicio-apuntes("4.4", breakable: true)
 
 #definition[Cartera en un mercado sobre el modelo @eq-unperiodo-2states][
   Si en el modelo @eq-unperiodo-2states contamos con derivados de valor $S^((1)), dots.c, S^((N))$, una cartera en el mercado ${S^((1)), dots.c, S^((N))}$ consiste en una combinación de estos activos en cantidades $theta^((i)) in RR$.
@@ -244,33 +225,7 @@ $
   $<eq-binomial-condicion-no-arbitraje>
 ]
 
-#exercise(breakable: true)[Contrato a plazo][
-  Vamos a volver sobre la @example-arbitrage-forward, estudiada en el mercado @eq-unperiodo-2states.
-  Un contrato a plazo es el derecho y la obligación de comprar un bien a un valor fijado $F_0$ a un tiempo fijado $T$.
-  Sea $H_T$ el valor de este contrato.
-  Como en el contrato a plazo no se intercambia dinero a tiempo $0$ se establece que $H_0 = 0$.
-  A tiempo $T$ ejecuto el contrato, compro el bien por $F_0$€, y luego puedo venderlo inmediatamente por $S_T$€.
-  De modo que el beneficio es
-  $
-    H_T = S_T - F_0.
-  $
-  Cuando introducimos un nuevo derivado, por ejemplo $H_t$, en el mercado, estamos extendiendo el mercado de tal modo que ahora tiene tres activos con los que construir carteras: ${S, B, H}$.
-
-  + Suponer que $F_0 > S_0 e^(r T)$ y construir una cartera en el mercado ${S, B, H}$ que sea una oportunidad de arbitraje.
-
-  + Adaptar la cartera en el caso $F_0 < S_0 e^(r T)$.
-
-  + Escribir una cartera que sirva en ambos casos, utilizando la función signo
-    $
-      sign(s) = cases(
-        1 & "si" s > 0,
-        0 & "si" s = 0,
-        -1 & "si" s < 0
-      )
-    $
-
-  + ¿Qué ocurre con estas carteras si $F_0 = S_0 e^(r T)$?
-]<ex-unperiodo-2states-forward>
+#ejercicio-apuntes("4.9", breakable: true)<ex-unperiodo-2states-forward>
 
 // #proof[
 //   Supongamos que $F_0 > S_0 e^(r T)$. Entonces, en mercado de activos $(S_t, B_t, H_t)$, podemos construimos la cartera de valor
@@ -473,12 +428,7 @@ Veamos, por último, que este precio garantiza la ausencia de arbitraje.
 
 
 
-#exercise[Paridad _put-call_][
-  Una opción de venta, o _put_, europea tiene _payoff_ $P_T = (K - S_T)_+$. Utilizar la medida de riesgo neutro $QQ$ para demostrar la siguiente relación, conocida como _paridad put-call_
-  $
-    C_0 - P_0 & = S_0 - e^(-r T) K.
-  $<eq-unperiodo-putcall>
-]<ex-unperiodo-putcall>
+#ejercicio-apuntes("4.21")<ex-unperiodo-putcall>
 
 // De manera similar, para una _call_ y _put_ europeas, se tiene
 // $
@@ -624,9 +574,7 @@ $
   cal(C)_0 := lr({e^(-r T) EE^QQ [C_T] : QQ "es medida de riesgo neutro para" {S,B}}, size: #150%)
 $
 
-#exercise[][
-  Comprobar en un ejemplo que si $C_0 in.not cal(C)_0$ entonces el mercado ${S, B, C}$ admite arbitraje.
-]
+#ejercicio-apuntes("5.3")
 
 == Modelo matricial: $N$ activos y $M$ estados
 
@@ -735,11 +683,7 @@ Nos permite probar este teorema.
 La base de la prueba es que el subespacio $A$ y el símplex $Delta subset K$ pueden separarse por un hiperplano, al estilo del teorema de Hahn-Banach.
 Otra prueba usando este teorema puede verse en #cite(<etheridgeCourseFinancialCalculus>, supplement: "Teorema 1.5.2").
 
-#exercise[Escribir el modelo binomial y el modelo trinomial con $bold(S) = (S, B)$. Escribir la matriz $D$ en cada uno de los casos:
-  + Estudiar la completitud del mercado usando el @thm-unperiodo-sistema-completitud.
-  + Comprobar que en el modelo binomial existe un único vector de estado.
-  + Comprobar que en el modelo trinomial existen varios vectores de estado.
-]
+#ejercicio-apuntes("5.7")
 
 === Medida de riesgo neutro
 Dado un vector de estado, tenemos una forma de construir la medida de riesgo neutro
@@ -753,7 +697,7 @@ $
   EE^QQ [bold(S)_T] = bold(S)_0 / psi_0.
 $
 
-#exercise[Dados una medida libre de riesgo $QQ$ y un factor de descuento $psi_0$, construir un vector de estado.]
+#ejercicio-apuntes("5.8")
 
 Si existe este factor de descuento se puede construir el bono natural dado por $B_0 = 1$ y $B_T = 1/psi_0$.
 El precio descontado $tilde(bold(S))_t = bold(S)_t \/ B_t$, es decir $tilde(bold(S))_0 = bold(S)_0$ y $tilde(bold(S))_T = psi_0 bold(S)_T$, es una martingala respecto de $QQ$.
@@ -786,9 +730,7 @@ $<eq-Nestados-valoracion-riesgoneutro>
   En el resultado anterior se tiene también $arrow.l.double$: si $op("rango")(D) < M$, existe $bold(k) in ker D$ no nulo, y $bold(psi) + epsilon bold(k)$ es otro vector de estado para $epsilon$ suficientemente pequeño.
 ]
 
-#exercise[
-  En el modelo binomial analizar el único vector de estado para deducir que $psi_0 = e^(-r T)$.
-]
+#ejercicio-apuntes("5.10")
 
 === Volatilidad de una cartera
 

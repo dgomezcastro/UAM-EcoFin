@@ -224,9 +224,7 @@ $
 $
 El resultado queda expresado en años.
 
-#exercise[
-  ¿Cuántos años hay entre el 30/11/06 y el 01/03/08?
-]<ex-años>
+#ejercicio-apuntes("1.4")<ex-años>
 
 ==== Almacenar tiempo en ordenadores
 

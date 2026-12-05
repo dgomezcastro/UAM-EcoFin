@@ -22,11 +22,7 @@ Dado que $Z$ es esencialmente un lanzamiento de moneda, podemos contar el númer
 $
   PP(X_n = 2k - n) = PP("B"(n,1/2) = k)= binom(n, k) (1/2)^n.
 $
-#exercise[Representar la función de masa del paseo aleatorio para diferentes valores de $n$. Comparar con una distribución normal. ¿Qué relación se observa? Leer la entrada de Wikipedia sobre el tablero de Galton y, en particular, ver el vídeo:
-
-  https://en.wikipedia.org/wiki/Galton_board
-
-]
+#ejercicio-apuntes("7.1")
 // TODO Añadir alguna figura. Hacer un pluto notebook.
 
 Recordamos el teorema central del límite:
@@ -167,12 +163,7 @@ $
 $
 Y esta construcción puede extenderse por continuidad a todo $LL^2(0,T)$.
 
-#exercise[][
-  Sean $a,b in RR$ y $G, H in LL^2(0,T)$. Demostrar que
-
-  + $integral_0^T (a G_t + b H_t ) dif W_t = a integral_0^T G_t dif W_t + b integral_0^T H_t dif W_t$
-  + $EE[integral_0^T G_t dif W_t] = 0$
-]
+#ejercicio-apuntes("7.5")
 
 La elección del punto $A_(t_i)$ en la suma de Riemann es completamente intencional. También se puede construir la integral de Stratonovich
 $
@@ -195,17 +186,7 @@ $
 $
 De esta forma, obtenemos que asintóticamente $(W_(t + Delta t) - W_(t))^2 approx Delta t$ es una cantidad determinista.
 
-#exercise[][
-  Sean $G, H in LL^2(0,T)$. Demostrar rigurosamente que
-
-  + $EE [(integral_0^T G_t dif W_t)^2] = EE[integral_0^T G_t^2 dif t]$
-
-  + $EE[integral_0^T G_t dif W_t integral_0^T H_t dif W_t] = EE[integral_0^T G_t H_t dif t]$
-
-  + $integral_0^T W_t dif W_t = W_T^2 / 2 - T/2$
-
-  + $integral_0^T W_t compose dif W_t = W_T^2/2$
-]
+#ejercicio-apuntes("7.6")
 === Regla de la cadena
 
 Sea $X_t$ solución de @eq-Itodifferential y $u : [0,T] times RR -> RR$ regular. Queremos ver qué ecuación satisface $Y_t = u(t, X_t)$. Usando desarrollos de Taylor escribimos
@@ -251,50 +232,11 @@ Algunas de ellas admiten resolución analítica.
 
 === Resolución analítica
 
-#exercise(breakable: true)[Ecuación sin _drift_][
-  Considerar el problema de valor inicial
-  $
-    dif X_t = g(t) X_t dif W_t "para" t>0, quad X_0 = 1.
-  $
-  Se pide:
+#ejercicio-apuntes("7.8", breakable: true)
 
-  + Utilizar cálculo de Itô para escribir la ecuación de $log X_t$.
+#ejercicio-apuntes("7.9", breakable: true)<ex-brownianogeometrico>
 
-  + Deducir que la solución viene dada por
-  $
-    X_t = exp(-1/2 integral_0^t g(s)^2 dif s + integral_0^t g(s) dif W_s)
-  $
-]
-
-#exercise(breakable: true)[Movimiento browniano geométrico][
-  Se llama movimiento browniano geométrico a la solución de
-  $
-    dif S_t = S_t (mu dif t + sigma dif W_t).
-  $<eq-BlackScholes-SDE>
-  Se pide:
-
-  + Utilizar la regla de la cadena de Itô para demostrar que
-    $
-      dif log S_t = (mu - sigma^2/2) dif t + sigma dif W_t.
-    $
-
-  + Integrar la ecuación de $log S_t$ para deducir que
-    $
-      S_t = S_0 exp((mu - sigma^2/2)t + sigma W_t)
-    $<eq-BlackScholes-St-P>
-    es la única solución de @eq-BlackScholes-SDE.
-]<ex-brownianogeometrico>
-
-#exercise[Puente browniano][
-  Un puente browniano es un ejemplo de proceso estocástico con los valores $B_0 = B_1 = 0$. Se puede obtener resolviendo la ecuación
-  $
-    dif B_t = - B_t / (1 -t) dif t + dif W_t, quad B_0 = 0.
-  $
-  Usar la regla de la cadena de Itô para deducir que
-  $
-    B_t = (1-t) integral_0^t 1/(1-s) dif W_s.
-  $
-]
+#ejercicio-apuntes("7.10")
 
 === Resolución numérica
 
@@ -421,66 +363,13 @@ Vamos a demostrar la siguiente fórmula de valoración de varias formas distinta
 ]
 Nótese que @eq-BlackScholes-call no involucra a $mu$.
 
-#exercise[Precio de una _call_ europea a través de la medida libre de riesgo][
-  Sea $X_T := log S_T / S_0 = (r - sigma^2/2)T + sigma W_T^QQ$
-  + Comprobar que $X_T$ se distribuye respecto de $QQ$ como una normal $Normal(mu_T, sigma_T^2)$ donde $mu_T = (r - sigma^2/2)T$ y $sigma_T = sigma sqrt(T)$.
-  + Deducir que
-    $
-      C_0
-      //&= e^(-r T) EE^QQ [ (S_T - K)_+ ]
-      // = e^(-r T) EE^QQ [(S_0 e^(X_t)- K)_+]
-      //\
-        & = e^(-r T) integral_(-oo)^(oo) (S_0 e^(x)-K)_+ phi(x; mu_T, sigma_T) dif x.
-    $
-    donde $phi(x; mu, sigma) = 1/sqrt(2 pi sigma^2) e^(-1/2 ((x-mu)/sigma)^2)$ es la función de densidad de una normal.
+#ejercicio-apuntes("7.13")<ex-blackscholes-call-riskfreemeasure>
 
-  + Sea $y = log K / S_0$. Descomponer esta integral en $(-oo,y]$ e $[y,+oo)$.
-
-  + Reordenar términos para deducir @eq-BlackScholes-call.
-]<ex-blackscholes-call-riskfreemeasure>
-
-#exercise[Precio de una _call_ europea como límite del modelo binomial][
-  Vamos a deducir @eq-BlackScholes-call como límite de @eq-arbol-call siguiendo a #cite(<hsiaBINOMIALOPTIONPRICING1983>, form: "prose").
-
-  + Sea $J ~ "Binomial"(N,p)$. Observar que
-    $
-      op("B")(a; N, p) = PP(J >= a) = PP((J - mu_J) / sigma_J >= (a - mu_J)/sigma_J)
-    $
-    Nótese que $mu_J = p N$ y $sigma_J = sqrt(N p (1-p))$.
-
-  + Tomar $u=e^(sigma sqrt(Delta t))$ y $d=e^(-sigma sqrt(Delta t))$. Usar el teorema central del límite para deducir que si $a^((N)), q^((N)), rho^((N))$ vienen dadas por el @thm-arbol-call entonces
-  $
-    op("B")(a^((N)); N, rho^((N))) -> op("N")(d_1) quad "y" quad op("B")(a^((N)); N, q^((N))) -> op("N")(d_2).
-  $
-  //#link("https://gregorygundersen.com/blog/2023/06/03/hsia-proof-black-scholes/")
-]
+#ejercicio-apuntes("7.14")
 
 Otra opción para deducir esta fórmula consiste en escribir el precio de una opción _call_ europea a partir de una Ecuación en Derivadas Parciales (EDP).
 
-#exercise(breakable: true)[Precio de una _call_ europea mediante EDPs][
-  Consideremos una cartera autofinanciada de la forma $C_t = theta_t^((1)) S_t + theta_t^((2)) B_t$. Supongamos además que su precio viene descrito como
-  $
-    C_t = u(t, S_t).
-  $
-
-  + Pasar al límite en @eq:arbol-autofinanciacion para deducir que la condición de autofinanciación se escribe
-    $
-      dif C_t = theta_t^((1)) dif S_t + theta_t^((2)) dif B_t.
-    $
-
-  + Usar la regla de la cadena de Itô para deducir que si $u$ es la solución de la famosa ecuación de Black-Scholes
-    $
-      cases(
-        display((partial u)/(partial t) + 1/2 sigma^2 s^2 (partial^2 u)/(partial s^2) + r s (partial u)/(partial s)- r u = 0)
-        & "para " t in [0,T] "y" s > 0,
-        u(T,s) = (s - K)_+
-      )
-    $<eq-BlackScholes-PDE>
-
-  + Buscar un cambio de variable que permita escribir $u$ en función de la solución de la ecuación de calor con dato inicial, y utilizar la solución fundamental de la ecuación del calor para resolver la ecuación para obtener una expresión integral.
-
-  + Comparar con el @ex-blackscholes-call-riskfreemeasure.
-]
+#ejercicio-apuntes("7.15", breakable: true)
 
 
 

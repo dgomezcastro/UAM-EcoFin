@@ -78,13 +78,7 @@ Podemos verlo en la @fig-arbol.
 
 Según las hipótesis sobre la elección de $u$ y $d$ se habla de modelo de Cox-Ross-Rubinstein o Jarrow-Rudd.
 
-#exercise[
-  Comprobar que si $t = n Delta t$ entonces las probabilidades de alcanzar un estado concreto vienen dadas por
-  $
-    PP(S_t = S_0 u^k d^(n-k)) = binom(n, k) p^k (1-p)^(n-k).
-  $
-  Relacionar este resultado con la distribución binomial.
-]
+#ejercicio-apuntes("6.1")
 
 == Proceso estocástico
 
@@ -94,10 +88,7 @@ Tomamos
 - La medida de probabilidad es
   $ PP(bold(omega)) := p^(a) (1-p)^(N-a) quad "donde" quad a := "número de unos en "bold(omega) = sum_(n=1)^N omega_(n Delta t). $
 
-#exercise[Comprobar que la medida $PP$ así construida es la única medida de probabilidad en $Omega$ tal que
-  + $PP({bold(omega) in Omega : omega_t = 1}) = p$ y
-  + las variables aleatorias $X_t : Omega -> RR$ dadas por $X_t (bold(omega)) = omega_t$ son independientes.
-]
+#ejercicio-apuntes("6.2")
 
 Tomamos $S_0$ determinista y
 $
@@ -112,12 +103,7 @@ $
 $
 con $d < u$. Por supuesto $B_t (bold(omega)) = e^(r t)$.
 
-#exercise[
-  Comprobar que
-  $
-    PP(R_t = u) = PP(omega_t = 1) = p.
-  $
-]
+#ejercicio-apuntes("6.3")
 
 Muchas de las construcciones que vamos a hacer son completamente generales, pero esta elección simple basta para la mayoría de ejemplos.
 
@@ -187,13 +173,7 @@ La idea de arbitraje sigue siendo que conseguiremos dinero sin poner nada de nue
   $
 ]
 
-#exercise[Condición de no arbitraje][
-  Comprobar que si falla la condición
-  $
-    d < e^(r Delta t) < u,
-  $<eq-arbol-noarbitraje>
-  entonces existen oportunidades de arbitraje en el mercado ${S, B}.$
-]
+#ejercicio-apuntes("6.8")
 
 == Valoración por replicación
 
@@ -259,12 +239,7 @@ $
     EE^QQ lr([tilde(S)_(t+Delta t) | tilde(S_t) = s], size: #200%) = s "para todo" s "tal que" PP(tilde(S_t) = s) > 0
   $
 ]
-#exercise[
-  Demostrar por inducción que si $t > s$ entonces
-  $
-    EE^QQ [tilde(S_t) | tilde(S)_s] = tilde(S)_s.
-  $ <eq-arbol-martingala>
-]
+#ejercicio-apuntes("6.12")
 
 
 Deducimos de nuevo que
@@ -404,13 +379,7 @@ $
   Lo que concluye la demostración.
 ]
 
-#exercise[][
-  + Valorar una opción _call_ europea donde
-    $
-      S_0 = 1, u=1.2, d=0.9, K=1, r=0, T=1, N = 2
-    $
-  + Escribir un programa que permita valorar opciones europeas de manera automática.
-]
+#ejercicio-apuntes("6.17")
 
 == Opciones americanas
 
@@ -432,13 +401,7 @@ $<eq-arbol-americana>
 Dado que $V_t$ depende solo del valor "futuro", podemos resolver este sistema a tiempo $t = T - Delta t, T - 2 Delta t, dots.c$.
 
 Hasta ahora hemos demostrado la valoración de derivados a tiempo $T$, pero no de frontera libre. Se propone el siguiente ejercicio.
-#exercise[
-  Como el mercado ${S,B}$ en el modelo @eq-arbol es completo, cualquier _derivado_ (en nuestro sentido riguroso) se puede escribir como una cartera autofinanciada.
-  + Comprobar que @eq-arbol-americana es un _derivado_ en nuestro sentido riguroso.
-
-  + Suponer que la opción americana tiene valor $H_t$, y comprobar que si $V_t != H_t$ entonces el mercado ${S,B,H}$ admite arbitraje.
-    Sugerencia: considerar el máximo de los $t$ donde no coinciden y distinguir casos.
-]
+#ejercicio-apuntes("6.18")
 
 Para calcular estos valores a lo largo del árbol, vamos a considerar
 $
@@ -456,15 +419,7 @@ $
   )
 $
 
-#exercise[
-  + Valorar una opción _call_ americana donde
-    $
-      S_0 = 1, u=1.2, d=0.9, K=1, r=0, T=1, N = 2
-    $
-  + Escribir un programa que permita calcular el valor de una opción americana en función de $(K, r, N, u, d)$.
-  + Además, dibujar el árbol y señalar en rojo en qué estados la opción se ha ejercido, es decir cuando $V_t = phi.alt(S_t)$.
-    A este valor se le llama a veces "frontera libre".
-]
+#ejercicio-apuntes("6.19")
 
 
 == Filtraciones y valor de una call en tiempo $t$
@@ -485,7 +440,7 @@ Definimos la siguiente sucesión de $sigma$-álgebras:
   $
 - Repetimos este proceso hasta que $cal(F)_T = 2^Omega$.
 
-#exercise[Construir $cal(F)_(2 Delta t)$.]
+#ejercicio-apuntes("6.20")
 
 #definition[
   Una filtración es una sucesión no decreciente de $sigma$-álgebras
@@ -494,19 +449,12 @@ Definimos la siguiente sucesión de $sigma$-álgebras:
   $
 ]
 
-#exercise[Comprobar que lo construido anteriormente es una filtración.]
+#ejercicio-apuntes("6.22")
 
 === Filtraciones y procesos
 
 Una vez tenemos la construcción rigurosa, señalamos que la condición de "utilizar la información conocida" puede escribirse en términos de las filtraciones.
-#exercise[
-  Sea $H_t : Omega -> RR$.
-  Comprobar que son equivalentes:
-  + $H_t = bold(F)_t (S_0, dots.c, S_(t))$
-  // - $bold(theta)_t^(-1) ({a}) = A' times {0,1}^(N-n+1)$
-  + $H_t$ es medible respecto de $cal(F)_t$.
-  Cuando $H_t$ es un proceso estocástico y esto ocurre para todo $t$, se dice que es un *proceso adaptado a $cal(F)_(t)$*.
-]
+#ejercicio-apuntes("6.23")
 
 #remark[
   Los productos son procesos $H_t$ adaptados a $cal(F)_t$,

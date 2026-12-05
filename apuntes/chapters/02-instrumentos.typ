@@ -78,9 +78,7 @@ $
   p_"fijo" (t) = sum_(i=1)^(n) c_i p(t, T_i) + K p(t, T_n).
 $<eq-bonocuponfijo>
 
-#exercise[
-  Supongamos que encontramos en el mercado un bono con $T_1 = 0.5$, vencimiento $T_2 = 1$ y cupón fijo $c_1 > 0$ y que no satisface la fórmula @eq-bonocuponfijo. Utilizar bonos cupón cero (ver @def-bonocuponcero) para crear una estrategia de arbitraje.
-]
+#ejercicio-apuntes("3.2")
 
 #example[Valoración de bono de cupón fijo][
   Supongamos que conocemos los tipos cero para composición continua como en la @table-interes-tiposzerotesoro (que más adelante veremos cómo calcular)
@@ -211,10 +209,7 @@ $
 $<eq-bonolibor>
 En particular, si el bono se emite en $T_0 = 0$, entonces $p_"var" (0) = 1$.
 
-#exercise[][
-  Deducir @eq-bonolibor directamente
-  construyendo una cartera autofinanciada que reproduzca el precio del bono de tipo variable.
-]
+#ejercicio-apuntes("3.6")
 
 == Derivados
 
@@ -279,17 +274,7 @@ $
 $
 Si $r$ es constante entonces el precio de un futuro (_future_) es el mismo que el de un _forward_, aunque la justificación es complicada; ver #cite(<Hull2015>, form: "prose").
 
-#exercise(breakable: true)[Forward rate agreement][
-  En este contrato, en el que por convención se entra en $t = 0$, dos partes (prestamista o _lender_ y prestatario o _borrower_) acuerdan el préstamo de un principal $K$ con un tipo de interés $R^*$ en un periodo futuro $[T_1, T_2]$. Asumiendo que el tipo de composición es continuo, el _cash flow_ del prestamista es el siguiente:
-  - A tiempo $T_1$: $-K$
-  - A tiempo $T_2$: $K e^(R^* (T_2 - T_1))$.
-  El _cash flow_ del prestatario es, por supuesto, el opuesto. Se pide:
-  + Calcular el precio de este contrato, $Pi(t)$ para un tiempo $t < T_1$ dado en función del precio de cupón cero.
-  + Demostrar que si $Pi(0) = 0$ entonces el tipo $R^*$ coincide con el tipo _forward_ con composición continua
-    $
-      R(0; T_1, T_2) := - (log p(0, T_2) - log p(0, T_1)) / (T_2 - T_1).
-    $
-]
+#ejercicio-apuntes("3.8", breakable: true)
 
 === _Swaps_
 
@@ -429,18 +414,6 @@ Si el valor es menor o igual $S_T <= K$, entonces no la ejerzo, y no ganaré nad
 Su valor hoy, que es lo que queremos fijar, es $C_0$.
 
 Concluimos la sección con dos ejercicios sobre la TAE.
-#exercise[La tasa anual equivalente#footnote[Tomado de #link("https://www.bbva.com/es/salud-financiera/tin-que-es-diferencias-tae/")]][
-  En el @sec-TAE se detalla el cálculo de la tasa anual equivalente, que incluye los gastos equiparando los _cash flows_.
+#ejercicio-apuntes("3.10")
 
-  Si queremos comprar un teléfono que vale 500 euros y nos ofrecen la posibilidad de financiar en cuatro meses. En letra muy grande, vemos que es una financiación sin intereses, es decir, el TIN es del 0%. Los gastos de gestión, leemos en la letra pequeña, son 20 euros.
-
-  Comprobar que la cuota mensual será de 125 euros, pero al sumar esos 20 euros de gastos de gestión (que pagaremos al principio, por ejemplo), la TAE será del 21.74%. En total, se pagarán los 500 euros del teléfono, más los 20 de gestión, por lo que la operación saldrá en 520 euros.
-
-  Si otra entidad ofrece esa misma opción de financiación, sin gastos de gestión ni comisiones, pero con un TIN del 5%, se podría pensar al comparar un TIN con el otro que la primera opción (0% TIN) es mejor.
-  Comprobar que la TAE sale aquí del 5.1%. La cuota mensual será de 126.30 euros. En total pagaremos 505.2 euros.
-]
-
-#exercise[Calculadora de la TAE][
-  En el @sec-TAE se detalla el cálculo de la tasa anual equivalente, que incluye los gastos equiparando los _cash flows_.
-  Escribir un programa que resuelva numéricamente el problema.
-]
+#ejercicio-apuntes("3.11")

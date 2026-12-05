@@ -38,15 +38,4 @@ La fórmula se recoge en el #link("https://www.boe.es/boe/dias/2012/07/06/pdfs/B
   Si los periodos tienen la misma longitud (pagos mensuales), las sumas pueden simplificarse usando la fórmula de la serie geométrica. En cualquier caso, la TAE solo puede despejarse de las fórmulas anteriores de manera iterativa, salvo en casos triviales como $N=1$.
 ]
 
-#exercise[TAE sin gastos][
-  Comprobar que,
-  si no hay gastos, para calcular la TAE en tanto por uno a partir del TIN expresado también en tanto por uno se utiliza esta fórmula:
-  $
-    "TAE"=(1+r/f)^f-1
-  $
-  donde:
-  - $r$ es el tipo de interés nominal TIN (mensual, semestral...) expresado en tanto por uno.
-  - $f$ es la frecuencia de pagos/cobros de intereses: 1 (tipo anual), 2 (semestral), 3 (cuatrimestral), 4 (trimestral), 6 (bimestral), 12 (mensual).
-  Cuando hay gastos, este valor es el llamado _tipo efectivo en la definición restringida_ (TEDR) en la #link("https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/relacionados/tiposinteres/guia-textual/latae/tipo-efectivo-definicion-restringida.html")[web del Banco de España].
-
-]
+#ejercicio-apuntes("B.1")
