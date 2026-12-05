@@ -8,23 +8,23 @@ Universidad Autónoma de Madrid · David Gómez-Castro · [Guía docente 2026-20
 
 Los números de ejercicio coinciden con los de los apuntes y del cuaderno de ejercicios.
 
-| Semana | Tema | En clase | Para casa | Cuadernos de Julia |
-| ---: | --- | --- | --- | --- |
-| 1 | Introducción al mercado financiero | — | — | [Lognormalidad](pluto-notebooks/log-normality.jl) |
-| 2 | Tipos de interés, capitalización, préstamos, rentas y TAE | — | 2.1, 1.1, 2.2, 2.3, 2.4, B.1, 3.4, 3.5 | [Amortización de una hipoteca](pluto-notebooks/mortgage.jl) |
-| 3 | Bonos, rendimientos y curva cupón cero | 3.1 | 3.2 | — |
-| 4 | Acciones, contratos a plazo, permutas y opciones | — | 3.3 | — |
-| 5 | Modelo binomial de un periodo, arbitraje y replicación | 4.2, 4.3 | 4.1 | [Valor de carteras](pluto-notebooks/oneperiod-portfolio.jl) |
-| 6 | Valoración bajo la medida de riesgo neutro | 4.4 | 5.1 | [Medidas de riesgo neutro](pluto-notebooks/trinomial-riskfreemeasure.jl) |
-| 7 | Modelo matricial de un periodo y mercados completos e incompletos | 5.3 | 5.2, 5.4 | — |
-| 8 | Árboles binomiales, carteras y arbitraje. **Examen parcial** | 6.2, 6.3 | 6.1, 6.4 | — |
-| 9 | Árbol de Jarrow–Rudd, medida de riesgo neutro y opciones europeas | 6.5 | 6.6 | [Call europea](pluto-notebooks/binomial-tree-call.jl) |
-| 10 | Opciones americanas y ejercicio óptimo | 6.7, 6.9, 6.11 | 6.8, 6.10 | — |
-| 11 | Paseos aleatorios y movimiento browniano | 7.1 | — | [Distribución de paseos aleatorios](pluto-notebooks/random-walk-density.jl) · [Límite browniano](pluto-notebooks/random-walk-limit.jl) |
-| 12 | Cálculo de Itô | 7.2 | 7.3 | [Variación cuadrática](pluto-notebooks/brownian-dW-squared.jl) · [Itô y Stratonovich](pluto-notebooks/ito-v-stratonovich.jl) |
-| 13 | Ecuaciones diferenciales estocásticas | — | 7.4, 7.5, 7.6 | [Euler–Maruyama](pluto-notebooks/euler-maruyama.jl) |
-| 14 | Black–Scholes, valoración de opciones y volatilidad implícita | 7.7, 7.8 | 7.9 | [Límite del precio binomial](pluto-notebooks/binomial-tree-call-limit.jl) |
-| 15 | Carteras en tiempo continuo (repaso de 7.7 y 7.9) | — | — | [Correlación entre acciones](pluto-notebooks/stock-correlation.jl) |
+| Semana | Tema | Ejercicios | Cuadernos de Julia |
+| ---: | --- | --- | --- |
+| 1 | Introducción al mercado financiero | — | [Lognormalidad](pluto-notebooks/log-normality.jl) |
+| 2 | Tipos de interés, capitalización, préstamos, rentas y TAE | 1.1, 2.1–2.4, 3.4–3.5, B.1 | [Amortización de una hipoteca](pluto-notebooks/mortgage.jl) |
+| 3 | Bonos, rendimientos y curva cupón cero | 3.1–3.2 | — |
+| 4 | Acciones, contratos a plazo, permutas y opciones | 3.3 | — |
+| 5 | Modelo binomial de un periodo, arbitraje y replicación | 4.1–4.3 | [Valor de carteras](pluto-notebooks/oneperiod-portfolio.jl) |
+| 6 | Valoración bajo la medida de riesgo neutro | 4.4, 5.1 | [Medidas de riesgo neutro](pluto-notebooks/trinomial-riskfreemeasure.jl) |
+| 7 | Modelo matricial de un periodo y mercados completos e incompletos | 5.2–5.4 | — |
+| 8 | Árboles binomiales, carteras y arbitraje. **Examen parcial** | 6.1–6.4 | — |
+| 9 | Árbol de Jarrow–Rudd, medida de riesgo neutro y opciones europeas | 6.5–6.6 | [Call europea](pluto-notebooks/binomial-tree-call.jl) |
+| 10 | Opciones americanas y ejercicio óptimo | 6.7–6.11 | — |
+| 11 | Paseos aleatorios y movimiento browniano | 7.1 | [Distribución de paseos aleatorios](pluto-notebooks/random-walk-density.jl) · [Límite browniano](pluto-notebooks/random-walk-limit.jl) |
+| 12 | Cálculo de Itô | 7.2–7.3 | [Variación cuadrática](pluto-notebooks/brownian-dW-squared.jl) · [Itô y Stratonovich](pluto-notebooks/ito-v-stratonovich.jl) |
+| 13 | Ecuaciones diferenciales estocásticas | 7.4–7.6 | [Euler–Maruyama](pluto-notebooks/euler-maruyama.jl) |
+| 14 | Black–Scholes, valoración de opciones y volatilidad implícita | 7.7–7.9 | [Límite del precio binomial](pluto-notebooks/binomial-tree-call-limit.jl) |
+| 15 | Carteras en tiempo continuo | 7.7, 7.9 (repaso) | [Correlación entre acciones](pluto-notebooks/stock-correlation.jl) |
 
 ## Uso de los notebooks
 
