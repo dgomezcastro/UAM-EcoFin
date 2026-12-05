@@ -3,8 +3,6 @@
 
 = El modelo binomial de un periodo: carteras, arbitraje y replicación
 
-#notebook("oneperiod-portfolio.jl")[Valor de carteras]
-
 // ===========================================================================
 == El modelo binomial de un periodo
 // ===========================================================================

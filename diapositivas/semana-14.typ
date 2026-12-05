@@ -53,8 +53,6 @@
 
 = El modelo de Black-Scholes
 
-#notebook("binomial-tree-call-limit.jl")[El precio de _calls_ europeas como límite del árbol binomial]
-
 // ===========================================================================
 == Del árbol binomial al tiempo continuo
 // ===========================================================================

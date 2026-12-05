@@ -58,8 +58,6 @@
 
 = Árboles binomiales: el modelo de Jarrow-Rudd y las opciones europeas
 
-#notebook("binomial-tree-call.jl")[El valor de una _call_ europea]
-
 // ===========================================================================
 == La medida de riesgo neutro en el árbol
 // ===========================================================================

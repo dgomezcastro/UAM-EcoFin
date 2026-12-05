@@ -3,8 +3,6 @@
 
 = Tipos de interés
 
-#notebook("mortgage.jl")[Amortización de una hipoteca]
-
 // Hipoteca de ejemplo de la clase 3: 200 000 € al 3 % (TIN) a 25 años.
 #let _p0 = 200000
 #let _r = 0.03 / 12

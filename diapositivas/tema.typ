@@ -78,8 +78,9 @@
   let semanas = query(heading.where(level: 1).before(here()))
   if semanas.len() == 0 { return () }
   let sel = heading.where(level: nivel).after(semanas.last().location())
-  let siguientes = query(heading.where(level: 1).or(heading.where(level: 2)).after(here()))
-  if siguientes.len() > 0 { sel = sel.before(siguientes.first().location()) }
+  // Hasta la semana siguiente (no hasta el siguiente `==`, que dejaría solo la primera clase).
+  let siguientes = query(heading.where(level: 1).after(here()))
+  if siguientes.len() > 0 { sel = sel.before(siguientes.first().location(), inclusive: false) }
   let vistos = ()
   let res = ()
   for h in query(sel) {
@@ -276,8 +277,9 @@
   grid(columns: (1fr, 1fr), column-gutter: 2em, columna(filas.slice(0, mitad)), columna(filas.slice(mitad)))
 })
 
-/// Portada de la semana. Se crea con `= Título de la semana`; el contenido
-/// que haya antes de la primera clase (p. ej. notebooks) aparece debajo.
+/// Portada de la semana. Se crea con `= Título de la semana` y muestra los
+/// títulos de sus clases; el contenido que haya antes de la primera clase
+/// aparece debajo.
 #let new-section-slide(config: (:), level: 1, numbered: true, body) = touying-slide-wrapper(self => {
   self = utils.merge-dicts(
     self,

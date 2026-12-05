@@ -83,10 +83,6 @@
 
 = Paseos aleatorios y movimiento browniano
 
-#notebook("random-walk-density.jl")[Estudio de paseos aleatorios]
-#v(0.3em)
-#notebook("random-walk-limit.jl")[De paseos aleatorios a movimiento browniano]
-
 // ===========================================================================
 == El paseo aleatorio
 // ===========================================================================

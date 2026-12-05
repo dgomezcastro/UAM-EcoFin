@@ -3,8 +3,6 @@
 
 = Introducción. El mercado financiero
 
-#notebook("log-normality.jl")[Comprobando la log-normalidad en datos de mercado]
-
 // ===========================================================================
 == Productos financieros y arbitraje
 // ===========================================================================

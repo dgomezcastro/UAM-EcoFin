@@ -3,8 +3,6 @@
 
 = El modelo binomial de un periodo: la medida de riesgo neutro
 
-#notebook("trinomial-riskfreemeasure.jl")[Medidas de riesgo neutro en el modelo trinomial]
-
 // ===========================================================================
 == La medida de riesgo neutro
 // ===========================================================================

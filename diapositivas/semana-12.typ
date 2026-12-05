@@ -44,10 +44,6 @@
 
 = Cálculo de Itô
 
-#notebook("brownian-dW-squared.jl")[Justificación visual de $(dif W_t)^2 = dif t$]
-#v(0.3em)
-#notebook("ito-v-stratonovich.jl")[Integrales de Itô y Stratonovich de $W_t dif W_t$]
-
 // ===========================================================================
 == La integral de Itô
 // ===========================================================================

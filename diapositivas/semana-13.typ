@@ -56,8 +56,6 @@
 
 = Ecuaciones diferenciales estocásticas
 
-#notebook("euler-maruyama.jl")[El método numérico de Euler--Maruyama]
-
 // ===========================================================================
 == EDEs y la ecuación sin _drift_
 // ===========================================================================

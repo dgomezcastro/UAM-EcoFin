@@ -21,8 +21,6 @@
 
 = Carteras en tiempo continuo
 
-#notebook("stock-correlation.jl")[Comprobando la correlación en el mercado]
-
 // ===========================================================================
 == La medida libre de riesgo
 // ===========================================================================
