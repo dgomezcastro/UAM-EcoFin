@@ -5,8 +5,8 @@
 // Basado en el tema Metropolis de touying, con una paleta más sobria
 // (azul pizarra y cobre), la barra de progreso bajo el título de cada
 // diapositiva, portadas con panel lateral y bloques propios para
-// definiciones, teoremas, ejemplos y ejercicios. Texto en Lato y matemáticas
-// en Lete Sans Math, que está diseñada a partir de Lato.
+// definiciones, teoremas, ejemplos y ejercicios. Texto en Fira Sans y
+// matemáticas en Fira Math, que está diseñada a partir de Fira Sans.
 //
 // Estructura (un único taco, ver diapositivas.typ):
 //
@@ -562,11 +562,11 @@
 
 /// Aplica el tema a todo el documento.
 #let tema(body) = {
-  // Peso normal: Lete Sans Math solo existe en ese peso, y así texto y
+  // Peso normal: Fira Math solo existe en ese peso, y así texto y
   // fórmulas tienen el mismo grosor.
-  set text(lang: "es", font: "Lato", weight: "regular", size: 20pt)
-  show math.equation: set text(font: ("Lete Sans Math", "New Computer Modern Math"), weight: "regular")
-  set strong(delta: 200) // Lato 2.0: normal (400) -> seminegrita (600)
+  set text(lang: "es", font: "Fira Sans", weight: "regular", size: 20pt)
+  show math.equation: set text(font: ("Fira Math", "New Computer Modern Math"), weight: "regular")
+  set strong(delta: 200) // normal (400) -> seminegrita (600)
   set par(justify: true, leading: 0.6em)
   show raw: set text(font: ("Fira Mono", "DejaVu Sans Mono"), size: 0.85em)
 

@@ -620,7 +620,7 @@ Valor actual de lo prestado $=$ valor actual de lo devuelto, descontando *a la T
 === TAE sin gastos: demostración
 
 #demostracion[
-  Préstamo $C$ en $t = 0$; reembolsos $D_j$ en $s_j = j \/ f$; tipo por periodo $i = r \/ f$, de modo que $p_(j + 1) = (1 + i) p_j - D_(j + 1)$. Dividiendo por $(1 + i)^(j + 1)$ y sumando (suma telescópica):
+  Préstamo $C$ en $t = 0$; reembolsos $D_j$ en $s_j = j \/ f$; tipo por periodo #box($i = r \/ f$), de modo que $p_(j + 1) = (1 + i) p_j - D_(j + 1)$. Dividiendo por $(1 + i)^(j + 1)$ y sumando (suma telescópica):
   $
     0 = p_N (1 + i)^(-N) = C - sum_(j = 1)^N D_j (1 + i)^(-j).
   $

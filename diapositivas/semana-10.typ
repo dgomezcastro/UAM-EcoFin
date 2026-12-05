@@ -464,7 +464,7 @@ el coste en $t_0$ de la cartera que replica $V_(t_0 + Delta t)$.
   ),
   [
     #set par(justify: false)
-    _Put_ con $K = 1$, $sigma = 0.3$, $r = 0.1$, $T = 1$; CRR, $N = 30$.
+    _Put_ con $K = 1$, $sigma = 0.3$, #box($r = 0.1$), $T = 1$; CRR, $N = 30$.
 
     - La americana nunca está por debajo del pago: si $S_0$ es pequeño, *coincide* con él.
     - La europea puede valer *menos* que el pago inmediato.

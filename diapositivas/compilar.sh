@@ -5,8 +5,8 @@
 #   diapositivas/compilar.sh          # todo el curso -> diapositivas/diapositivas.pdf
 #   diapositivas/compilar.sh 5 6      # semanas sueltas -> diapositivas/semana-05.pdf, ...
 #
-# Descarga las fuentes (Lato 2.0 y Fira Mono, licencia OFL; Lete Sans Math,
-# OFL/LPPL) en diapositivas/fuentes la primera vez. Para la versión sin
+# Descarga las fuentes (Fira Sans, Fira Math y Fira Mono, licencia OFL) en
+# diapositivas/fuentes la primera vez. Para la versión sin
 # animaciones (para los alumnos), que se guarda con el sufijo -handout:
 #   HANDOUT=true diapositivas/compilar.sh     # -> diapositivas/diapositivas-handout.pdf
 set -euo pipefail
@@ -34,17 +34,17 @@ ctan() { # ruta dentro de CTAN
     "https://mirrors.mit.edu/CTAN/$1" "https://ctan.math.illinois.edu/$1"
 }
 
-# Lato 2.0 completa (Google Fonts solo distribuye la versión 1, sin pesos intermedios).
-for estilo in Light LightItalic Regular Italic Medium MediumItalic Semibold SemiboldItalic Bold BoldItalic; do
-  ctan "fonts/lato/truetype/Lato-$estilo.ttf"
+for estilo in Light LightItalic Regular Italic Medium MediumItalic SemiBold SemiBoldItalic Bold BoldItalic; do
+  ctan "fonts/fira/opentype/FiraSans-$estilo.otf"
 done
 descargar FiraMono-Regular.ttf https://github.com/google/fonts/raw/main/ofl/firamono/FiraMono-Regular.ttf
-ctan fonts/lete-sans-math/LeteSansMath.otf
+ctan fonts/firamath/FiraMath-Regular.otf
 
 compilar() { # salida [opciones extra]
   local salida=$1
   shift
-  typst compile --root . --font-path "$FUENTES" \
+  # Sin las fuentes del sistema, para que todos los ordenadores (y GitHub) usen los mismos archivos.
+  typst compile --root . --ignore-system-fonts --font-path "$FUENTES" \
     --input handout="${HANDOUT:-false}" "$@" diapositivas/diapositivas.typ "$salida"
 }
 

@@ -573,7 +573,7 @@ $
 *Tres ecuaciones y dos incógnitas*: en general no hay solución.
 
 #ejemplo[
-  _Call_ con $K = 1$ en el ejemplo: pago $(1, 0, 0)$. Las dos últimas ecuaciones, $theta^((1)) + theta^((2)) = 0$ y $theta^((1)) \/ 2 + theta^((2)) = 0$, obligan a $bold(theta) = bold(0)$, y la primera falla.
+  _Call_ con $K = 1$ en el ejemplo: pago $(1, 0, 0)$. Las dos últimas ecuaciones, #box($theta^((1)) + theta^((2)) = 0$) y $theta^((1)) \/ 2 + theta^((2)) = 0$, obligan a $bold(theta) = bold(0)$, y la primera falla.
 ]
 
 El mercado ${S, B}$ es *incompleto*: no todo derivado se puede replicar.

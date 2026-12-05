@@ -722,7 +722,7 @@ Vender opciones es cobrar una prima a cambio de asumir un riesgo, a veces *ilimi
 #pause
 
 *Solución.*
-+ Si $S_T >= K$, el primer término es $S_T - K$ y el segundo $0$; si $S_T < K$, al revés. _Call_ larga $+$ _put_ corta $=$ _forward_ largo con precio $K$.
++ Si $S_T >= K$, el primer término es $S_T - K$ y el segundo $0$; si $S_T < K$, al revés. _Call_ larga~$+$~_put_ corta~$=$~_forward_ largo con precio $K$.
 + El pago es $|S_T - K|$: gana si el precio se mueve mucho, en cualquier dirección. Es una apuesta por la *volatilidad*.
 
 #nota[De (1) saldrá una relación entre $C_0$ y $P_0$: la paridad _put-call_ (semana 6).]

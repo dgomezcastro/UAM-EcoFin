@@ -732,7 +732,7 @@ $
 
 #pause
 
-#observacion[Con $sigma = 0$ el activo es determinista, $S_T = S_0 e^(r T)$, y la _call_ vale $e^(-r T) (S_0 e^(r T) - K)_+ = (S_0 - K e^(-r T))_+$.]
+#observacion[Con $sigma = 0$ el activo es determinista, $S_T = S_0 e^(r T)$, y la _call_ vale #box($e^(-r T) (S_0 e^(r T) - K)_+ = (S_0 - K e^(-r T))_+$).]
 
 === Volatilidad implícita
 
@@ -761,7 +761,7 @@ $
 #pause
 
 *Solución.*
-- $C_0 >= S_0$: vender la _call_ y comprar la acción. Hoy $C_0 - S_0 >= 0$; en $T$, $S_T - (S_T - K)_+ = min(S_T, K) > 0$.
+- $C_0 >= S_0$: vender la _call_ y comprar la acción. Hoy $C_0 - S_0 >= 0$; en $T$, #box($S_T - (S_T - K)_+ = min(S_T, K) > 0$).
 - $C_0 <= S_0 - K e^(-r T)$: comprar la _call_, vender en corto la acción y prestar $K e^(-r T)$. Hoy $>= 0$; en $T$, $(S_T - K)_+ - S_T + K = (K - S_T)_+ >= 0$, y $> 0$ si $S_T < K$.
 - $C_0 <= 0$: comprar la _call_; su pago es $>= 0$, y $> 0$ con probabilidad positiva.
 
