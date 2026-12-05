@@ -78,7 +78,7 @@ $
   p_"fijo" (t) = sum_(i=1)^(n) c_i p(t, T_i) + K p(t, T_n).
 $<eq-bonocuponfijo>
 
-#ejercicio-apuntes("3.2")
+#ejercicio-apuntes("3.1")
 
 #example[Valoración de bono de cupón fijo][
   Supongamos que conocemos los tipos cero para composición continua como en la @table-interes-tiposzerotesoro (que más adelante veremos cómo calcular)
@@ -209,7 +209,7 @@ $
 $<eq-bonolibor>
 En particular, si el bono se emite en $T_0 = 0$, entonces $p_"var" (0) = 1$.
 
-#ejercicio-apuntes("3.6")
+#ejercicio-apuntes("3.2")
 
 == Derivados
 
@@ -274,7 +274,7 @@ $
 $
 Si $r$ es constante entonces el precio de un futuro (_future_) es el mismo que el de un _forward_, aunque la justificación es complicada; ver #cite(<Hull2015>, form: "prose").
 
-#ejercicio-apuntes("3.8", breakable: true)
+#ejercicio-apuntes("3.3", breakable: true)
 
 === _Swaps_
 
@@ -414,6 +414,6 @@ Si el valor es menor o igual $S_T <= K$, entonces no la ejerzo, y no ganaré nad
 Su valor hoy, que es lo que queremos fijar, es $C_0$.
 
 Concluimos la sección con dos ejercicios sobre la TAE.
-#ejercicio-apuntes("3.10")
+#ejercicio-apuntes("3.4")
 
-#ejercicio-apuntes("3.11")
+#ejercicio-apuntes("3.5")

@@ -1,5 +1,5 @@
 #import "math.typ": *
-#import "../ejercicios/indice.typ": ficha
+#import "../../ejercicios/indice.typ": ficha, enunciado-completo
 
 #import "@preview/itemize:0.2.0" as el
 
@@ -76,7 +76,7 @@
 #let (exercise-counter, exercise-box, exercise, show-exercise) = make-frame(
   "exercise",
   theorion-i18n-map.at("exercise"),
-  counter: theorem-counter,
+  inherited-levels: 1,
   render: fancy-box.with(
     get-border-color: _ => luma(130),
     get-body-color: _ => luma(245),
@@ -86,10 +86,11 @@
 
 #let ejercicio-apuntes(numero, ..opciones) = {
   let datos = ficha(numero)
+  let cuerpo = enunciado-completo(datos)
   if datos.titulo == none {
-    exercise(..opciones, datos.enunciado)
+    exercise(..opciones, cuerpo)
   } else {
-    exercise(..opciones, datos.titulo, datos.enunciado)
+    exercise(..opciones, datos.titulo, cuerpo)
   }
 }
 

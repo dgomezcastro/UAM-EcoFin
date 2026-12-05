@@ -173,7 +173,7 @@ La idea de arbitraje sigue siendo que conseguiremos dinero sin poner nada de nue
   $
 ]
 
-#ejercicio-apuntes("6.8")
+#ejercicio-apuntes("6.4")
 
 == Valoración por replicación
 
@@ -239,7 +239,7 @@ $
     EE^QQ lr([tilde(S)_(t+Delta t) | tilde(S_t) = s], size: #200%) = s "para todo" s "tal que" PP(tilde(S_t) = s) > 0
   $
 ]
-#ejercicio-apuntes("6.12")
+#ejercicio-apuntes("6.5")
 
 
 Deducimos de nuevo que
@@ -379,7 +379,7 @@ $
   Lo que concluye la demostración.
 ]
 
-#ejercicio-apuntes("6.17")
+#ejercicio-apuntes("6.6")
 
 == Opciones americanas
 
@@ -401,7 +401,7 @@ $<eq-arbol-americana>
 Dado que $V_t$ depende solo del valor "futuro", podemos resolver este sistema a tiempo $t = T - Delta t, T - 2 Delta t, dots.c$.
 
 Hasta ahora hemos demostrado la valoración de derivados a tiempo $T$, pero no de frontera libre. Se propone el siguiente ejercicio.
-#ejercicio-apuntes("6.18")
+#ejercicio-apuntes("6.7")
 
 Para calcular estos valores a lo largo del árbol, vamos a considerar
 $
@@ -419,7 +419,7 @@ $
   )
 $
 
-#ejercicio-apuntes("6.19")
+#ejercicio-apuntes("6.8")
 
 
 == Filtraciones y valor de una call en tiempo $t$
@@ -440,7 +440,7 @@ Definimos la siguiente sucesión de $sigma$-álgebras:
   $
 - Repetimos este proceso hasta que $cal(F)_T = 2^Omega$.
 
-#ejercicio-apuntes("6.20")
+#ejercicio-apuntes("6.9")
 
 #definition[
   Una filtración es una sucesión no decreciente de $sigma$-álgebras
@@ -449,12 +449,12 @@ Definimos la siguiente sucesión de $sigma$-álgebras:
   $
 ]
 
-#ejercicio-apuntes("6.22")
+#ejercicio-apuntes("6.10")
 
 === Filtraciones y procesos
 
 Una vez tenemos la construcción rigurosa, señalamos que la condición de "utilizar la información conocida" puede escribirse en términos de las filtraciones.
-#ejercicio-apuntes("6.23")
+#ejercicio-apuntes("6.11")
 
 #remark[
   Los productos son procesos $H_t$ adaptados a $cal(F)_t$,

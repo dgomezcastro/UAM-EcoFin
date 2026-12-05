@@ -224,7 +224,7 @@ $
 $
 El resultado queda expresado en años.
 
-#ejercicio-apuntes("1.4")<ex-años>
+#ejercicio-apuntes("1.1")<ex-años>
 
 ==== Almacenar tiempo en ordenadores
 

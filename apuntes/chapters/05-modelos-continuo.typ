@@ -163,7 +163,7 @@ $
 $
 Y esta construcción puede extenderse por continuidad a todo $LL^2(0,T)$.
 
-#ejercicio-apuntes("7.5")
+#ejercicio-apuntes("7.2")
 
 La elección del punto $A_(t_i)$ en la suma de Riemann es completamente intencional. También se puede construir la integral de Stratonovich
 $
@@ -186,7 +186,7 @@ $
 $
 De esta forma, obtenemos que asintóticamente $(W_(t + Delta t) - W_(t))^2 approx Delta t$ es una cantidad determinista.
 
-#ejercicio-apuntes("7.6")
+#ejercicio-apuntes("7.3")
 === Regla de la cadena
 
 Sea $X_t$ solución de @eq-Itodifferential y $u : [0,T] times RR -> RR$ regular. Queremos ver qué ecuación satisface $Y_t = u(t, X_t)$. Usando desarrollos de Taylor escribimos
@@ -232,11 +232,11 @@ Algunas de ellas admiten resolución analítica.
 
 === Resolución analítica
 
-#ejercicio-apuntes("7.8", breakable: true)
+#ejercicio-apuntes("7.4", breakable: true)
 
-#ejercicio-apuntes("7.9", breakable: true)<ex-brownianogeometrico>
+#ejercicio-apuntes("7.5", breakable: true)<ex-brownianogeometrico>
 
-#ejercicio-apuntes("7.10")
+#ejercicio-apuntes("7.6")
 
 === Resolución numérica
 
@@ -363,13 +363,13 @@ Vamos a demostrar la siguiente fórmula de valoración de varias formas distinta
 ]
 Nótese que @eq-BlackScholes-call no involucra a $mu$.
 
-#ejercicio-apuntes("7.13")<ex-blackscholes-call-riskfreemeasure>
+#ejercicio-apuntes("7.7")<ex-blackscholes-call-riskfreemeasure>
 
-#ejercicio-apuntes("7.14")
+#ejercicio-apuntes("7.8")
 
 Otra opción para deducir esta fórmula consiste en escribir el precio de una opción _call_ europea a partir de una Ecuación en Derivadas Parciales (EDP).
 
-#ejercicio-apuntes("7.15", breakable: true)
+#ejercicio-apuntes("7.9", breakable: true)
 
 
 

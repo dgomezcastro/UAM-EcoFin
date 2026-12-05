@@ -1,8 +1,0 @@
-#let titulo = none
-#let enunciado = [
-  + Valorar una opción _call_ europea donde
-    $
-      S_0 = 1, u=1.2, d=0.9, K=1, r=0, T=1, N = 2
-    $
-  + Escribir un programa que permita valorar opciones europeas de manera automática.
-]

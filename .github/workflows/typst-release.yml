@@ -40,7 +40,8 @@ jobs:
 
             - name: Compile Typst document
               run: |
-                  typst compile apuntes/ecofin.typ ecofin.pdf
+                  typst compile --root . apuntes/ecofin.typ ecofin.pdf
+                  typst compile --root . ejercicios/ejercicios.typ ejercicios.pdf
 
             # Las dos versiones se compilan a la vez. Antes se compila la semana 1 sola, que
             # descarga las fuentes y los paquetes que falten, para no descargarlos dos veces a la vez.
@@ -68,5 +69,6 @@ jobs:
                   body: "Auto-generated release for ${{ steps.vars.outputs.sha }}"
                   files: |
                       ecofin.pdf
+                      ejercicios.pdf
                       diapositivas.pdf
                       diapositivas-handout.pdf

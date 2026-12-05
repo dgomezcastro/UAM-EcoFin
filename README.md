@@ -1,51 +1,32 @@
 # Economía y Finanzas Matemáticas
-## Universidad Autónoma de Madrid
 
-### [Guía Docente 2026-2027](https://secretaria-virtual.uam.es/doa/consultaPublica/look%5bconpub%5dMostrarPubGuiaDocAs?entradaPublica=true&idiomaPais=es.ES&_anoAcademico=2026&_codAsignatura=16461)
+Universidad Autónoma de Madrid · David Gómez-Castro · [Guía docente 2026-2027](https://secretaria-virtual.uam.es/doa/consultaPublica/look%5bconpub%5dMostrarPubGuiaDocAs?entradaPublica=true&idiomaPais=es.ES&_anoAcademico=2026&_codAsignatura=16461)
 
-### [Descargar PDF de las notas](https://github.com/dgomezcastro/UAM-EcoFin/releases/latest/download/ecofin.pdf)
+**PDF del curso** · [Apuntes](https://github.com/dgomezcastro/UAM-EcoFin/releases/latest/download/ecofin.pdf) · [Ejercicios](https://github.com/dgomezcastro/UAM-EcoFin/releases/latest/download/ejercicios.pdf) · [Diapositivas](https://github.com/dgomezcastro/UAM-EcoFin/releases/latest/download/diapositivas-handout.pdf) · [Diapositivas con animaciones](https://github.com/dgomezcastro/UAM-EcoFin/releases/latest/download/diapositivas.pdf)
 
-Las notas del curso están creadas con `typst` y las fuentes del documento y las figuras se encuentran en la carpeta [apuntes](apuntes).
+## Programa semanal
 
-### [Descargar PDF de las diapositivas](https://github.com/dgomezcastro/UAM-EcoFin/releases/latest/download/diapositivas-handout.pdf)
+Los números de ejercicio coinciden con los de los apuntes y del cuaderno de ejercicios.
 
-También está disponible la [versión con animaciones](https://github.com/dgomezcastro/UAM-EcoFin/releases/latest/download/diapositivas.pdf), la que se proyecta en clase.
+| Semana | Tema | En clase | Para casa | Cuadernos de Julia |
+| ---: | --- | --- | --- | --- |
+| 1 | Introducción al mercado financiero | — | — | [Lognormalidad](pluto-notebooks/log-normality.jl) |
+| 2 | Tipos de interés, capitalización, préstamos, rentas y TAE | — | 2.1, 1.1, 2.2, 2.3, 2.4, B.1, 3.4, 3.5 | [Amortización de una hipoteca](pluto-notebooks/mortgage.jl) |
+| 3 | Bonos, rendimientos y curva cupón cero | 3.1 | 3.2 | — |
+| 4 | Acciones, contratos a plazo, permutas y opciones | — | 3.3 | — |
+| 5 | Modelo binomial de un periodo, arbitraje y replicación | 4.2, 4.3 | 4.1 | [Valor de carteras](pluto-notebooks/oneperiod-portfolio.jl) |
+| 6 | Valoración bajo la medida de riesgo neutro | 4.4 | 5.1 | [Medidas de riesgo neutro](pluto-notebooks/trinomial-riskfreemeasure.jl) |
+| 7 | Modelo matricial de un periodo y mercados completos e incompletos | 5.3 | 5.2, 5.4 | — |
+| 8 | Árboles binomiales, carteras y arbitraje. **Examen parcial** | 6.2, 6.3 | 6.1, 6.4 | — |
+| 9 | Árbol de Jarrow–Rudd, medida de riesgo neutro y opciones europeas | 6.5 | 6.6 | [Call europea](pluto-notebooks/binomial-tree-call.jl) |
+| 10 | Opciones americanas y ejercicio óptimo | 6.7, 6.9, 6.11 | 6.8, 6.10 | — |
+| 11 | Paseos aleatorios y movimiento browniano | 7.1 | — | [Distribución de paseos aleatorios](pluto-notebooks/random-walk-density.jl) · [Límite browniano](pluto-notebooks/random-walk-limit.jl) |
+| 12 | Cálculo de Itô | 7.2 | 7.3 | [Variación cuadrática](pluto-notebooks/brownian-dW-squared.jl) · [Itô y Stratonovich](pluto-notebooks/ito-v-stratonovich.jl) |
+| 13 | Ecuaciones diferenciales estocásticas | — | 7.4, 7.5, 7.6 | [Euler–Maruyama](pluto-notebooks/euler-maruyama.jl) |
+| 14 | Black–Scholes, valoración de opciones y volatilidad implícita | 7.7, 7.8 | 7.9 | [Límite del precio binomial](pluto-notebooks/binomial-tree-call-limit.jl) |
+| 15 | Carteras en tiempo continuo (repaso de 7.7 y 7.9) | — | — | [Correlación entre acciones](pluto-notebooks/stock-correlation.jl) |
 
-Las diapositivas de clase están creadas con `typst` y [touying](https://touying-typ.github.io) (tema Metropolis) y sus fuentes se encuentran en la carpeta [diapositivas](diapositivas). Se compilan con `diapositivas/compilar.sh` (todo el curso) o `diapositivas/compilar.sh 5` (solo la semana 5); con `HANDOUT=true` delante se obtiene la versión sin animaciones.
-
-### Distribución horaria del curso
-
-Estas notas corresponde al curso impartido en 2026-2027 por David Gómez-Castro.
-
-El curso consta de 15 semanas:
-1. Introducción. El mercado financiero. <br> [Notebook: comprobando la log-normalidad en datos de mercado](pluto-notebooks/log-normality.jl)
-1. Tipos de interés: interés compuesto, interés continuo, capitalización, préstamos y rentas, fórmulas de amortización, TAE. 
-    <br> [Notebook: amortización de una hipoteca](pluto-notebooks/mortgage.jl)
-1. Activos de renta fija: bonos, rendimientos, estructura temporal de tipos y curva cupón-cero
-1. Instrumentos financieros: acciones, contratos a plazo, _swaps_, opciones europeas y americanas, otros derivados
-1. El modelo binomial de un periodo: carteras, arbitraje, valoración por replicación de opciones europeas. 
-    <br> [Notebook: valor de carteras](pluto-notebooks/oneperiod-portfolio.jl) 
-1. El modelo binomial de un periodo: la medida de riesgo neutro
-    <br> [Notebook: medidas libres de riesgo en el modelo trinomial](pluto-notebooks/trinomial-riskfreemeasure.jl)
-1. El modelo matricial para un periodo de tiempo: teorema fundamental de valoración, mercados completos e incompletos
-1. Árboles binomiales: carteras y arbitraje. Examen parcial.
-1. Árboles binomiales: construcción del modelo de Jarrow-Rudd, medida libre de riesgo y opciones europeas. 
-    <br> [Notebook: el valor de una _call_ europea](pluto-notebooks/binomial-tree-call.jl)
-1. Árboles binomiales: opciones americanas y ejercicio óptimo
-1. Paseos aleatorios y movimiento Browniano. 
-    <br> [Notebook: estudio de paseos aleatorios](pluto-notebooks/random-walk-density.jl)
-    <br> [Notebook: de paseos aleatorios a movimiento Browniano](pluto-notebooks/random-walk-limit.jl)
-1. Cálculo de Itô
-    <br> [Notebook: justificación visual de $(d W_t)^2=dt$](pluto-notebooks/brownian-dW-squared.jl)
-    <br> [Notebook: comparación de las integrales de Itô y Stratonovich de $W_t d W_t$](pluto-notebooks/ito-v-stratonovich.jl)
-1. Ecuaciones diferenciales estocásticas
-    <br> [Notebook: el método numérico de Euler-Maruyama](pluto-notebooks/euler-maruyama.jl)
-1. Black-Scholes: límite de árboles al continuo, opción europea, volatilidad implícita.
-    <br> [Notebook: el precio de _calls_ europeas como límite del árbol binomial](pluto-notebooks/binomial-tree-call-limit.jl)
-1. Carteras en tiempo continuo. 
-    <br> [Notebook: comprobando la correlación en el mercado](pluto-notebooks/stock-correlation.jl)
-
-### Uso de los notebooks
+## Uso de los notebooks
 
 Los notebooks del curso sirven para ilustrar algunos de los conceptos presentados. Están creados con `julia` y `Pluto.jl`. 
 Cada notebook es un sólo archivo `.jl` (autocontenido) que puede descargar haciendo click en el link correspondiente y luego en el botón "Download raw".
@@ -70,4 +51,4 @@ Una vez instalado, podemos ejecutar `Pluto.jl` tantas veces como queramos para
 Se puede crear una versión estática de los notebooks con 
 ```
 julia -e "using PlutoSliderServer; PlutoSliderServer.export_directory(\".\", Export_output_dir=\"html/\")"
-````
+```

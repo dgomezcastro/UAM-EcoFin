@@ -86,7 +86,7 @@ Nótese que como $cal(F)$ es la $sigma$-álgebra discreta, cualquier derivado cu
 Lo más habitual es que el valor de estos derivados a tiempo $T$ se escriba en función de $S_T$, en lugar de $Omega$. Por esto, es frecuente hablar de _contingent claims_.
 
 
-#ejercicio-apuntes("4.3")
+#ejercicio-apuntes("4.1")
 
 // TODO FINISH
 
@@ -116,7 +116,7 @@ Algunos autores la denotan $V^(bold(theta))$ para especificar que lo importante 
   caption: "Evolución de una cartera",
 )<fig:binomial_cartera>
 
-#ejercicio-apuntes("4.4", breakable: true)
+#ejercicio-apuntes("4.2", breakable: true)
 
 #definition[Cartera en un mercado sobre el modelo @eq-unperiodo-2states][
   Si en el modelo @eq-unperiodo-2states contamos con derivados de valor $S^((1)), dots.c, S^((N))$, una cartera en el mercado ${S^((1)), dots.c, S^((N))}$ consiste en una combinación de estos activos en cantidades $theta^((i)) in RR$.
@@ -225,7 +225,7 @@ $
   $<eq-binomial-condicion-no-arbitraje>
 ]
 
-#ejercicio-apuntes("4.9", breakable: true)<ex-unperiodo-2states-forward>
+#ejercicio-apuntes("4.3", breakable: true)<ex-unperiodo-2states-forward>
 
 // #proof[
 //   Supongamos que $F_0 > S_0 e^(r T)$. Entonces, en mercado de activos $(S_t, B_t, H_t)$, podemos construimos la cartera de valor
@@ -428,7 +428,7 @@ Veamos, por último, que este precio garantiza la ausencia de arbitraje.
 
 
 
-#ejercicio-apuntes("4.21")<ex-unperiodo-putcall>
+#ejercicio-apuntes("4.4")<ex-unperiodo-putcall>
 
 // De manera similar, para una _call_ y _put_ europeas, se tiene
 // $
@@ -574,7 +574,7 @@ $
   cal(C)_0 := lr({e^(-r T) EE^QQ [C_T] : QQ "es medida de riesgo neutro para" {S,B}}, size: #150%)
 $
 
-#ejercicio-apuntes("5.3")
+#ejercicio-apuntes("5.1")
 
 == Modelo matricial: $N$ activos y $M$ estados
 
@@ -683,7 +683,7 @@ Nos permite probar este teorema.
 La base de la prueba es que el subespacio $A$ y el símplex $Delta subset K$ pueden separarse por un hiperplano, al estilo del teorema de Hahn-Banach.
 Otra prueba usando este teorema puede verse en #cite(<etheridgeCourseFinancialCalculus>, supplement: "Teorema 1.5.2").
 
-#ejercicio-apuntes("5.7")
+#ejercicio-apuntes("5.2")
 
 === Medida de riesgo neutro
 Dado un vector de estado, tenemos una forma de construir la medida de riesgo neutro
@@ -697,7 +697,7 @@ $
   EE^QQ [bold(S)_T] = bold(S)_0 / psi_0.
 $
 
-#ejercicio-apuntes("5.8")
+#ejercicio-apuntes("5.3")
 
 Si existe este factor de descuento se puede construir el bono natural dado por $B_0 = 1$ y $B_T = 1/psi_0$.
 El precio descontado $tilde(bold(S))_t = bold(S)_t \/ B_t$, es decir $tilde(bold(S))_0 = bold(S)_0$ y $tilde(bold(S))_T = psi_0 bold(S)_T$, es una martingala respecto de $QQ$.
@@ -730,7 +730,7 @@ $<eq-Nestados-valoracion-riesgoneutro>
   En el resultado anterior se tiene también $arrow.l.double$: si $op("rango")(D) < M$, existe $bold(k) in ker D$ no nulo, y $bold(psi) + epsilon bold(k)$ es otro vector de estado para $epsilon$ suficientemente pequeño.
 ]
 
-#ejercicio-apuntes("5.10")
+#ejercicio-apuntes("5.4")
 
 === Volatilidad de una cartera
 

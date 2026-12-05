@@ -4,7 +4,7 @@ Este repositorio reúne los materiales de Economía y Finanzas Matemáticas de l
 
 ## Apuntes y numeración de los ejercicios
 
-Cada enunciado se edita en `apuntes/ejercicios/<capítulo>/<número>.typ`. Por ejemplo, el ejercicio 6.17 está en `apuntes/ejercicios/6/6.17.typ`. El capítulo lo incorpora con `#ejercicio-apuntes("6.17")` y el solucionario importa la misma ficha.
+Cada enunciado se edita en `ejercicios/<capítulo>/<número>.typ`. Por ejemplo, el ejercicio 6.6 está en `ejercicios/6/6.6.typ`. El capítulo lo incorpora con `#ejercicio-apuntes("6.6")` y el solucionario importa la misma ficha. El cuaderno de ejercicios usa el orden de `ejercicios/cuaderno.typ`; al añadir una ficha, inclúyela también allí.
 
 | Archivo en `apuntes/chapters/` | Capítulo de los apuntes |
 | --- | --- |
@@ -17,10 +17,11 @@ Cada enunciado se edita en `apuntes/ejercicios/<capítulo>/<número>.typ`. Por e
 | `06-repaso-estadistica.typ` | Apéndice A |
 | `07-tae.typ` | Apéndice B |
 
-Ejercicios, ejemplos, teoremas y definiciones comparten contador. Desde la raíz, compila los apuntes y comprueba los números impresos:
+Los ejercicios tienen un contador propio que empieza en 1 en cada capítulo y apéndice. Desde la raíz, compila los apuntes y comprueba los números impresos:
 
 ```sh
-typst compile apuntes/ecofin.typ
+typst compile --root . ejercicios/ejercicios.typ
+typst compile --root . apuntes/ecofin.typ
 pdftotext -layout apuntes/ecofin.pdf - | rg '^\s*Ejercicio [0-9A-Z]+\.[0-9]+'
 ```
 
@@ -33,7 +34,7 @@ El tema de Touying y los bloques `#ejercicio`, `#definicion`, `#para-casa` y `#n
 En clase se plantean como ejercicios únicamente los de los apuntes. Si hace falta práctica adicional, preséntala como `#ejemplo` o en el texto. La ubicación de la llamada al ejercicio en el **capítulo** determina cómo llevarlo a las diapositivas:
 
 - **En medio del texto.** Enuncia el ejercicio con `#ejercicio` en la diapositiva correspondiente. Resuélvelo en esa misma diapositiva o en la siguiente, identificada como solución.
-- **Al cierre de una sección.** Reserva el ejercicio para casa. En la última diapositiva de la clase que cubre ese contenido, utiliza `=== Ejercicios para casa` y `#para-casa`. Cada entrada contiene únicamente el número del PDF (por ejemplo, «Ejercicio 6.17») y una descripción de una línea.
+- **Al cierre de una sección.** Reserva el ejercicio para casa. En la última diapositiva de la clase que cubre ese contenido, utiliza `=== Ejercicios para casa` y `#para-casa`. Cada entrada contiene únicamente el número del PDF (por ejemplo, «Ejercicio 6.6») y una descripción de una línea.
 
 Para clasificar un ejercicio, lee qué viene después de su llamada. Omite las etiquetas, los comentarios y los demás ejercicios consecutivos. Si lo siguiente es un encabezado de cualquier nivel o el final del capítulo, el ejercicio cierra la sección. Si le sigue texto, una definición o un ejemplo, se resuelve en clase. Revisa esta clasificación cuando cambie la estructura de los apuntes.
 
