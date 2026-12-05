@@ -23,6 +23,18 @@ jobs:
                   path: diapositivas/fuentes
                   key: fuentes-${{ hashFiles('diapositivas/compilar.sh') }}
 
+            # Los paquetes de Typst (@preview/...) también se guardan. La clave son las versiones
+            # que importan los .typ: si se cambia alguna, se descargan de nuevo.
+            - name: Typst packages key
+              id: paquetes
+              run: echo "hash=$(git grep -h -o -E '@preview/[a-z0-9-]+:[0-9.]+' -- '*.typ' | sort -u | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+
+            - name: Cache Typst packages
+              uses: actions/cache@v6
+              with:
+                  path: ~/.cache/typst/packages
+                  key: typst-paquetes-${{ steps.paquetes.outputs.hash }}
+
             - name: Set up Typst
               uses: typst-community/setup-typst@v3
 
@@ -30,10 +42,17 @@ jobs:
               run: |
                   typst compile apuntes/ecofin.typ ecofin.pdf
 
+            # Las dos versiones se compilan a la vez. Antes se compila la semana 1 sola, que
+            # descarga las fuentes y los paquetes que falten, para no descargarlos dos veces a la vez.
             - name: Compile slides
               run: |
-                  bash diapositivas/compilar.sh
-                  HANDOUT=true bash diapositivas/compilar.sh
+                  bash diapositivas/compilar.sh 1
+                  bash diapositivas/compilar.sh &
+                  animado=$!
+                  HANDOUT=true bash diapositivas/compilar.sh &
+                  handout=$!
+                  wait $animado
+                  wait $handout
                   cp diapositivas/diapositivas.pdf diapositivas.pdf
                   cp diapositivas/diapositivas-handout.pdf diapositivas-handout.pdf
 

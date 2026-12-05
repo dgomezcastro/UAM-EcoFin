@@ -91,6 +91,23 @@
   res
 }
 
+// Último encabezado de nivel ≤ `nivel` en la página actual o antes. Hace lo mismo que
+// `utils.current-heading` de touying, que filtra *todos* los encabezados del documento
+// en cada página (coste cuadrático: con el curso entero, la compilación pasaba de
+// segundos a minutos y de cientos de MB a GB). Aquí bastan `before`/`after`, que
+// resuelve Typst. Los encabezados de la misma página pueden quedar detrás de
+// `here()` (la cabecera se coloca antes que el cuerpo), de ahí el segundo bucle.
+#let _encabezado-actual(nivel) = {
+  let sel = range(2, nivel + 1).fold(heading.where(level: 1), (s, k) => s.or(heading.where(level: k)))
+  let pagina = here().page()
+  let actual = query(sel.before(here())).at(-1, default: none)
+  for h in query(sel.after(here())) {
+    if h.location().page() != pagina { break }
+    actual = h
+  }
+  actual
+}
+
 // ---------------------------------------------------------------------------
 // Diapositivas
 // ---------------------------------------------------------------------------
@@ -153,7 +170,10 @@
         if title != auto {
           utils.fit-to-width(grow: false, 100%, title)
         } else {
-          utils.call-or-display(self, self.store.header)
+          context {
+            let h = _encabezado-actual(self.slide-level)
+            if h != none { utils.fit-to-width(grow: false, 100%, h.body) }
+          }
         }
       },
     )
@@ -292,7 +312,8 @@
     block(text(size: 1.45em, weight: "regular", fill: self.colors.neutral-darkest, par(
       leading: 0.45em,
       justify: false,
-      utils.display-current-heading(level: level, numbered: false, style: auto),
+      // 0.715em: como `utils.display-current-heading`, que reduce así los encabezados de nivel 1.
+      context text(size: 0.715em, _encabezado-actual(level).body),
     )))
     v(0.5em)
     line(length: 3.5em, stroke: 2pt + self.colors.primary)
@@ -326,11 +347,7 @@
     show: pad.with(x: 14%)
     _rotulo(context [Semana #_num-semana() · Clase #_clase.get().first()])
     v(0.5em)
-    text(size: 1.5em, fill: self.colors.neutral-darkest, utils.display-current-heading(
-      level: level,
-      numbered: false,
-      style: auto,
-    ))
+    text(size: 1.5em, fill: self.colors.neutral-darkest, context _encabezado-actual(level).body)
     v(0.4em)
     _barra-progreso(self, portada: true)
     v(0.6em)
@@ -592,7 +609,7 @@
   show: metropolis-theme.with(
     aspect-ratio: "16-9",
     footer: context {
-      if _semana.get().first() > 0 [Semana #_num-semana() · #utils.display-current-heading(level: 1, numbered: false)]
+      if _semana.get().first() > 0 [Semana #_num-semana() · #_encabezado-actual(1).body]
     },
     footer-right: context [#utils.slide-counter.display() / #utils.last-slide-number],
     config-info(
