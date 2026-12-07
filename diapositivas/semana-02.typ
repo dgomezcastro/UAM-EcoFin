@@ -532,6 +532,6 @@ Valor actual de lo prestado $=$ valor actual de lo devuelto, descontando *a la T
 
 #para-casa(
   ("B.1", [TAE sin gastos: comprobar que $"TAE" = (1 + r \/ f)^f - 1$.]),
-  ("3.4", [Financiar un teléfono: TIN del $0%$ con gastos o del $5%$ sin gastos.]),
-  ("3.5", [Una calculadora de la TAE: resolver su ecuación numéricamente.]),
+  ("3.5", [Financiar un teléfono: TIN del $0%$ con gastos o del $5%$ sin gastos.]),
+  ("3.6", [Una calculadora de la TAE: resolver su ecuación numéricamente.]),
 )

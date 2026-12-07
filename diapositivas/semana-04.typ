@@ -291,6 +291,17 @@ Quien tiene el activo cobra los dividendos; quien tiene el contrato, no. Con $q 
 
 Si $r$ es constante, el precio de un futuro coincide con el de un _forward_ (la justificación es complicada; ver Hull).
 
+=== Kalshi y Polymarket: ¿cerrará el barril por encima de 80 dólares?
+
+#block[
+  #set text(size: 0.81em)
+  #include "../apuntes/ejemplos/petroleo.typ"
+]
+
+=== ¿Cómo cubrir la compra de petróleo?
+
+#ejercicio-apuntes("3.3")
+
 #focus-slide[
   Un contrato a plazo se valora *sin modelo*: \
   basta con $S_0$ y el tipo de interés. #v(0.6em)
@@ -335,7 +346,7 @@ Los del prestatario son los opuestos.
 
 === FRA: el tipo justo
 
-Si el FRA se firma sin que ninguna de las partes pague nada, $R^*$ es el tipo _forward_ con composición continua $R(0; T_1, T_2)$ (se demuestra en el Ejercicio 3.3).
+Si el FRA se firma sin que ninguna de las partes pague nada, $R^*$ es el tipo _forward_ con composición continua $R(0; T_1, T_2)$ (se demuestra en el Ejercicio 3.4).
 
 #pause
 
@@ -519,7 +530,7 @@ Dos películas recomendadas:
 === Ejercicios para casa
 
 #para-casa(
-  ("3.3", [_Forward rate agreement_: su valor y el tipo _forward_ que lo hace nulo.]),
+  ("3.4", [_Forward rate agreement_: su valor y el tipo _forward_ que lo hace nulo.]),
 )
 
 // ===========================================================================

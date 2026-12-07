@@ -11,9 +11,9 @@ Los números de ejercicio coinciden con los de los apuntes y del cuaderno de eje
 | Semana | Tema | Ejercicios | Cuadernos de Julia |
 | ---: | --- | --- | --- |
 | 1 | Introducción al mercado financiero | — | [Lognormalidad](pluto-notebooks/log-normality.jl) |
-| 2 | Tipos de interés, capitalización, préstamos, rentas y TAE | 1.1, 2.1–2.4, 3.4–3.5, B.1 | [Amortización de una hipoteca](pluto-notebooks/mortgage.jl) |
+| 2 | Tipos de interés, capitalización, préstamos, rentas y TAE | 1.1, 2.1–2.4, 3.5–3.6, B.1 | [Amortización de una hipoteca](pluto-notebooks/mortgage.jl) |
 | 3 | Bonos, rendimientos y curva cupón cero | 3.1–3.2 | — |
-| 4 | Acciones, contratos a plazo, permutas y opciones | 3.3 | — |
+| 4 | Acciones, contratos a plazo, futuros, permutas y opciones | 3.3–3.4 | — |
 | 5 | Modelo binomial de un periodo, arbitraje y replicación | 4.1–4.3 | [Valor de carteras](pluto-notebooks/oneperiod-portfolio.jl) |
 | 6 | Valoración bajo la medida de riesgo neutro | 4.4, 5.1 | [Medidas de riesgo neutro](pluto-notebooks/trinomial-riskfreemeasure.jl) |
 | 7 | Modelo matricial de un periodo y mercados completos e incompletos | 5.2–5.4 | — |

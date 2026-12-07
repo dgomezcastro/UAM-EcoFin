@@ -1,16 +1,9 @@
-#let titulo = [Forward rate agreement]
+#let titulo = [Cobertura de una compra de petróleo]
 #let contexto = [
-  Escribe $p(t,T)$ para el valor en $t$ de un euro pagadero en $T$. Valora el contrato desde el punto de vista de quien presta el nominal en $T_1$ y lo recupera con intereses en $T_2$.
+  Los dos contratos se liquidan sobre el mismo precio de cierre que paga la empresa en el mercado físico. Los importes y la comisión son hipotéticos.
 ]
-
 #let enunciado = [
-  En este contrato, en el que por convención se entra en $t = 0$, dos partes (prestamista o _lender_ y prestatario o _borrower_) acuerdan el préstamo de un principal $K$ con un tipo de interés $R^*$ en un periodo futuro $[T_1, T_2]$. Asumiendo que el tipo de composición es continuo, el _cash flow_ del prestamista es el siguiente:
-  - A tiempo $T_1$: $-K$
-  - A tiempo $T_2$: $K e^(R^* (T_2 - T_1))$.
-  El _cash flow_ del prestatario es, por supuesto, el opuesto. Se pide:
-  + Calcular el precio de este contrato, $Pi(t)$ para un tiempo $t < T_1$ dado en función del precio de cupón cero.
-  + Demostrar que si $Pi(0) = 0$ entonces el tipo $R^*$ coincide con el tipo _forward_ con composición continua
-    $
-      R(0; T_1, T_2) := - (log p(0, T_2) - log p(0, T_1)) / (T_2 - T_1).
-    $
+  Una empresa comprará un barril en $T$. Puede tomar una posición larga en un futuro a 80 dólares por barril o comprar por 0,40 dólares un «Sí» que paga 1 dólar si el barril cierra por encima de 80 y 0 en otro caso. La compra del «Sí» lleva una comisión de 0,02 dólares. Ignora intereses y otros gastos.
+
+  ¿Cuánto le cuesta el barril, descontada la ganancia de cada cobertura, si cierra a 80,01 dólares? ¿Y si cierra a 90? ¿Qué posición compensa los 9,99 dólares adicionales y qué riesgo cubre cada contrato?
 ]

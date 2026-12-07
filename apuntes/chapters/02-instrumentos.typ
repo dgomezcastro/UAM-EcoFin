@@ -274,7 +274,15 @@ $
 $
 Si $r$ es constante entonces el precio de un futuro (_future_) es el mismo que el de un _forward_, aunque la justificación es complicada; ver #cite(<Hull2015>, form: "prose").
 
-#ejercicio-apuntes("3.3", breakable: true)
+*Ejemplo. Futuros sobre petróleo y contratos sobre sucesos.*
+
+#include "../ejemplos/petroleo.typ"
+
+#ejercicio-apuntes("3.3")
+
+También puede fijarse hoy el tipo de interés de un préstamo que empezará en una fecha futura. El siguiente contrato aplica la valoración a plazo a ese préstamo.
+
+#ejercicio-apuntes("3.4", breakable: true)
 
 === _Swaps_
 
@@ -414,6 +422,6 @@ Si el valor es menor o igual $S_T <= K$, entonces no la ejerzo, y no ganaré nad
 Su valor hoy, que es lo que queremos fijar, es $C_0$.
 
 Concluimos la sección con dos ejercicios sobre la TAE.
-#ejercicio-apuntes("3.4")
-
 #ejercicio-apuntes("3.5")
+
+#ejercicio-apuntes("3.6")

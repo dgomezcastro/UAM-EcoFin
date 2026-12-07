@@ -66,6 +66,8 @@
 
 #ejercicio("3.5")
 
+#ejercicio("3.6")
+
 = Capítulo 4 · Modelo binomial: un solo activo con dos posibles estados
 
 #ejercicio("4.1")
