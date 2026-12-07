@@ -278,6 +278,10 @@ Si $r$ es constante entonces el precio de un futuro (_future_) es el mismo que e
 
 #include "../ejemplos/petroleo.typ"
 
+*Los mercados de predicción en España*
+
+#include "../ejemplos/mercados-prediccion-espana.typ"
+
 #ejercicio-apuntes("3.3")
 
 También puede fijarse hoy el tipo de interés de un préstamo que empezará en una fecha futura. El siguiente contrato aplica la valoración a plazo a ese préstamo.

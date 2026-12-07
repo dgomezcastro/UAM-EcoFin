@@ -1,0 +1,5 @@
+*Kalshi y Polymarket.* El 26 de mayo de 2026 la Dirección General de Ordenación del Juego anunció la apertura de expedientes por ofrecer presuntamente apuestas sin licencia en España. El Ministerio de Consumo ordenó el bloqueo cautelar de las webs de ambas plataformas. #link("https://ordenacionjuego.es/novedades/dgoj-abre-expediente-sancionador-plataformas-polymarket-kalshi-ordena-bloqueo-sus-webs")[Comunicado de la DGOJ].
+
+*Sanción a Kalshi.* El Ministerio concluyó que Kalshi había ofrecido juego en España sin la licencia exigida por la Ley 13/2011 (art. 39.a). Le impuso una multa de *5 millones de euros*, ordenó el cese inmediato de esa actividad y la inhabilitó durante *cuatro años* para realizar las actividades de juego reguladas por la ley y obtener licencia. #link("https://ordenacionjuego.es/cmis/document/alfresco/d9789b69-95e2-4ec0-b89b-6995e2fec071#page=14")[Resolución administrativa, págs. 14–15].
+
+El 4 de diciembre de 2026, la DGOJ incluyó a Kalshi en su #link("https://ordenacionjuego.es/novedades/consumo-publica-sanciones-firmes-ultimo-semestre-materia-juego-online")[relación de sanciones firmes].

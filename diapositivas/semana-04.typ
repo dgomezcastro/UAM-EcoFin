@@ -298,6 +298,10 @@ Si $r$ es constante, el precio de un futuro coincide con el de un _forward_ (la 
   #include "../apuntes/ejemplos/petroleo.typ"
 ]
 
+=== Los mercados de predicción en España
+
+#include "../apuntes/ejemplos/mercados-prediccion-espana.typ"
+
 === ¿Cómo cubrir la compra de petróleo?
 
 #ejercicio-apuntes("3.3")
