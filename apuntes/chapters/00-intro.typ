@@ -86,6 +86,15 @@ Hay algunas otras simplificaciones naturales que utilizaremos más adelante:
 ]
 
 
+*Ejemplo. La horquilla de una acción*
+
+#import "../ejemplos/horquilla.typ" as horquilla
+#horquilla.libro
+
+*¿A qué precio puede operar un inversor particular?*
+
+#horquilla.pantalla
+
 === Mercados#footnote[Adaptado de #cite(<Hull2015>, form: "prose")]
 
 Vamos a hablar ahora de dónde se compran y se venden estos activos y derivados. Principalmente podemos agruparlos en dos categorías.

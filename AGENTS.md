@@ -29,7 +29,9 @@ Si una edición cambia esos números, ajusta las fichas afectadas y sus llamadas
 
 ## Diapositivas de clase
 
-El tema de Touying y los bloques `#ejercicio-apuntes`, `#definicion`, `#para-casa` y `#notebook` se mantienen en `diapositivas/tema.typ`. Cada `diapositivas/semana-NN.typ` usa `=` para la semana, `==` para cada una de sus tres clases y `===` para cada diapositiva. Compila una semana con `diapositivas/compilar.sh 5` y el curso completo con `diapositivas/compilar.sh`. Usa `HANDOUT=true` para la versión sin animaciones. Los PDF compilados de las diapositivas quedan fuera del control de versiones.
+El tema de Touying y los bloques `#ejercicio-apuntes`, `#definicion`, `#para-casa` y `#notebook` se mantienen en `diapositivas/tema.typ`. Cada `diapositivas/semana-NN.typ` usa `=` para la semana, `==` para cada una de sus tres clases y `===` para cada diapositiva. Compila una semana con `diapositivas/compilar.sh 5` y el curso completo con `diapositivas/compilar.sh`. Usa `HANDOUT=true` para la versión sin animaciones.
+
+Los PDF compilados de los apuntes, los ejercicios y las diapositivas quedan fuera del control de versiones. En cada push a `main`, deja que GitHub Actions los genere y los publique como archivos adjuntos de la release.
 
 En clase se plantean como ejercicios únicamente los de los apuntes. Si hace falta práctica adicional, preséntala como `#ejemplo` o en el texto. La ubicación de la llamada al ejercicio en el **capítulo** determina cómo llevarlo a las diapositivas:
 

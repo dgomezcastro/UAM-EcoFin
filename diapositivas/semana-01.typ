@@ -170,6 +170,21 @@ Si hay bancos con inversiones del mismo plazo y distinto interés, hay arbitraje
   - El mercado es *líquido*: se compran o venden cantidades ilimitadas, y se puede pedir prestada cualquier cantidad de dinero.
 ]
 
+=== ¿Quién fija el bid y el ask de una acción?
+
+#import "../apuntes/ejemplos/horquilla.typ" as horquilla
+#block[
+  #set text(size: 0.83em)
+  #horquilla.libro
+]
+
+=== Si Bloomberg muestra 99,96 €, ¿puedo operar a ese precio?
+
+#block[
+  #set text(size: 0.88em)
+  #horquilla.pantalla
+]
+
 #focus-slide[
   ¿Dónde se compran y se venden \ estos activos y derivados? #v(0.6em)
   #text(size: 0.6em, fill: acento-claro)[Próxima clase: mercados, derivados y _traders_.]
