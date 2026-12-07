@@ -291,20 +291,6 @@ Quien tiene el activo cobra los dividendos; quien tiene el contrato, no. Con $q 
 
 Si $r$ es constante, el precio de un futuro coincide con el de un _forward_ (la justificación es complicada; ver Hull).
 
-=== Ejercicio
-
-#ejercicio[
-  Una acción sin dividendos cotiza a $S_0 = 50$ y $r = 3 %$.
-  + Calcular el precio a plazo a 6 meses.
-  + Un cliente nos ofrece *vendernos* la acción a plazo a 6 meses por $50$. ¿Cómo aprovecharlo? ¿Cuánto ganamos?
-]
-
-#pause
-
-*Solución.*
-+ $F_0 = 50 e^(0.03 times 0.5) approx 50.76$.
-+ $F_0 = 50 < 50.76$: compramos el contrato, vendemos la acción en corto y prestamos los $50$. En $T$ cobramos $50 e^(0.015) approx 50.76$, pagamos $50$ por la acción y la devolvemos. Ganamos $approx 0.76$ sin riesgo.
-
 #focus-slide[
   Un contrato a plazo se valora *sin modelo*: \
   basta con $S_0$ y el tipo de interés. #v(0.6em)
@@ -347,29 +333,9 @@ Flujos del prestamista:
 
 Los del prestatario son los opuestos.
 
-=== Ejercicio: valor de un FRA
-
-#ejercicio[
-  + Calcular el precio $Pi(t)$ del FRA para el prestamista, $t < T_1$, en función de los precios cupón cero.
-  + Demostrar que si $Pi(0) = 0$, entonces $R^*$ coincide con el tipo _forward_ con composición continua
-    $
-      R(0; T_1, T_2) := - (log p(0, T_2) - log p(0, T_1)) / (T_2 - T_1).
-    $
-]
-
-#pause
-
-*Solución (1).* Cada flujo es un múltiplo de un bono cupón cero:
-$
-  Pi(t) = -K p(t, T_1) + K e^(R^* (T_2 - T_1)) p(t, T_2).
-$
-
 === FRA: el tipo justo
 
-*Solución (2).* Tomando logaritmos,
-$
-  Pi(0) = 0 quad <==> quad e^(R^* (T_2 - T_1)) = p(0, T_1) / p(0, T_2) quad <==> quad R^* = R(0; T_1, T_2).
-$
+Si el FRA se firma sin que ninguna de las partes pague nada, $R^*$ es el tipo _forward_ con composición continua $R(0; T_1, T_2)$ (se demuestra en el Ejercicio 3.3).
 
 #pause
 
@@ -467,7 +433,7 @@ Si $T_0 = 0$, entonces $p(0, T_0) = 1$.
   $
     R = (1 - 0.8728) / (0.5 times (0.9753 + 0.9436 + 0.9085 + 0.8728)) = 0.1272 / (0.5 times 3.7003) approx 6.87 %.
   $
-  ¡Es el cupón del bono a la par! (Ya que $p_"var" (0) = 1$.)
+  Es el cupón con el que el bono fijo cotiza *a la par*: $p_"fijo" (0) = p_"var" (0) = 1$.
 ]
 
 === Ejemplo: Microsoft e Intel
@@ -549,6 +515,12 @@ Dos películas recomendadas:
   ¿Y si el pago no es lineal? #v(0.6em)
   #text(size: 0.6em, fill: acento-claro)[Próxima clase: opciones.]
 ]
+
+=== Ejercicios para casa
+
+#para-casa(
+  ("3.3", [_Forward rate agreement_: su valor y el tipo _forward_ que lo hace nulo.]),
+)
 
 // ===========================================================================
 == Opciones
@@ -711,21 +683,6 @@ La posición corta (quien vende la opción) tiene el pago opuesto: $-(S_T - K)_+
 Vender opciones es cobrar una prima a cambio de asumir un riesgo, a veces *ilimitado*.
 
 #nota[Como en la diapositiva anterior, ignoramos el interés de la prima.]
-
-=== Ejercicio: combinando pagos
-
-#ejercicio[
-  + Comprobar que $(S_T - K)_+ - (K - S_T)_+ = S_T - K$. ¿Qué cartera de opciones tiene el mismo pago que un contrato a plazo largo con precio $K$?
-  + Dibujar el pago de comprar una _call_ y una _put_ con el mismo $K$ y vencimiento. ¿Cuándo interesa esta cartera?
-]
-
-#pause
-
-*Solución.*
-+ Si $S_T >= K$, el primer término es $S_T - K$ y el segundo $0$; si $S_T < K$, al revés. _Call_ larga~$+$~_put_ corta~$=$~_forward_ largo con precio $K$.
-+ El pago es $|S_T - K|$: gana si el precio se mueve mucho, en cualquier dirección. Es una apuesta por la *volatilidad*.
-
-#nota[De (1) saldrá una relación entre $C_0$ y $P_0$: la paridad _put-call_ (semana 6).]
 
 === Opciones americanas
 

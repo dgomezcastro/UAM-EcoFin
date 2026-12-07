@@ -131,28 +131,8 @@ Fijamos $0 < d < u$, $p in (0, 1)$ y los tiempos $t in {0, Delta t, 2 Delta t, d
 
 === ¿Con qué probabilidad se llega a cada nodo?
 
-#grid(
-  columns: (1.3fr, 1fr),
-  gutter: 1.2em,
-  align: horizon,
-  [
-    #ejercicio[
-      Si $t = n Delta t$, comprobar que
-      $
-        PP(S_t = S_0 u^k d^(n - k)) = binom(n, k) p^k (1 - p)^(n - k).
-      $
-      Relacionarlo con la distribución binomial.
-    ]
-  ],
-  [
-    #align(center, arbol-binomial(4, (j, i) => $#calc.binom(j, i)$, dx: 1.6, dy: 0.95))
-    #align(center, nota[Número de caminos que llegan a cada nodo.])
-  ],
-)
-
-#pause
-
-*Solución.* Cada camino con $k$ subidas tiene probabilidad $p^k (1 - p)^(n - k)$, y hay $binom(n, k)$ caminos así (elegimos qué $k$ pasos suben). El número de subidas sigue una binomial $op("B")(n, p)$.
+#align(center, arbol-binomial(4, (j, i) => $#calc.binom(j, i)$, dx: 1.6, dy: 0.95))
+#align(center, nota[Número de caminos que llegan a cada nodo.])
 
 === Ejemplo numérico
 
@@ -207,22 +187,7 @@ Por ejemplo, con $N = 3$: $quad PP({(1, 0, 1)}) = p^2 (1 - p)$.
 
 === La medida producto
 
-#ejercicio[
-  Comprobar que $PP$ es la *única* medida de probabilidad en $Omega$ tal que
-  + $PP({bold(omega) in Omega : omega_t = 1}) = p$ para cada $t$, y
-  + las variables $X_t (bold(omega)) := omega_t$ son independientes.
-]
-
-#pause
-
-*Esbozo.* Si se cumplen 1 y 2,
-$
-  PP({bold(omega)}) = PP(X_(Delta t) = omega_(Delta t), dots, X_T = omega_T) = product_t PP(X_t = omega_t) = p^a (1 - p)^(N - a).
-$
-Recíprocamente, sumando sobre los caminos con $omega_t = 1$:
-$
-  PP(omega_t = 1) = p dot (p + (1 - p))^(N - 1) = p.
-$
+#ejercicio-apuntes("6.2")
 
 === Los retornos
 
@@ -235,24 +200,9 @@ y, por supuesto, $B_t (bold(omega)) = e^(r t)$.
 
 - $S_t = S_0 R_(Delta t) R_(2 Delta t) dots.c R_t$: el precio es producto de retornos.
 - Ejemplo: $bold(omega) = (1, 0, 1)$ da $S_(3 Delta t) = u d u S_0 = u^2 d S_0$.
+- Cada $R_t$ depende solo de $omega_t$: los $R_t$ son independientes (Ejercicio 6.2).
 
-#ejercicio[Comprobar que $PP(R_t = u) = PP(omega_t = 1) = p$ y que los $R_t$ son independientes.]
-
-=== Ejercicio: valor esperado
-
-#ejercicio[
-  + Demostrar que $EE[S_T] = S_0 (p u + (1 - p) d)^N$.
-  + Comprobarlo en el ejemplo numérico anterior.
-  + ¿Cuándo es $EE[S_T] > S_0 e^(r T)$? Interpretarlo.
-]
-
-#pause
-
-*Solución.* Por independencia, $EE[S_T] = S_0 product_t EE[R_t] = S_0 (p u + (1 - p) d)^N$.
-
-En el ejemplo: $100 dot (0.66 + 0.36)^3 = 100 dot 1.02^3 = 106.12$. #h(1fr)
-
-$EE[S_T] > S_0 e^(r T)$ $<==>$ $p u + (1 - p) d > e^(r Delta t)$: en media, el activo con riesgo rinde más que el bono (prima de riesgo).
+#ejercicio-apuntes("6.3")
 
 === Resumen
 
@@ -266,6 +216,12 @@ $EE[S_T] > S_0 e^(r T)$ $<==>$ $p u + (1 - p) d > e^(r Delta t)$: en media, el a
   ¿Qué es una cartera? ¿Y un arbitraje? #v(0.6em)
   #text(size: 0.6em, fill: acento-claro)[Próxima clase: carteras autofinanciadas y replicación.]
 ]
+
+=== Ejercicios para casa
+
+#para-casa(
+  ("6.1", [Probabilidad de llegar a cada nodo del árbol y relación con la distribución binomial.]),
+)
 
 // ===========================================================================
 == Carteras, arbitraje y replicación
@@ -348,22 +304,6 @@ El valor solo cambia por el *movimiento de los precios*, con la cartera vigente 
 
 #nota[En las notas aparece $bold(theta)_t dot Delta bold(S)_t$: con el convenio de que $bold(theta)_t$ se mantiene en $[t - Delta t, t]$, la cartera que se mantiene en $[t, t + Delta t]$ es $bold(theta)_(t + Delta t)$.]
 
-=== Ejemplo: mitad y mitad
-
-#ejercicio[
-  $S_0 = 100$, $u = 1.1$, $d = 0.9$, $r = 0$ y $V_0 = 100$. En cada paso repartimos *todo* el valor de la cartera a partes iguales entre $S$ y $B$.
-  + ¿Es una cartera autofinanciada?
-  + Calcular $V_(2 Delta t)$ en el camino (sube, baja) y compararlo con «comprar y mantener» el activo.
-]
-
-#pause
-
-*Solución.* Sí: la nueva cartera se compra con el valor de la anterior. $bold(theta)_(Delta t) = (0.5, 50)$.
-- Sube: $V_(Delta t) = 0.5 dot 110 + 50 = 105$; nueva cartera $(105 \/ 220, 52.5)$.
-- Baja: $V_(2 Delta t) = 105 \/ 220 dot 99 + 52.5 = 99.75$.
-
-Comprar y mantener el activo: $S_(2 Delta t) = 99$.
-
 === Arbitraje en tiempo discreto
 
 Arbitraje = ganar dinero sin poner nada: ni al principio *ni después*.
@@ -381,24 +321,6 @@ Arbitraje = ganar dinero sin poner nada: ni al principio *ni después*.
 #observacion[
   Sin la autofinanciación la definición no tendría sentido: bastaría con *meter dinero* a mitad de camino para conseguir $V_T > 0$.
 ]
-
-=== Condición de no arbitraje
-
-#ejercicio[
-  Comprobar que si falla la condición
-  $
-    d < e^(r Delta t) < u,
-  $
-  entonces existen oportunidades de arbitraje en el mercado ${S, B}$.
-]
-
-#pause
-
-*Solución.* Si $e^(r Delta t) <= d$: en $t = 0$ pedimos prestado $S_0$ y compramos una acción. En $Delta t$ la vendemos, devolvemos el préstamo y guardamos el resto en el bono hasta $T$:
-$
-  V_0 = 0, quad V_(Delta t) = S_(Delta t) - S_0 e^(r Delta t) >= (d - e^(r Delta t)) S_0 >= 0, quad V_T = e^(r (T - Delta t)) V_(Delta t),
-$
-y $V_T > 0$ si el primer paso sube. Si $u <= e^(r Delta t)$, al revés: vendemos en corto e invertimos en el bono.
 
 === Valoración por replicación
 
@@ -481,6 +403,12 @@ Para prepararlo: rehacer los ejercicios de las notas y los planteados en clase (
   Próxima clase: *examen parcial* \
   #text(size: 0.7em)[Semanas 1–7]
 ]
+
+=== Ejercicios para casa
+
+#para-casa(
+  ("6.4", [Si falla la condición $d < e^(r Delta t) < u$, construir un arbitraje en ${S, B}$.]),
+)
 
 // ===========================================================================
 == Examen parcial

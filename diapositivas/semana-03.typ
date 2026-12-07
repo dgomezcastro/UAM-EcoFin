@@ -255,21 +255,6 @@ $
 
 Es la «curva plana»: el modelo de la semana pasada.
 
-=== Ejercicio
-
-#ejercicio[
-  + Demostrar que el rendimiento es la *media* de los tipos _forward_ instantáneos:
-    $
-      R(t, T) = 1 / (T - t) integral_t^T f(t, u) dif u.
-    $
-  + Con la tabla de tipos cero, calcular los tipos _forward_ continuos en $[1, 1.5]$ y en $[1.5, 2]$.
-]
-
-#pause
-
-*Solución.* (1) Tomar $T_1 = t$, $T_2 = T$ en la relación anterior y usar $p(t, t) = 1$. \
-(2) $(0.064 times 1.5 - 0.058 times 1) \/ 0.5 = 7.6 %$ y $(0.068 times 2 - 0.064 times 1.5) \/ 0.5 = 8.0 %$.
-
 #focus-slide[
   Casi ningún bono es cupón cero. \
   ¿Cómo se valora un bono que paga cupones? #v(0.6em)
@@ -331,29 +316,7 @@ Por no arbitraje, si $t < T_1$,
 
 === Ejercicio: si no se cumple, hay arbitraje
 
-#ejercicio[
-  Encontramos en el mercado un bono con $T_1 = 0.5$, vencimiento $T_2 = 1$ y cupón fijo $c > 0$, a un precio $P$ que *no* cumple la fórmula. Usar bonos cupón cero para construir una estrategia de arbitraje.
-]
-
-#pause
-
-*Pista.* El bono es una cartera de bonos cupón cero: compararlo con esa cartera.
-
-=== Solución: la cartera de arbitraje
-
-Si $P > p_"fijo" (0) = c thin p(0, T_1) + (c + K) thin p(0, T_2)$, vendemos el bono y compramos la cartera de bonos cupón cero que lo replica:
-
-#table(
-  columns: (1fr, auto, auto, auto),
-  align: (left, center, center, center),
-  table.header[Operación][$t = 0$][$T_1$][$T_2$],
-  [Vender el bono], [$+P$], [$-c$], [$-(c + K)$],
-  [Comprar $c$ cupón cero a $T_1$], [$-c thin p(0, T_1)$], [$+c$], [$0$],
-  [Comprar $c + K$ cupón cero a $T_2$], [$-(c + K) thin p(0, T_2)$], [$0$], [$+(c + K)$],
-  [*Total*], [$P - p_"fijo" (0) > 0$], [$0$], [$0$],
-)
-
-Hoy ganamos $P - p_"fijo" (0) > 0$ y en $T_1$, $T_2$ los flujos se cancelan. Si $P < p_"fijo" (0)$, hacemos lo contrario.
+#ejercicio-apuntes("3.1")
 
 === Ejemplo: un bono a 2 años
 
@@ -466,23 +429,6 @@ No tiene solución explícita. Pero el lado izquierdo es *estrictamente decrecie
   ),
 )
 
-=== Ejercicio: el bono a la par
-
-#ejercicio[
-  Con la tabla de tipos cero, ¿qué cupón semestral $c$ debe pagar un bono a 2 años de principal $100$ \$ para que su precio sea exactamente $100$ \$ («a la par»)?
-]
-
-#pause
-
-*Solución.* Hay que resolver
-$
-  c (p(0, 0.5) + p(0, 1) + p(0, 1.5) + p(0, 2)) + 100 thin p(0, 2) = 100,
-$
-$
-  c = (100 (1 - 0.8728)) / 3.7003 approx 3.44 thin \$,
-$
-es decir, un cupón del $6.87 %$ anual. Lo volveremos a encontrar con los _swaps_.
-
 === Resumen
 
 - Bono de cupón fijo $=$ cartera de bonos cupón cero:
@@ -555,25 +501,6 @@ $
 $
 
 #destacado[$ R(1.5) = -(log 0.85196) / 1.5 = 10.681 %. $]
-
-=== Ejercicio: el bono a 2 años
-
-#ejercicio[
-  Completar la curva calculando $R(2.0)$ con el quinto bono.
-]
-
-#pause
-
-*Solución.* Paga $6$ \$ cada semestre y $106$ \$ a los 2 años:
-$
-  6 e^(-0.10469 times 0.5) + 6 e^(-0.10536 times 1.0) + 6 e^(-0.10681 times 1.5) + 106 e^(-2 R(2.0)) = 101.6,
-$
-$
-  5.694 + 5.400 + 5.112 + 106 e^(-2 R(2.0)) = 101.6 quad => quad e^(-2 R(2.0)) = 85.394 / 106 = 0.80561,
-$
-$
-  R(2.0) = -(log 0.80561) / 2 = 10.808 %.
-$
 
 === La curva cupón cero
 
@@ -680,21 +607,6 @@ $
 
 El bono variable cotiza *a la par*: su cupón se adapta siempre a los tipos del momento.
 
-=== Ejercicio
-
-#ejercicio[
-  Deducir $p_"var" (t) = p(t, T_0)$ directamente, construyendo una cartera autofinanciada que reproduzca los pagos del bono de tipo variable.
-]
-
-#pause
-
-*Solución.* En $t$ compramos un bono cupón cero con vencimiento $T_0$: cuesta $p(t, T_0)$.
-- En $T_0$ cobramos $1$ y lo invertimos en bonos con vencimiento $T_1$.
-- En $T_1$ cobramos $1 \/ p(T_0, T_1) = 1 + c_1$: entregamos el cupón $c_1$ y reinvertimos $1$ hasta $T_2$.
-- Así sucesivamente; en $T_n$ cobramos $1 + c_n$: el último cupón y el principal.
-
-Sin aportar dinero tras $t$, reproducimos todos los pagos: $p_"var" (t) = p(t, T_0)$.
-
 === Resumen de la semana
 
 - $p(t, T)$: el precio hoy de $1$ \$ seguro en $T$. De él salen $R(t, T)$, los tipos _forward_, LIBOR, $f(t, T)$ y $r(t)$.
@@ -707,3 +619,9 @@ Sin aportar dinero tras $t$, reproducimos todos los pagos: $p_"var" (t) = p(t, T
   ¿Y si el pago depende del precio de una acción? #v(0.6em)
   #text(size: 0.6em, fill: acento-claro)[Próxima semana: contratos a plazo, _swaps_ y opciones.]
 ]
+
+=== Ejercicios para casa
+
+#para-casa(
+  ("3.2", [Réplica del bono de tipo variable con una cartera autofinanciada.]),
+)

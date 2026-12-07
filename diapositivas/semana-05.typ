@@ -121,21 +121,11 @@ $H_0$ es el *precio hoy*: es lo que queremos determinar.
   ],
 )
 
-=== Ejercicio
+=== Ejercicios para casa
 
-#ejercicio[
-  En el modelo binomial:
-  + Calcular $EE[S_T]$ y $var(S_T)$.
-  + ¿Cuál es la probabilidad de que $S_T > B_T S_0$, es decir, de que invertir en $S$ sea mejor que invertir en el bono?
-]
-
-#pause
-
-#v(0.5em)
-*Solución.*
-$EE[S_T] = (p u + (1 - p) d) S_0$, $quad var(S_T) = p (1 - p) (u - d)^2 S_0^2$.
-
-$PP(S_T > e^(r T) S_0)$ vale $p$ si $d <= e^(r T) < u$, vale $1$ si $e^(r T) < d$ y vale $0$ si $u <= e^(r T)$.
+#para-casa(
+  ("4.1", [$EE[S_T]$ y probabilidad de que $S_T > B_T$ en el modelo binomial.]),
+)
 
 // ===========================================================================
 == Carteras y arbitraje
@@ -175,47 +165,9 @@ $
 
 === Rentabilidad y riesgo de una cartera
 
-$
-  EE[V_T] = theta^((1)) (p u + (1 - p) d) S_0 + theta^((2)) e^(r T),
-  quad
-  var(V_T) = (theta^((1)))^2 var(S_T).
-$
-
-#ejercicio[Volatilidad de una cartera][
-  Sea $p = 1/2$, $S_0 = 1$, $u = 2$, $d = 1/2$, $r = 0$ y una inversión inicial $V_0 = 1$.
-  + Escribir $theta^((2))$ en función de $theta^((1))$.
-  + Representar $EE[V_T]$ y $sqrt(var(V_T))$ en función de $theta^((1))$.
-  + Representar también los dos valores posibles de $V_T$. ¿Qué sugiere la gráfica?
-]
+#ejercicio-apuntes("4.2", tam: 0.75em)
 
 #notebook("oneperiod-portfolio.jl")[Valor de carteras]
-
-=== Rentabilidad y riesgo: solución
-
-#grid(
-  columns: (1.3fr, 1fr),
-  gutter: 1.2em,
-  align: horizon,
-  {
-    let xs = lq.linspace(-1, 2, num: 31)
-    grafica(
-      width: 9cm,
-      height: 6cm,
-      xlabel: $theta^((1))$,
-      lq.plot(xs, xs.map(t => 1 + t / 4), mark: none, stroke: 1.5pt, label: $EE[V_T]$),
-      lq.plot(xs, xs.map(t => calc.abs(t) * 3 / 4), mark: none, stroke: 1.5pt, label: $sqrt(var(V_T))$),
-      lq.plot(xs, xs.map(t => 1 + t), mark: none, stroke: (dash: "dashed"), label: [sube]),
-      lq.plot(xs, xs.map(t => 1 - t / 2), mark: none, stroke: (dash: "dashed"), label: [baja]),
-    )
-  },
-  [
-    $theta^((2)) = 1 - theta^((1))$, luego
-    $
-      V_T = cases(1 + theta^((1)) & "si sube", 1 - theta^((1)) \/ 2 & "si baja")
-    $
-    Más riesgo $=>$ más rentabilidad esperada, pero también *más pérdidas posibles*.
-  ],
-)
 
 === Arbitraje
 
@@ -260,20 +212,7 @@ $
 
 === Ejercicio: el contrato a plazo, otra vez
 
-#ejercicio[Contrato a plazo en el modelo binomial][
-  Un contrato a plazo tiene $H_0 = 0$ y $H_T = S_T - F_0$. Al introducirlo, el mercado pasa a ser ${S, B, H}$.
-  + Si $F_0 > S_0 e^(r T)$, construir una cartera en ${S, B, H}$ que sea oportunidad de arbitraje.
-  + Adaptarla al caso $F_0 < S_0 e^(r T)$.
-  + Escribir una cartera que sirva en ambos casos usando la función $sign$.
-  + ¿Qué ocurre con estas carteras si $F_0 = S_0 e^(r T)$?
-]
-
-#pause
-
-*Pista.* Vender el contrato, comprar el activo y financiarlo con el bono:
-$
-  V_t = -H_t + S_t - S_0 B_t quad => quad V_0 = 0, quad V_T = F_0 - S_0 e^(r T).
-$
+#ejercicio-apuntes("4.3", tam: 0.72em)
 
 // ===========================================================================
 == Valoración por replicación
@@ -358,20 +297,6 @@ Ganamos $C_0 - V_0 > 0$ *con probabilidad 1*. Si $C_0 < V_0$, hacemos lo contrar
 #pause
 
 Nótese que $p$ *no ha intervenido*: el precio es el mismo para $p = 0.01$ que para $p = 0.99$.
-
-=== Ejercicio
-
-#ejercicio[
-  Sea $S_0 = 100$, $u = 1.1$, $d = 0.9$ y $e^(r T) = 1.02$.
-  + Comprobar que se cumple la condición de no arbitraje.
-  + Calcular la cartera de cobertura y el precio de una _call_ con $K = 100$.
-  + Hacer lo mismo para una _put_ con $K = 100$.
-  + Comprobar que $C_0 - P_0 = S_0 - e^(-r T) K$.
-]
-
-#pause
-
-*Solución (call).* $C_u = 10$, $C_d = 0$; $theta^((1)) = 1\/2$, $theta^((2)) = -45 \/ 1.02 approx -44.12$; $C_0 approx 5.88$.
 
 === Unicidad del precio
 

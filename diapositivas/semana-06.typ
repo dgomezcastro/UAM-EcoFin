@@ -209,22 +209,6 @@ Dos «principios» que reaparecerán en todos los modelos del curso, discretos y
 
 En el binomial se cumplen ambos: si $d < e^(r T) < u$, hay una única $QQ$ y el mercado es completo.
 
-=== Ejercicio
-
-#ejercicio[
-  Sea $S_0 = 100$, $u = 1.1$, $d = 0.9$ y $e^(r T) = 1.02$ (el ejemplo de la semana pasada).
-  + Calcular la medida de riesgo neutro $q$.
-  + Comprobar que $EE^QQ [S_T] = e^(r T) S_0$.
-  + ¿Para qué valores de $e^(r T)$ existe una medida de riesgo neutro?
-]
-
-#pause
-
-*Solución.*
-+ $q = (1.02 - 0.9) \/ (1.1 - 0.9) = 0.6$.
-+ $EE^QQ [S_T] = 0.6 dot 110 + 0.4 dot 90 = 102 = 1.02 dot 100$.
-+ Si y solo si $0.9 < e^(r T) < 1.1$.
-
 #focus-slide[
   En el ejemplo, $C_0 = e^(-r T) EE^QQ [C_T]$. \
   ¿Vale para *cualquier* derivado? #v(0.6em)
@@ -319,7 +303,7 @@ Ya no hace falta calcular la cartera de cobertura: basta una *esperanza*.
 
 === Ejemplo: _call_ y _put_
 
-#ejemplo[$S_0 = 100$, $u = 1.1$, $d = 0.9$, $e^(r T) = 1.02$, $K = 100$. Ya sabemos que $q = 0.6$.]
+#ejemplo[$S_0 = 100$, $u = 1.1$, $d = 0.9$, $e^(r T) = 1.02$, $K = 100$, luego $q = (1.02 - 0.9) \/ 0.2 = 0.6$.]
 
 #grid(
   columns: (1fr, 1fr),
@@ -341,7 +325,7 @@ Ya no hace falta calcular la cartera de cobertura: basta una *esperanza*.
 
 #pause
 
-Coincide con el precio por replicación de la semana pasada, sin resolver ningún sistema.
+Es el precio de la cartera de cobertura, pero sin resolver ningún sistema.
 
 === Ejemplo: el contrato a plazo
 
@@ -358,23 +342,7 @@ $
 
 === Ejercicio: paridad _put-call_
 
-#ejercicio[Paridad _put-call_][
-  Una _put_ europea paga $P_T = (K - S_T)_+$. Usar la medida de riesgo neutro para demostrar que
-  $
-    C_0 - P_0 = S_0 - e^(-r T) K.
-  $
-]
-
-#pause
-
-*Solución.* Para todo $x in RR$, $x_+ - (-x)_+ = x$. Luego $C_T - P_T = S_T - K$ y
-$
-  C_0 - P_0 = e^(-r T) EE^QQ [S_T - K] = S_0 - e^(-r T) K.
-$
-
-#pause
-
-En el ejemplo: $C_0 - P_0 approx 5.88 - 3.92 = 1.96$ y $S_0 - e^(-r T) K = 100 - 100 \/ 1.02 approx 1.96$.
+#ejercicio-apuntes("4.4")
 
 === Paridad _put-call_: interpretación
 
@@ -390,22 +358,6 @@ $
 - Es una igualdad entre *pagos*: no depende de $u$, $d$ ni $q$.
 - Vale en cualquier modelo sin arbitraje (también en Black–Scholes).
 - Conocida la _call_, la _put_ es inmediata: $P_0 = C_0 - S_0 + e^(-r T) K$.
-
-=== Ejercicio
-
-#ejercicio[
-  En el ejemplo $S_0 = 1$, $u = 2$, $d = 1\/2$, $r = 0$ (con $q = 1\/3$):
-  + Calcular el precio de la _put_ con $K = 1$.
-  + Comprobar la paridad _put-call_ con $C_0 = 1\/3$.
-  + Calcular el precio de un derivado que paga $H_T = S_T^2$.
-]
-
-#pause
-
-*Solución.*
-+ $P_0 = 1\/3 dot 0 + 2\/3 dot 1\/2 = 1\/3$.
-+ $C_0 - P_0 = 0 = S_0 - e^(-r T) K$.
-+ $H_0 = 1\/3 dot 4 + 2\/3 dot 1\/4 = 3\/2$.
 
 === Normalización: $S_0 = 1$
 
@@ -628,25 +580,6 @@ $
 - El extremo $1\/3$ es el precio en el binomial con $u = 2$, $d = 1\/2$ (el límite $q_m -> 0$).
 - Los extremos *no* son precios válidos: corresponden a medidas no equivalentes a $PP$.
 
-=== Ejercicio: fuera de $cal(C)_0$ hay arbitraje
-
-#ejercicio[
-  Comprobar en el ejemplo anterior que si $C_0 in.not cal(C)_0$, el mercado ${S, B, C}$ admite arbitraje.
-]
-
-#pause
-
-*Si $C_0 >= 1\/3$:* vender la _call_ y comprar $2\/3$ de acción con $1\/3$ prestado. La cartera paga $(1, 1\/3, 0)$ en (sube, se mantiene, baja), así que
-$
-  hat(V)_0 = 1 / 3 - C_0 <= 0,
-  quad quad
-  hat(V)_T = (1, 1\/3, 0) - (1, 0, 0) = (0, 1\/3, 0).
-$
-
-#pause
-
-*Si $C_0 <= 0$:* comprar la _call_: $hat(V)_0 = C_0 <= 0$ y $hat(V)_T = (1, 0, 0)$.
-
 === Superreplicación
 
 La cartera $(2\/3, -1\/3)$ no replica la _call_, pero la *domina*:
@@ -684,3 +617,9 @@ Los dos teoremas fundamentales, en acción:
   ¿cuándo existe $QQ$? ¿Cuándo es única? #v(0.6em)
   #text(size: 0.6em, fill: acento-claro)[Próxima semana: el modelo matricial.]
 ]
+
+=== Ejercicios para casa
+
+#para-casa(
+  ("5.1", [Si $C_0 in.not cal(C)_0$, hay arbitraje en ${S, B, C}$: comprobarlo en un ejemplo.]),
+)

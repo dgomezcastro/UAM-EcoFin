@@ -221,22 +221,6 @@ El número de pasos a la derecha es una $"Binomial"(n, 1\/2)$:
   },
 )
 
-=== Ejercicio
-
-#ejercicio[
-  + Calcular $PP(X_6 = 0)$ y $PP(X_6 >= 4)$.
-  + Probar que $PP(X_(2 m) = 0) = binom(2 m, m) 4^(-m)$.
-]
-
-#pause
-
-*Solución.*
-+ $X_6 = 0 <=> k = 3$: $quad PP(X_6 = 0) = 20 \/ 64 = 5 \/ 16 approx 0.31$, pues $binom(6, 3) = 20$. \
-  $X_6 >= 4 <=> k >= 5$: $quad PP(X_6 >= 4) = (6 + 1) \/ 64 = 7 \/ 64 approx 0.11$.
-+ $X_(2 m) = 0 <=> k = m$, y $(1\/2)^(2 m) = 4^(-m)$.
-
-#nota[Con la fórmula de Stirling, $binom(2 m, m) 4^(-m) approx 1 \/ sqrt(pi m) -> 0$. Para $m = 50$: $0.0796$ frente a $0.0798$.]
-
 === La función de masa para varios $n$
 
 #grid(
@@ -287,36 +271,7 @@ El número de pasos a la derecha es una $"Binomial"(n, 1\/2)$:
 
 === Comparación con la normal
 
-#ejercicio[Representar la función de masa del paseo para varios $n$ y compararla con una normal. ¿Qué relación se observa?]
-
-#grid(
-  columns: (1.4fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  grafica(
-    width: 10cm,
-    height: 5.8cm,
-    xlabel: $x \/ sqrt(n)$,
-    xlim: (-3.6, 3.6),
-    ..(6, 40).map(n => lq.plot(
-      range(n + 1).map(k => (2 * k - n) / calc.sqrt(n)),
-      _masa(n).map(p => p * calc.sqrt(n) / 2),
-      stroke: none,
-      mark: "o",
-      mark-size: 4pt,
-      label: [$n = #n$],
-    )),
-    lq.plot(lq.linspace(-3.5, 3.5, num: 120), _phi, mark: none, stroke: 1.5pt + rojo, label: $phi$),
-  ),
-  [
-    #pause
-    Los valores de $X_n \/ sqrt(n)$ distan $2 \/ sqrt(n)$, y
-    $
-      PP(X_n = x) approx 2 / sqrt(n) dot phi(x / sqrt(n)),
-    $
-    con $phi(z) = e^(-z^2\/2) \/ sqrt(2 pi)$.
-  ],
-)
+#ejercicio-apuntes("7.1")
 
 === Resumen
 
@@ -495,21 +450,6 @@ $
 
 Si $s < t <= r < u$, los incrementos $W_t^((n)) - W_s^((n))$ y $W_u^((n)) - W_r^((n))$ usan pasos $Z_j$ *distintos*: son *independientes*.
 
-=== Ejercicio: covarianza
-
-#ejercicio[
-  Sean $s = ell \/ n <= t = k \/ n$. Probar que $cov(W_s^((n)), W_t^((n))) = s$.
-]
-
-#pause
-
-*Solución.* Escribimos $W_t^((n)) = W_s^((n)) + (W_t^((n)) - W_s^((n)))$. El incremento es independiente de $W_s^((n))$ y tiene media cero, luego
-$
-  cov(W_s^((n)), W_t^((n))) = var(W_s^((n))) + 0 = ell / n = s.
-$
-
-#destacado[En general: $cov(W_s^((n)), W_t^((n))) approx min(s, t)$.]
-
 === Resumen
 
 - TCL: $X_n \/ sqrt(n) ->^d Normal(0, 1)$.
@@ -615,22 +555,6 @@ Las trayectorias $t |-> W_t$ son *continuas*, pero muy irregulares.
 #observacion[
   En cambio, $W_1$ y $W_2$ *no* son independientes: comparten el tramo $[0, 1]$.
 ]
-
-=== Ejercicio
-
-#ejercicio[
-  Sean $0 <= s <= t$. Calcular
-  + $cov(W_s, W_t)$;
-  + la distribución de $W_s + W_t$;
-  + $EE[(W_t - W_s)^4]$.
-]
-
-#pause
-
-*Solución.* Usamos $W_t = W_s + (W_t - W_s)$, con sumandos independientes.
-+ $cov(W_s, W_t) = var(W_s) = s = min(s, t)$.
-+ $W_s + W_t = 2 W_s + (W_t - W_s) tilde Normal(0, 4 s + t - s) = Normal(0, 3 s + t)$.
-+ Si $X tilde Normal(0, sigma^2)$, $EE[X^4] = 3 sigma^4$: $quad EE[(W_t - W_s)^4] = 3 (t - s)^2$.
 
 === El paseo aleatorio sesgado
 

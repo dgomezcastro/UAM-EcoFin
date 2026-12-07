@@ -181,20 +181,6 @@ $
 
 ¡Los precios de los activos elementales son la medida de riesgo neutro!
 
-=== Ejercicio
-
-#ejercicio[
-  Con $S_0 = 1$, $u = 2$, $m = 1$, $d = 1\/2$, $r = 0$, consideramos el trinomial con la acción, el bono y una _put_ con $K = 1$.
-  + Escribir $D$ y comprobar que el mercado ${S, B, P}$ es completo.
-  + Replicar la _call_ con $K = 1$. ¿Qué relación conocida se obtiene?
-]
-
-#pause
-
-*Solución.*
-+ $display(D = mat(2, 1, 1\/2; 1, 1, 1; 0, 0, 1\/2))$, con $det D = 1\/2 != 0$.
-+ $D^trans bold(theta) = (1, 0, 0)$ da $bold(theta) = (1, -1, 1)$: $C = S - K B + P$. Es la paridad _put-call_.
-
 === Desigualdades entre vectores
 
 Para $bold(x) in RR^n$ escribimos:
@@ -459,28 +445,17 @@ $
 - Por el teorema, hay arbitraje: ya lo encontramos, $bold(theta) = (1, -1)$.
 - En general: no hay arbitraje si y solo si el sistema $D bold(psi) = bold(S)_0$ tiene alguna solución $bold(psi) > 0$.
 
-=== Ejercicio
-
-#ejercicio[
-  Escribir el modelo binomial y el trinomial generales con $bold(S) = (S, B)$ y su matriz $D$.
-  + Estudiar la completitud del mercado.
-  + Comprobar que en el binomial existe un único vector de estado.
-  + Comprobar que en el trinomial existen varios vectores de estado.
-]
-
-#pause
-
-*Pista.* La fila del bono da $e^(r T) (psi_1 + dots.c + psi_M) = 1$. Así $e^(r T) bold(psi)$ es una probabilidad, y la fila de $S$ dice que es de riesgo neutro:
-$
-  bold(psi) = e^(-r T) (q, 1 - q) quad "(binomial)", quad quad
-  bold(psi) = e^(-r T) (q_u, q_m, q_d) quad "(trinomial)".
-$
-
 #focus-slide[
   $psi_j > 0$ y, en los ejemplos, $sum_j psi_j = e^(-r T)$. \
   ¿Es $bold(psi)$ una probabilidad disfrazada? #v(0.6em)
   #text(size: 0.6em, fill: acento-claro)[Próxima clase: medida de riesgo neutro y valoración.]
 ]
+
+=== Ejercicios para casa
+
+#para-casa(
+  ("5.2", [Matrices $D$ del binomial y del trinomial: completitud y vectores de estado.]),
+)
 
 // ===========================================================================
 == Medida de riesgo neutro y valoración
@@ -491,7 +466,7 @@ $
 - Vector de estado: $bold(psi) > 0$ con $bold(S)_0 = D bold(psi)$.
 - Teorema fundamental: no hay arbitraje $<==>$ existe un vector de estado.
 - $psi_j$ es el precio hoy de recibir $1$ en el estado $omega_j$.
-- En el binomial, $bold(psi) = e^(-r T) (q, 1 - q)$.
+- En el binomial del ejemplo, $bold(psi) = (1\/3, 2\/3)$ y $q = 1\/3$.
 
 #destacado[Objetivo: obtener $QQ$ a partir de $bold(psi)$ y valorar derivados.]
 
@@ -525,36 +500,9 @@ $
 
 === Ejercicio: de $(QQ, psi_0)$ a $bold(psi)$
 
-#ejercicio[
-  Dados una medida $QQ$ con $QQ({omega_j}) > 0$ para todo $j$ y un factor de descuento $psi_0 > 0$ tales que $bold(S)_0 = psi_0 EE^QQ [bold(S)_T]$, construir un vector de estado.
-]
-
-#pause
-
-*Solución.* $psi_j := psi_0 QQ({omega_j}) > 0$. Entonces
-$
-  D bold(psi) = sum_(j = 1)^M psi_0 QQ({omega_j}) D_(bullet j) = psi_0 EE^QQ [bold(S)_T] = bold(S)_0.
-$
+#ejercicio-apuntes("5.3")
 
 #destacado[$ exists bold(psi) <==> exists (QQ, psi_0) $]
-
-=== Ejercicio: $psi_0$ en el binomial
-
-#ejercicio[En el modelo binomial, analizar el único vector de estado para deducir que $psi_0 = e^(-r T)$.]
-
-#pause
-
-$
-  mat(u S_0, d S_0; e^(r T), e^(r T)) vec(psi_1, psi_2) = vec(S_0, 1)
-  quad <==> quad
-  cases(u psi_1 + d psi_2 = 1, e^(r T) (psi_1 + psi_2) = 1).
-$
-
-#pause
-
-- La segunda ecuación da $psi_0 = psi_1 + psi_2 = e^(-r T)$.
-- La primera, con $psi_2 = e^(-r T) - psi_1$, da $psi_1 = e^(-r T) (e^(r T) - d) \/ (u - d) = e^(-r T) q$.
-- Luego $QQ({"sube"}) = psi_1 \/ psi_0 = q$: la medida de riesgo neutro de la semana 6.
 
 === Valoración de derivados
 
@@ -685,24 +633,6 @@ donde $Sigma_(i j) = cov(S_t^((i)), S_t^((j)))$ es la *matriz de covarianzas* de
   ],
 )
 
-=== Ejercicio
-
-#ejercicio[
-  + En el binomial con $bold(S) = (S, B)$, escribir $Sigma$ y comprobar que $var(V_T) = (theta^((1)))^2 var(S_T)$, como en la semana 5.
-  + En el ejemplo anterior con $rho = 0$, hallar el $theta_1$ que minimiza la varianza.
-]
-
-#pause
-
-*Solución.*
-+ $B_T$ es constante: $display(Sigma = mat(var(S_T), 0; 0, 0))$, luego $bold(theta)^trans Sigma bold(theta) = (theta^((1)))^2 var(S_T)$.
-+ Minimizando $theta_1^2 sigma_1^2 + (1 - theta_1)^2 sigma_2^2$:
-  $
-    theta_1^* = sigma_2^2 / (sigma_1^2 + sigma_2^2) = 0.09 / 0.13 approx 0.69,
-    quad quad
-    sqrt(var(V_T)) = (sigma_1 sigma_2) / sqrt(sigma_1^2 + sigma_2^2) approx 0.166 < 0.2.
-  $
-
 === Resumen
 
 - Modelo matricial: precios $bold(S)_0 in RR^N$ y matriz de pagos $D in RR^(N times M)$.
@@ -715,3 +645,9 @@ donde $Sigma_(i j) = cov(S_t^((i)), S_t^((j)))$ es la *matriz de covarianzas* de
   ¿Y si el precio evoluciona en *varios* periodos? #v(0.6em)
   #text(size: 0.6em, fill: acento-claro)[Próxima semana: árboles binomiales.]
 ]
+
+=== Ejercicios para casa
+
+#para-casa(
+  ("5.4", [Deducir $psi_0 = e^(-r T)$ a partir del único vector de estado del binomial.]),
+)

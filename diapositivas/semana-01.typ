@@ -170,19 +170,6 @@ Si hay bancos con inversiones del mismo plazo y distinto interés, hay arbitraje
   - El mercado es *líquido*: se compran o venden cantidades ilimitadas, y se puede pedir prestada cualquier cantidad de dinero.
 ]
 
-=== Ejercicio
-
-#ejercicio[
-  + En el ejemplo de los dos bancos, ¿qué hipótesis del mercado hemos usado?
-  + ¿Cuáles de ellas fallan en los mercados reales?
-]
-
-#pause
-
-*Solución (orientativa).*
-+ Captar dinero de los clientes es una posición *corta* (pedir prestado); hemos supuesto que no hay *costes* y que podemos captar e invertir *cualquier* $X$ (liquidez).
-+ Hay comisiones, diferencial _bid-ask_ (lo veremos en la próxima clase), límites al crédito y a las ventas en corto, y la liquidez es limitada.
-
 #focus-slide[
   ¿Dónde se compran y se venden \ estos activos y derivados? #v(0.6em)
   #text(size: 0.6em, fill: acento-claro)[Próxima clase: mercados, derivados y _traders_.]
@@ -480,7 +467,7 @@ Equivalentemente, $S_(t + Delta t) \/ S_t$ tiene distribución *log-normal*.
 
     Buen ajuste en el centro, pero hay *colas pesadas*: caídas extremas más frecuentes de lo previsto.
 
-    #notebook("log-normality.jl")[Otros activos]
+    #notebook("log-normality.jl")[Otros activos y otros $Delta t$]
   ],
 )
 
@@ -509,22 +496,6 @@ Equivalentemente, $S_(t + Delta t) \/ S_t$ tiene distribución *log-normal*.
 ]
 
 Observación: $EE[X] > e^mu = e^(EE[Y])$. La media del precio *no* es la exponencial de la media del log-retorno.
-
-=== Ejercicio: ¿cómo escala la volatilidad?
-
-#ejercicio[
-  Sea $sigma(Delta t)$ la desviación típica de los log-retornos a plazo $Delta t$. Estudiar con el notebook si $sigma(Delta t) approx C (Delta t)^alpha$ e interpretar $alpha$.
-]
-
-#notebook("log-normality.jl")[Elegir $Delta t$ entre 1 día, 1 semana, 1 mes y 3 meses]
-
-#pause
-
-*Idea.* Si los log-retornos semanales son independientes y $Normal(mu, sigma^2)$, el de $n$ semanas es una suma de $n$ de ellos:
-$
-  log (S_(t + n Delta t) / S_t) ~ Normal(n mu, n sigma^2) quad => quad sigma(n Delta t) = sqrt(n) thin sigma(Delta t), quad alpha = 1 / 2.
-$
-Por ejemplo, $sigma_"semanal" = 2%$ da $sigma_"anual" approx 2% dot sqrt(52) approx 14.4%$.
 
 === Valor en riesgo (_Value-at-Risk_, VaR)
 
@@ -604,15 +575,6 @@ $
 $
 En general, $var(sum_i a_i X_i) = a^trans cov(X, X) thin a$, con $cov(X, X)$ la matriz de covarianzas.
 
-#ejercicio[
-  Añadimos $5$ M\$ en AT&T (volatilidad diaria $1%$), con $rho = 0.3$. Calcular el VaR a 1 y 10 días al $99%$.
-]
-
-#pause
-
-$sigma = sqrt(200 thin 000^2 + 50 thin 000^2 + 2 dot 0.3 dot 200 thin 000 dot 50 thin 000) approx 220 thin 227$ \$. VaR 1-día $approx 512 thin 300$ \$, VaR 10-días $approx 1 thin 620 thin 100$ \$. #h(0.3em)
-*Diversificación*: $512 thin 300 < 465 thin 300 + 116 thin 300$.
-
 === Simular variables aleatorias
 
 - *Moneda*: el ordenador genera bits pseudo-aleatorios, muestras independientes de una $"B"(1, 1\/2)$.
@@ -656,10 +618,6 @@ La mayoría de los lenguajes ya traen estas funciones:
     ```
   ],
 )
-
-#pause
-
-#ejercicio[Simular $1000$ precios $S_T = S_0 e^(mu + sigma Z)$ con $S_0 = 100$, $mu = 0$, $sigma = 0.2$ y comparar su media con $100 e^(0.02) approx 102.02$.]
 
 === Resumen
 

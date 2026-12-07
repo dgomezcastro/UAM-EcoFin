@@ -22,6 +22,7 @@
 #import themes.metropolis: metropolis-theme
 #import "@preview/cetz:0.5.3"
 #import "@preview/lilaq:0.6.0" as lq
+#import "../ejercicios/indice.typ": ficha
 
 // ---------------------------------------------------------------------------
 // Paleta
@@ -410,7 +411,44 @@
 #let lema = _bloque(acento, "Lema")
 #let corolario = _bloque(acento, "Corolario")
 #let ejemplo = _bloque(verde, "Ejemplo")
-#let ejercicio = _bloque(gris, "Ejercicio")
+
+// Las fichas de los ejercicios citan ecuaciones, definiciones, secciones y
+// bibliografía de los apuntes, que no existen en las diapositivas. Se muestran
+// con su número en el PDF de los apuntes (el mismo que usa el solucionario).
+// Si cambia la numeración de los apuntes, hay que actualizar esta tabla.
+#let _referencias-apuntes = (
+  "def-bonocuponcero": "Definición 2.1",
+  "eq-bonocuponfijo": "(3.1)",
+  "example-arbitrage-forward": "Sección 3.2.1",
+  "eq-unperiodo-2states": "(4.1)",
+  "eq-arbol": "(6.1)",
+  "eq-arbol-call": "(6.9)",
+  "eq-arbol-americana": "(6.10)",
+  "thm-arbol-call": "Teorema 6.11",
+  "eq-BlackScholes-call": "(7.12)",
+)
+#let _citas-apuntes = (
+  "hsiaBINOMIALOPTIONPRICING1983": "Hsia (1983)",
+)
+#let _clave(tabla, clave) = {
+  if clave not in tabla {
+    panic("Falta «" + clave + "» en las tablas de referencias de los apuntes (tema.typ)")
+  }
+  tabla.at(clave)
+}
+
+/// Ejercicio de los apuntes: el enunciado es el de su ficha
+/// (`ejercicios/<capítulo>/<número>.typ`), rotulado con su número en
+/// el PDF de los apuntes. `tam` reduce la letra si no cabe en la diapositiva.
+///   #ejercicio-apuntes("6.9")
+///   #ejercicio-apuntes("4.3", tam: 0.8em)
+#let ejercicio-apuntes(numero, tam: 1em) = {
+  let datos = ficha(numero)
+  show ref: it => _clave(_referencias-apuntes, str(it.target))
+  show cite: it => _clave(_citas-apuntes, str(it.key))
+  set text(size: tam)
+  _bloque(gris, "Ejercicio " + numero)(titulo: datos.titulo, datos.enunciado)
+}
 #let observacion = _bloque(gris, "Observación", relleno: false)
 #let hipotesis = _bloque(azul, "Hipótesis")
 
@@ -448,6 +486,31 @@
     #text(size: 0.85em, fill: gris, raw(archivo))
   ],
 ))
+
+/// Ejercicios de los apuntes que cierran una sección: no se resuelven en
+/// clase y se mencionan en la última diapositiva de la clase (ver AGENTS.md).
+///   === Ejercicios para casa
+///   #para-casa(
+///     ("2.2", [La libreta: tipo efectivo e intereses del segundo año.]),
+///     ("2.3", [Ordenar cuatro ofertas de tipos de interés.]),
+///   )
+#let para-casa(..ejercicios) = {
+  text(fill: gris, size: 0.8em)[Ejercicios de los apuntes que no resolvemos en clase:]
+  v(0.5em)
+  grid(
+    columns: (auto, 1fr),
+    column-gutter: 0.9em,
+    row-gutter: 0.85em,
+    align: (left + top, left + top),
+    ..ejercicios
+      .pos()
+      .map(((numero, descripcion)) => (
+        text(fill: acento, weight: "medium")[Ejercicio #numero],
+        descripcion,
+      ))
+      .flatten(),
+  )
+}
 
 // ---------------------------------------------------------------------------
 // Árboles

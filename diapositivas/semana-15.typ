@@ -62,22 +62,6 @@ $
 Despejando, $nu = r - sigma^2 \/ 2$:
 #destacado[$ S_t = S_0 exp((r - sigma^2 / 2) t + sigma W_t^QQ). $]
 
-=== Ejercicio: la esperanza de una log-normal
-
-#ejercicio[
-  + Si $X ~ Normal(m, s^2)$, demostrar que $EE[e^X] = e^(m + s^2 \/ 2)$.
-  + Deducir que $EE^QQ [S_t] = S_0 e^(r t)$. Interpretarlo.
-]
-
-#pause
-
-*Solución.*
-+ Completando el cuadrado como en la semana 14, $e^x phi(x; m, s) = e^(m + s^2 \/ 2) phi(x; m + s^2, s)$, e integramos en $RR$:
-  $
-    EE[e^X] = e^(m + s^2 \/ 2) integral_(-oo)^oo phi(x; m + s^2, s) dif x = e^(m + s^2 \/ 2).
-  $
-+ Con $m = (r - sigma^2 \/ 2) t$ y $s^2 = sigma^2 t$: $EE^QQ [S_t] = S_0 e^(r t)$. Bajo $QQ$, el activo con riesgo rinde *en media* lo mismo que el bono.
-
 === El cambio de browniano
 
 Igualando las dos expresiones de $S_t$:
@@ -120,7 +104,7 @@ Igual que en los árboles (no lo demostraremos rigurosamente):
 
 #pause
 
-- Para la _call_, es la vía 1 de la semana pasada: fórmula de Black–Scholes.
+- Para la _call_, es el Ejercicio 7.7 de la semana pasada: fórmula de Black–Scholes.
 - Para otros pagos $h(S_T)$, basta calcular una integral gaussiana:
   $
     H_0 = e^(-r T) integral_(-oo)^oo h(S_0 e^x) phi(x; (r - sigma^2 \/ 2) T, sigma sqrt(T)) dif x.
@@ -144,7 +128,7 @@ Igual que en los árboles (no lo demostraremos rigurosamente):
 - Bajo $PP$ la opción se ejerce más a menudo y paga más en media.
 - Pero el precio *sin arbitraje* es $10.45$: si se vendiera a $13.95$, venderíamos la _call_ y la replicaríamos por $10.45$.
 
-#nota[Bajo $PP$: $e^(-r T) EE^PP [(S_T - K)_+] = e^(-r T) (S_0 e^(mu T) op("N")(0.6) - K op("N")(0.4))$, misma cuenta que la vía 1 con $mu$ en lugar de $r$.]
+#nota[Bajo $PP$: $e^(-r T) EE^PP [(S_T - K)_+] = e^(-r T) (S_0 e^(mu T) op("N")(0.6) - K op("N")(0.4))$, misma cuenta que en el Ejercicio 7.7 con $mu$ en lugar de $r$.]
 
 === Martingalas en tiempo continuo
 
@@ -202,19 +186,6 @@ $
 #destacado[$ dif tilde(S)_t = sigma tilde(S)_t dif W_t^QQ $ Sin _drift_: $tilde(S)$ es una $QQ$-martingala.]
 
 Por eso $QQ$ se llama también *medida martingala*. Bajo $PP$, en cambio, $dif tilde(S)_t = (mu - r) tilde(S)_t dif t + sigma tilde(S)_t dif W_t$.
-
-=== Ejercicio
-
-#ejercicio[
-  + Usando $dif W_t^QQ = dif W_t + lambda dif t$, comprobar que $dif S_t = S_t (r dif t + sigma dif W_t^QQ)$.
-  + Comprobar directamente que $EE^QQ [tilde(S)_T | cal(F)_t] = tilde(S)_t$.
-]
-
-#pause
-
-*Solución.*
-+ $dif S_t = S_t (mu dif t + sigma (dif W_t^QQ - lambda dif t)) = S_t (r dif t + sigma dif W_t^QQ)$, pues $sigma lambda = mu - r$.
-+ $tilde(S)_T = tilde(S)_t exp(-sigma^2 / 2 (T - t) + sigma (W_T^QQ - W_t^QQ))$. El segundo factor es independiente de $cal(F)_t$ y, por el ejercicio anterior, tiene esperanza $e^(-sigma^2 (T - t) \/ 2 + sigma^2 (T - t) \/ 2) = 1$.
 
 === Árboles y tiempo continuo
 
@@ -328,7 +299,7 @@ $
   y la cartera replicante es $theta_t^((1)) = u_s (t, S_t)$, $theta_t^((2)) = (u - S_t u_s) \/ B_t$.
 ]
 
-- La solución es la fórmula de Black–Scholes (semana 14, vía 3).
+- La solución es la fórmula de Black–Scholes (Ejercicio 7.9).
 - Para otro derivado europeo de pago $h(S_T)$: misma EDP con $u(T, s) = h(s)$.
 
 === Otra mirada: una cartera sin riesgo
@@ -418,19 +389,6 @@ Si $S$ sube de $100$ a $101$ al instante: la cartera gana $0.637$; la _call_ pas
   ],
 )
 
-=== Ejercicio
-
-#ejercicio[
-  + Usando $s op("N")'(d_1) = K e^(-r tau) op("N")'(d_2)$ (semana 14), comprobar que $(partial u) / (partial s) = op("N")(d_1)$.
-  + Comprobar que $u(t, s) = s - K e^(-r (T - t))$ resuelve la EDP de Black–Scholes. ¿Qué derivado representa?
-]
-
-#pause
-
-*Solución.*
-+ $(partial d_1) / (partial s) = (partial d_2) / (partial s) = 1 / (s sigma sqrt(tau))$, luego $u_s = op("N")(d_1) + (s op("N")'(d_1) - K e^(-r tau) op("N")'(d_2)) (partial d_1) / (partial s) = op("N")(d_1)$.
-+ $u_t = -r K e^(-r tau)$, $u_s = 1$, $u_(s s) = 0$: $-r K e^(-r tau) + r s - r (s - K e^(-r tau)) = 0$. Con $u(T, s) = s - K$ es un contrato a plazo con precio $K$; por la paridad, $u = C - P$.
-
 === Resumen
 
 - Autofinanciación en continuo: $dif V_t = theta_t^((1)) dif S_t + theta_t^((2)) dif B_t$.
@@ -516,12 +474,6 @@ $
 
 #notebook("stock-correlation.jl")[Comprobando la correlación en el mercado]
 
-#pause
-
-#ejercicio[
-  El notebook calcula `cor(S1, S2)` con los *precios*. Modificarlo para usar los incrementos de $log S$. ¿Cambia el resultado? ¿Por qué dos precios con tendencia creciente parecen muy correlacionados aunque sus rendimientos no lo estén?
-]
-
 === Varianza de una cartera
 
 Cartera con $theta^((i))$ unidades de cada activo: $dif V_t = sum_i theta^((i)) dif S_t^((i))$. Por la tabla de Itô,
@@ -554,10 +506,10 @@ $
 
 #pause
 
-#ejercicio[Comprobar que la cartera de *mínima varianza* es
-  $
-    w^* = (sigma_2^2 - rho sigma_1 sigma_2) / (sigma_1^2 + sigma_2^2 - 2 rho sigma_1 sigma_2).
-  $]
+Anulando la derivada de $sigma_V^2 (w)$, la cartera de *mínima varianza* es
+$
+  w^* = (sigma_2^2 - rho sigma_1 sigma_2) / (sigma_1^2 + sigma_2^2 - 2 rho sigma_1 sigma_2).
+$
 
 === La volatilidad en función del peso
 

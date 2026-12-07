@@ -48,40 +48,6 @@ $
 
 #destacado[Tras $n$ años: $quad C_n = (1 + r)^n C_0$.]
 
-=== Ejercicio: el poder de la reinversión
-
-#ejercicio[
-  Supongamos que invertir en el S&P 500 da un $7%$ anual en promedio. Si invertimos $500$ € hoy y cada año reinvertimos el principal y los intereses, ¿cuánto tendremos en $5$, $10$ y $15$ años?
-]
-
-#pause
-
-#grid(
-  columns: (1fr, 1.6fr),
-  gutter: 1em,
-  align: horizon,
-  table(
-    columns: 2,
-    align: (left, right),
-    table.header[Años $n$][$500 dot 1.07^n$],
-    [5], [701.28 €],
-    [10], [983.58 €],
-    [15], [1379.52 €],
-  ),
-  {
-    let ns = range(16)
-    grafica(
-      width: 9.5cm,
-      height: 5cm,
-      xlabel: [años],
-      ylabel: [€],
-      yaxis: (exponent: 0),
-      lq.plot(ns, ns.map(n => 500 * calc.pow(1.07, n)), mark-size: 5pt, label: [reinvirtiendo]),
-      lq.plot(ns, ns.map(n => 500 * (1 + 0.07 * n)), mark-size: 5pt, label: [sin reinvertir]),
-    )
-  },
-)
-
 === El tiempo en finanzas
 
 En finanzas, la unidad de tiempo es el *año*. Pero…
@@ -99,29 +65,6 @@ Se usan *convenciones de cómputo de días* (_day count conventions_). Por ejemp
 ]
 
 #nota[Ver en.wikipedia.org/wiki/Day_count_convention]
-
-=== Ejercicio: la convención 30/360
-
-#ejercicio[¿Cuántos años hay entre el 30/11/06 y el 01/03/08?]
-
-#pause
-
-$
-  (360 dot (08 - 06) + 30 dot (3 - 11) + (1 - 30)) / 360 = (720 - 240 - 29) / 360 = 451 / 360 approx 1.253 "años".
-$
-
-#pause
-
-Con otras convenciones (hay $457$ días reales entre ambas fechas):
-
-#align(center, table(
-  columns: 3,
-  align: center,
-  table.header[30/360][Actual/365][Actual/360],
-  [$451 \/ 360 approx 1.253$], [$457 \/ 365 approx 1.252$], [$457 \/ 360 approx 1.269$],
-))
-
-#destacado[Antes de calcular, hay que saber *qué convención* usa el contrato.]
 
 === Curiosidad: el tiempo en el ordenador
 
@@ -152,21 +95,6 @@ Una inversión a plazo $T = 1 \/ N$ años ($N in NN$) promete un retorno $r$. Re
 #ejemplo[
   Un $1%$ mensual ($N = 12$): el TIN es $12%$, pero $r_"anual" = 1.01^12 - 1 approx 12.68%$.
 ]
-
-=== Ejercicio: la libreta
-
-#ejercicio[
-  El 1/1/2007 se ingresan $1000$ € en una libreta. El 1/1/2008 el banco informa de que se han recibido $40$ € de intereses a lo largo del año.
-  + ¿Cuál es el tipo de interés anual asociado?
-  + ¿Qué intereses se recibirán a lo largo de 2008?
-  + ¿Cuánto se habría recibido cerrando la cuenta el 1 de julio de 2007?
-]
-
-#pause
-
-+ $r = 40 \/ 1000 = 4%$.
-+ Reinvirtiendo los intereses: $1040 dot 0.04 = 41.60$ €.
-+ Con interés compuesto, $1000 dot (1.04^(1\/2) - 1) approx 19.80$ € (con interés simple, $20$ €).
 
 === Midiendo tipos de interés
 
@@ -210,28 +138,6 @@ Con $n$ periodos de composición al año:
   ],
 )
 
-=== Ejercicio: ordenar tipos de interés
-
-#ejercicio[
-  Ordenar de menor a mayor: #h(0.3em) (a) $6%$ anual; #h(0.3em) (b) $0.5%$ mensual; #h(0.3em) (c) $30%$ a 5 años; #h(0.3em) (d) $10%$ el primer año y $4%$ los dos siguientes.
-]
-
-#pause
-
-Comparamos el tipo anual equivalente, $1 + r_"anual"$:
-
-#align(center, table(
-  columns: 4,
-  align: (left, center, center, right),
-  table.header[][Crecimiento][Plazo][$r_"anual"$],
-  [(a)], [$1.06$], [1 año], [$6.00%$],
-  [(b)], [$1.005^12 approx 1.0617$], [1 año], [$6.17%$],
-  [(c)], [$1.30$], [5 años], [$1.3^(1\/5) - 1 approx 5.39%$],
-  [(d)], [$1.1 dot 1.04^2 approx 1.1898$], [3 años], [$1.1898^(1\/3) - 1 approx 5.96%$],
-))
-
-#destacado[(c) $<$ (d) $<$ (a) $<$ (b)]
-
 === Resumen
 
 - Tipo $r$ por periodo, reinvirtiendo: $C_n = (1 + r)^n C_0$.
@@ -243,6 +149,15 @@ Comparamos el tipo anual equivalente, $1 + r_"anual"$:
   ¿Qué ocurre si componemos \ infinitas veces al año? #v(0.6em)
   #text(size: 0.6em, fill: acento-claro)[Próxima clase: interés continuo y el número $e$.]
 ]
+
+=== Ejercicios para casa
+
+#para-casa(
+  ("2.1", [Reinvertir en el S&P 500: $500$ € al $7%$ anual durante $5$, $10$ y $15$ años.]),
+  ("1.1", [La convención 30/360: años entre el 30/11/06 y el 01/03/08.]),
+  ("2.2", [La libreta: tipo anual, intereses de 2008 y cierre a mitad de año.]),
+  ("2.3", [Ordenar de menor a mayor cuatro tipos de interés con plazos distintos.]),
+)
 
 // ===========================================================================
 == Interés continuo y tipos de referencia
@@ -332,18 +247,6 @@ $
   $r_c = 10%$ y composición mensual: $r_12 = 12 (e^(0.1 \/ 12) - 1) approx 10.04%$.
 ]
 
-=== Ejercicio: tipos continuos
-
-#ejercicio[
-  + Dado un tipo del $10%$ compuesto semestralmente, ¿cuál es el tipo continuo equivalente?
-  + Un prestamista pretende conseguir el $8%$ continuo y cobra trimestralmente. ¿Cuál es el tipo anual con composición trimestral equivalente?
-]
-
-#pause
-
-+ $r_c = 2 log(1 + 0.10 \/ 2) = 2 log 1.05 approx 9.758%$.
-+ $r_4 = 4 (e^(0.08 \/ 4) - 1) approx 8.081%$: cobra un $2.02%$ cada trimestre.
-
 === ¿Quién fija los tipos de interés?
 
 Hay productos con tipos de interés *conocidos* que sirven de referencia:
@@ -425,6 +328,12 @@ Tipos a *corto plazo* con los que los bancos se prestan dinero entre sí:
   ¿cuánto pagamos cada mes? #v(0.6em)
   #text(size: 0.6em, fill: acento-claro)[Próxima clase: préstamos, hipotecas y TAE.]
 ]
+
+=== Ejercicios para casa
+
+#para-casa(
+  ("2.4", [Convertir entre tipos continuos, semestrales y trimestrales.]),
+)
 
 // ===========================================================================
 == Préstamos, hipotecas y TAE
@@ -603,99 +512,9 @@ Valor actual de lo prestado $=$ valor actual de lo devuelto, descontando *a la T
 
 === TAE sin gastos
 
-#ejercicio[TAE sin gastos][
-  Comprobar que, si no hay gastos, la TAE en tanto por uno a partir del TIN $r$, también en tanto por uno, es
-  $
-    "TAE" = (1 + r / f)^f - 1,
-  $
-  donde $f$ es la frecuencia de pagos: 1 (anual), 2 (semestral), 3 (cuatrimestral), 4 (trimestral), 6 (bimestral), 12 (mensual).
-]
-
 #ejemplo[La hipoteca al $3%$ con pagos mensuales: $"TAE" = 1.0025^12 - 1 approx 3.04%$.]
 
-#nota[Con gastos, este valor es el _tipo efectivo en la definición restringida_ (TEDR) del Banco de España.]
-
-=== TAE sin gastos: demostración
-
-#demostracion[
-  Préstamo $C$ en $t = 0$; reembolsos $D_j$ en $s_j = j \/ f$; tipo por periodo #box($i = r \/ f$), de modo que $p_(j + 1) = (1 + i) p_j - D_(j + 1)$. Dividiendo por $(1 + i)^(j + 1)$ y sumando (suma telescópica):
-  $
-    0 = p_N (1 + i)^(-N) = C - sum_(j = 1)^N D_j (1 + i)^(-j).
-  $
-  #pause
-  Si $1 + "TAE" = (1 + i)^f$, entonces $(1 + "TAE")^(-s_j) = (1 + i)^(-j)$, y por tanto
-  $
-    C = sum_(j = 1)^N D_j (1 + "TAE")^(-s_j).
-  $
-  El lado derecho es estrictamente decreciente en la TAE: la solución es *única*.
-]
-
-=== Ejercicio: financiar un teléfono (I)
-
-#ejercicio[
-  Un teléfono de $500$ € se financia en cuatro meses «sin intereses» (TIN del $0%$), pero con $20$ € de gastos de gestión, que pagamos al principio. Comprobar que la cuota mensual es de $125$ € y que la TAE es del $21.74%$.
-]
-
-#pause
-
-Recibimos $500$ € y pagamos $20$ € en $t = 0$: en neto, nos prestan $480$ €.
-$
-  480 = sum_(k = 1)^4 125 (1 + "TAE")^(-k \/ 12) quad => quad "TAE" approx 21.74%.
-$
-Tipo mensual $i approx 1.653%$ y $(1 + i)^12 - 1 approx 21.74%$. En total pagamos $520$ €.
-
-=== Ejercicio: financiar un teléfono (II)
-
-#ejercicio[
-  Otra entidad ofrece la misma financiación sin gastos ni comisiones, pero con un TIN del $5%$. Comprobar que la cuota es de $126.30$ €, que pagamos $505.2$ € en total y que la TAE es del $5.1%$.
-]
-
-#pause
-
-$
-  r = 0.05 / 12, quad c = (500 r) / (1 - (1 + r)^(-4)) approx 126.30 "€", quad 4 c approx 505.22 "€",
-$
-$
-  "TAE" = (1 + 0.05 \/ 12)^12 - 1 approx 5.12%.
-$
-
-#destacado[TIN $0%$ con gastos: TAE $21.74%$. #h(0.6em) TIN $5%$ sin gastos: TAE $5.1%$.]
-
-=== Ejercicio: una calculadora de la TAE
-
-Escribir un programa que resuelva numéricamente la ecuación de la TAE.
-
-#pause
-
-*Bisección* en $[0, 1]$ para la función decreciente
-$ g(x) = sum_j D_j (1 + x)^(-s_j) - sum_i C_i (1 + x)^(-t_i). $
-
-#grid(
-  columns: (1.7fr, 1fr),
-  gutter: 1.2em,
-  align: horizon,
-  [
-    ```julia
-    function tae(C, t, D, s; a = 0.0, b = 1.0)
-        g(x) = sum(D .* (1 + x) .^ (-s)) -
-               sum(C .* (1 + x) .^ (-t))
-        for _ in 1:60
-            m = (a + b) / 2
-            g(m) > 0 ? (a = m) : (b = m)
-        end
-        return (a + b) / 2
-    end
-
-    tae([500], [0], [20; fill(125, 4)],
-        [0; (1:4) / 12])   # 0.21744...
-    ```
-  ],
-  [
-    #set par(justify: false)
-    La hipoteca anterior con comisión de apertura del $1.5%$ ($3000$ €): \
-    TAE $approx 3.18%$, frente al $3.04%$ sin gastos.
-  ],
-)
+#nota[Cuando hay gastos, la TAE calculada sin ellos es el _tipo efectivo en la definición restringida_ (TEDR) del Banco de España.]
 
 === Resumen
 
@@ -708,3 +527,11 @@ $ g(x) = sum_j D_j (1 + x)^(-s_j) - sum_i C_i (1 + x)^(-t_i). $
   ¿Cuánto vale *hoy* un euro \ que recibiremos dentro de $T$ años? #v(0.6em)
   #text(size: 0.6em, fill: acento-claro)[Próxima semana: activos de renta fija y el bono cupón cero.]
 ]
+
+=== Ejercicios para casa
+
+#para-casa(
+  ("B.1", [TAE sin gastos: comprobar que $"TAE" = (1 + r \/ f)^f - 1$.]),
+  ("3.4", [Financiar un teléfono: TIN del $0%$ con gastos o del $5%$ sin gastos.]),
+  ("3.5", [Una calculadora de la TAE: resolver su ecuación numéricamente.]),
+)

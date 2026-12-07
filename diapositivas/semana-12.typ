@@ -170,20 +170,7 @@ Nótese que $5 = integral_0^2 A_t^2 dif t$. ¿Casualidad? (Clase 2.)
 
 === Linealidad y media cero
 
-#ejercicio[
-  Sean $a, b in RR$ y $G, H in LL^2(0, T)$. Demostrar que
-  + $integral_0^T (a G_t + b H_t) dif W_t = a integral_0^T G_t dif W_t + b integral_0^T H_t dif W_t$;
-  + $EE[integral_0^T G_t dif W_t] = 0$.
-]
-
-#pause
-
-*Solución* (para $G$, $H$ constantes a trozos; luego se pasa al límite).
-+ Con una partición común a $G$ y $H$, es la linealidad de las sumas.
-+ $G_(t_i)$ solo depende de lo ocurrido hasta $t_i$, y $Delta W_i = W_(t_(i + 1)) - W_(t_i)$ es independiente del pasado:
-  $
-    EE[G_(t_i) Delta W_i] = EE[G_(t_i)] thin EE[Delta W_i] = 0 .
-  $
+#ejercicio-apuntes("7.2")
 
 === La integral de Stratonovich
 
@@ -214,23 +201,6 @@ La elección del punto $A_(t_i)$ en la suma es completamente intencional. Otra o
 
 - Stratonovich: $0.005 = W_1^2 \/ 2$.
 - Diferencia: $-0.125 = -1/2 sum_i (Delta W_i)^2 = -1/2 (0.3^2 + 0.4^2)$.
-
-=== Ejercicio
-
-#ejercicio[
-  Con la partición ${0, 1\/4, 1\/2, 3\/4, 1}$ y la trayectoria
-  $
-    W_0 = 0, quad W_(1\/4) = 0.2, quad W_(1\/2) = 0.3, quad W_(3\/4) = 0.1, quad W_1 = -0.1,
-  $
-  calcular las sumas de Itô y de Stratonovich de $integral_0^1 W_t dif W_t$. Comparar con $W_1^2 \/ 2$ y con $sum_i (Delta W_i)^2$.
-]
-
-#pause
-
-*Solución.* Incrementos $0.2, 0.1, -0.2, -0.2$.
-- Itô: $0 + 0.2 dot 0.1 + 0.3 dot (-0.2) + 0.1 dot (-0.2) = -0.06$.
-- Stratonovich: $0.005 = W_1^2 \/ 2$ de nuevo.
-- $sum_i (Delta W_i)^2 = 0.13$ y $-0.06 = 0.005 - 0.13 \/ 2$.
 
 === Resumen
 
@@ -414,24 +384,6 @@ $
   Sumando, $EE[(sum_i G_i Delta W_i)^2] = sum_i EE[G_i^2] (t_(i + 1) - t_i) = EE[integral_0^T G_t^2 dif t]$.
 ]
 
-=== Ejercicio
-
-#ejercicio[
-  Sean $G, H in LL^2(0, T)$. Demostrar que
-  $
-    EE[integral_0^T G_t dif W_t integral_0^T H_t dif W_t] = EE[integral_0^T G_t H_t dif t].
-  $
-  Calcular además $var(integral_0^T t dif W_t)$.
-]
-
-#pause
-
-*Solución.* Usamos $x y = 1/4 ((x + y)^2 - (x - y)^2)$, la linealidad y la isometría para $G plus.minus H$:
-$
-  EE[dots.c] = 1/4 EE[integral_0^T ((G + H)^2 - (G - H)^2) dif t] = EE[integral_0^T G H dif t].
-$
-Por la isometría, $var(integral_0^T t dif W_t) = integral_0^T t^2 dif t = T^3 \/ 3$.
-
 === Resumen
 
 - $EE[(Delta W)^2] = Delta t$ y $EE[(Delta W)^4] = 3 (Delta t)^2$.
@@ -445,68 +397,19 @@ Por la isometría, $var(integral_0^T t dif W_t) = integral_0^T t^2 dif t = T^3 \
   #text(size: 0.6em, fill: acento-claro)[Próxima clase: Itô frente a Stratonovich, y la regla de la cadena.]
 ]
 
+=== Ejercicios para casa
+
+#para-casa(
+  ("7.3", [Apartados 1 y 2: isometría de Itô y $EE[integral_0^T G_t dif W_t integral_0^T H_t dif W_t] = EE[integral_0^T G_t H_t dif t]$.]),
+)
+
 // ===========================================================================
 == La regla de la cadena de Itô
 // ===========================================================================
 
-=== El objetivo
-
-#ejercicio[
-  Demostrar que
-  + $integral_0^T W_t dif W_t = W_T^2 \/ 2 - T \/ 2$;
-  + $integral_0^T W_t compose dif W_t = W_T^2 \/ 2$.
-]
-
-Tomamos una partición $0 = t_0 < dots.c < t_N = T$ y escribimos $W_i = W_(t_i)$, $Delta W_i = W_(i + 1) - W_i$.
-
-#pause
-
-*Identidad clave:* para $a, b in RR$,
-$
-  b^2 - a^2 = 2 a (b - a) + (b - a)^2 = (a + b)(b - a).
-$
-
-=== La suma de Itô
-
-Con $a = W_i$, $b = W_(i + 1)$: $quad W_i Delta W_i = 1/2 (W_(i + 1)^2 - W_i^2) - 1/2 (Delta W_i)^2$.
-
-#pause
-
-Sumando, la primera parte es *telescópica*:
-$
-  sum_(i = 0)^(N - 1) W_i Delta W_i
-  = 1/2 sum_(i = 0)^(N - 1) (W_(i + 1)^2 - W_i^2) - 1/2 sum_(i = 0)^(N - 1) (Delta W_i)^2
-  = W_T^2 / 2 - 1/2 sum_(i = 0)^(N - 1) (Delta W_i)^2 .
-$
-
-#pause
-
-Por la clase anterior, $sum_i (Delta W_i)^2 -> T$:
-
-#destacado[
-  $
-    integral_0^T W_t dif W_t = W_T^2 / 2 - T / 2 .
-  $
-]
-
-=== La suma de Stratonovich
-
-Con la otra forma de la identidad, $(W_(i + 1) + W_i) \/ 2 dot Delta W_i = 1/2 (W_(i + 1)^2 - W_i^2)$:
-$
-  sum_(i = 0)^(N - 1) (W_(i + 1) + W_i) / 2 Delta W_i = 1/2 sum_(i = 0)^(N - 1) (W_(i + 1)^2 - W_i^2) = W_T^2 / 2
-$
-para *cualquier* partición.
-
-#destacado[
-  $
-    integral_0^T W_t compose dif W_t = W_T^2 / 2 .
-  $
-]
-
-Es lo que explica los ejemplos numéricos de la clase 1.
-
 === Itô frente a Stratonovich
 
+Respuesta a la pregunta de la clase anterior (Ejercicio 7.3, para casa):
 $
   integral_0^T W_t dif W_t = W_T^2 / 2 - T / 2
   quad quad quad
@@ -624,24 +527,6 @@ $
 
 Integrando: $W_T^2 = T + 2 integral_0^T W_t dif W_t$, es decir, $integral_0^T W_t dif W_t = W_T^2 \/ 2 - T \/ 2$. #h(0.3em) $checkmark$
 
-=== Ejercicio
-
-#ejercicio[
-  Usar la regla de Itô para calcular
-  + $dif (e^(W_t))$;
-  + $dif (e^(W_t - t\/2))$, y deducir $EE[e^(W_t - t\/2)]$.
-]
-
-#pause
-
-*Solución.*
-+ $u = e^x$, todas las derivadas en $x$ valen $e^x$: $quad dif (e^(W_t)) = 1 / 2 e^(W_t) dif t + e^(W_t) dif W_t$.
-+ $u = e^(x - t\/2)$: $partial_t u = -u \/ 2$, $partial_x u = partial_(x x) u = u$. Con $Y_t = e^(W_t - t\/2)$,
-  $
-    dif Y_t = (-1 / 2 + 1 / 2) Y_t dif t + Y_t dif W_t = Y_t dif W_t .
-  $
-  Como la integral de Itô tiene media cero, $EE[Y_t] = Y_0 = 1$.
-
 === Resumen
 
 - $integral_0^T W_t dif W_t = W_T^2 \/ 2 - T \/ 2$, pero $integral_0^T W_t compose dif W_t = W_T^2 \/ 2$.
@@ -653,3 +538,9 @@ Integrando: $W_T^2 = T + 2 integral_0^T W_t dif W_t$, es decir, $integral_0^T W_
   ¿Podemos resolver $dif S_t = S_t (mu dif t + sigma dif W_t)$? #v(0.6em)
   #text(size: 0.6em, fill: acento-claro)[Próxima semana: ecuaciones diferenciales estocásticas.]
 ]
+
+=== Ejercicios para casa
+
+#para-casa(
+  ("7.3", [Apartados 3 y 4: $integral_0^T W_t dif W_t = W_T^2 \/ 2 - T \/ 2$ y $integral_0^T W_t compose dif W_t = W_T^2 \/ 2$.]),
+)

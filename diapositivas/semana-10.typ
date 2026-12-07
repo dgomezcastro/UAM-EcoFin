@@ -13,7 +13,6 @@
 }
 
 #let _crr(sigma, dt) = (calc.exp(sigma * calc.sqrt(dt)), calc.exp(-sigma * calc.sqrt(dt)))
-#let _call(K) = s => calc.max(s - K, 0)
 #let _put(K) = s => calc.max(K - s, 0)
 
 // Valoración hacia atrás en el árbol recombinante (americana o europea).
@@ -67,11 +66,8 @@
 }
 
 // Ejemplos de la clase: S0 = 1, u = 1.2, d = 0.9, K = 1, T = 1, N = 2.
-#let _callA = _opcion(1, 1.2, 0.9, 0, 0.5, 2, _call(1))
 #let _putA = _opcion(1, 1.2, 0.9, 0.1, 0.5, 2, _put(1))
 #let _putE = _opcion(1, 1.2, 0.9, 0.1, 0.5, 2, _put(1), americana: false)
-#let _putA3 = _opcion(1, 1.2, 0.9, 0.1, 1 / 3, 3, _put(1))
-#let _putE3 = _opcion(1, 1.2, 0.9, 0.1, 1 / 3, 3, _put(1), americana: false)
 
 // Frontera libre de una put: S0 = K = 100, sigma = 0.3, r = 0.1, T = 1 (CRR).
 #let (_u6, _d6) = _crr(0.3, 1 / 6)
@@ -200,64 +196,9 @@ Y para $j < N$:
   $
 ]
 
-=== Ejemplo: _call_ americana
-
-#ejercicio[
-  Valorar una _call_ americana con $S_0 = 1$, $u = 1.2$, $d = 0.9$, $K = 1$, $r = 0$, $T = 1$, $N = 2$.
-]
-
-#pause
-
-*Solución.* $q = 1\/3$ y $e^(-r Delta t) = 1$. En $T$: pagos $0.44$, $0.08$, $0$.
-
-#table(
-  columns: 5,
-  align: center,
-  table.header[Nodo][$S_t$][Ejercer][Mantener][$V_t$],
-  [$V_1^((1))$], [$1.2$], [$0.2$], [$(0.44 + 2 dot 0.08) \/ 3 = 0.2$], [$0.2$],
-  [$V_1^((0))$], [$0.9$], [$0$], [$0.08 \/ 3 approx 0.0267$], [$0.0267$],
-  [$V_0^((0))$], [$1$], [$0$], [$(0.2 + 2 dot 0.0267) \/ 3 approx 0.0844$], [$0.0844$],
-)
-
-=== _Call_ americana: el árbol
-
-#grid(
-  columns: (1.2fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  _arbol-opcion(1, 1.2, 0.9, 0, 0.5, 2, _call(1), sube: $1 \/ 3$, baja: $2 \/ 3$),
-  [
-    #set par(justify: false)
-    $V_0 = #_fijo(_callA.V.at(0).at(0), 4)$: *el mismo* precio que la _call_ europea (semana 9).
-
-    En el nodo de subida, ejercer y mantener valen lo mismo, $0.2$: es *indiferente*.
-
-    En ningún nodo es estrictamente mejor ejercer antes de $T$.
-  ],
-)
-
-#nota[Rojo: se ejerce. Cobre: ejercer y mantener valen lo mismo. En gris, el precio del activo.]
-
-=== ¿Conviene ejercer antes una _call_?
-
-#ejercicio[
-  Si $r >= 0$, demostrar que nunca es estrictamente mejor ejercer antes una _call_ americana. Deducir que vale lo mismo que la europea.
-]
-
-#pause
-
-*Solución.* Como $V_(t + Delta t) >= (S_(t + Delta t) - K)_+$ y $x |-> x_+$ es convexa (Jensen),
-$
-  e^(-r Delta t) EE^QQ [V_(t + Delta t) | S_t]
-  >= e^(-r Delta t) (EE^QQ [S_(t + Delta t) | S_t] - K)_+
-  = (S_t - e^(-r Delta t) K)_+
-  >= (S_t - K)_+.
-$
-El máximo siempre se alcanza en «mantener»: la recursión es la europea.
-
 === Ejemplo: _put_ americana
 
-Mismos datos, pero ahora una _put_ con $K = 1$ y $r = 0.1$: $e^(r Delta t) = e^(0.05) approx 1.0513$ y
+Una _put_ con $S_0 = 1$, $u = 1.2$, $d = 0.9$, $K = 1$, $r = 0.1$, $T = 1$, $N = 2$: $e^(r Delta t) = e^(0.05) approx 1.0513$ y
 $
   q = (e^(0.05) - 0.9) / (1.2 - 0.9) approx #_fijo(_putA.q, 4).
 $
@@ -329,6 +270,12 @@ La _call_ (con $r >= 0$) cumple 2 con igualdad; la _put_ con $r > 0$, en general
   #text(size: 0.6em, fill: acento-claro)[Próxima clase: ejercicio óptimo y frontera libre.]
 ]
 
+=== Ejercicios para casa
+
+#para-casa(
+  ("6.8", [_Call_ americana con $S_0 = K = 1$, $u = 1.2$, $d = 0.9$, $r = 0$, $T = 1$, $N = 2$.]),
+)
+
 // ===========================================================================
 == Ejercicio óptimo y frontera libre
 // ===========================================================================
@@ -352,33 +299,7 @@ En cada nodo, una de dos:
 
 === La opción americana es un derivado
 
-#ejercicio[
-  Como el mercado ${S, B}$ en el árbol es completo, cualquier derivado se puede escribir como una cartera autofinanciada.
-  + Comprobar que la recursión define un _derivado_ en nuestro sentido riguroso.
-  + Suponer que la opción americana tiene precio $H_t$ y comprobar que si $V_t != H_t$, entonces el mercado ${S, B, H}$ admite arbitraje.
-]
-
-*Sugerencia:* considerar el máximo de los $t$ donde no coinciden y distinguir casos.
-
-#pause
-
-*Apartado 1.* Por inducción hacia atrás, $V_t = v(t, S_t)$ es función del precio actual, luego $V_t = h_t (S_0, dots, S_t)$.
-
-=== Idea de la solución del apartado 2
-
-Sea $t_0$ el último tiempo con $H_(t_0) != V_(t_0)$ (en $t_0 + Delta t$ ya es $H = V$) y sea
-$
-  c := e^(-r Delta t) EE^QQ [V_(t_0 + Delta t) | S_(t_0)] <= V_(t_0)
-$
-el coste en $t_0$ de la cartera que replica $V_(t_0 + Delta t)$.
-
-#pause
-
-- *Si $H_(t_0) < V_(t_0)$:* compramos la opción. Si $V_(t_0) = phi.alt(S_(t_0))$, la ejercemos y ganamos $V_(t_0) - H_(t_0) > 0$. Si no, $V_(t_0) = c$: vendemos la cartera que replica $V_(t_0 + Delta t)$ y en $t_0 + Delta t$ vendemos la opción a $H = V$. Ganancia: $V_(t_0) - H_(t_0) > 0$.
-
-#pause
-
-- *Si $H_(t_0) > V_(t_0)$:* vendemos la opción. Si el comprador ejerce en $t_0$, pagamos $phi.alt(S_(t_0)) <= V_(t_0) < H_(t_0)$. Si no, compramos por $c < H_(t_0)$ la cartera que replica $V_(t_0 + Delta t)$, y con ella compramos en $t_0 + Delta t$ una opción igual a la vendida.
+#ejercicio-apuntes("6.7")
 
 === Ejercicio óptimo y frontera libre
 
@@ -471,20 +392,6 @@ el coste en $t_0$ de la cartera que replica $V_(t_0 + Delta t)$.
   ],
 )
 
-=== Ejercicio de programación
-
-#ejercicio[
-  + Escribir un programa que calcule el valor de una opción americana en función de $(K, r, N, u, d)$.
-  + Dibujar el árbol y señalar en rojo los estados en los que la opción se ha ejercido, es decir, cuando $V_t = phi.alt(S_t)$.
-]
-
-#pause
-
-*Pistas.*
-- Partir del programa europeo de la semana 9 (hacia atrás).
-- Guardar, además del valor, si en cada nodo $phi.alt(S_t) >= $ valor de mantener.
-- Comprobar el programa con los ejemplos de la clase anterior.
-
 === Programar la opción americana
 
 #text(size: 1.15em)[
@@ -504,29 +411,6 @@ el coste en $t_0$ de la cartera que replica $V_(t_0 + Delta t)$.
 
 Respecto a la europea (semana 9), solo cambia el `max`.
 
-=== Ejercicio: más pasos
-
-#ejercicio[
-  Valorar la _put_ americana con $S_0 = 1$, $u = 1.2$, $d = 0.9$, $K = 1$, $r = 0.1$, $T = 1$ y ahora $N = 3$. ¿En qué nodos se ejerce? ¿Se ejerce en $S = 0.9$, como con $N = 2$?
-]
-
-#pause
-
-#grid(
-  columns: (1.4fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  _arbol-opcion(1, 1.2, 0.9, 0.1, 1 / 3, 3, _put(1), dx: 3.2, dy: 1.85),
-  [
-    #set par(justify: false)
-    $Delta t = 1\/3$, $q approx #_fijo(_putA3.q, 4)$.
-
-    - En $S = 0.9$ *no*: mantener vale $#_fijo(_putA3.M.at(1).at(0), 4) > 0.1$.
-    - En $S = 0.81$ sí: $0.19 > #_fijo(_putA3.M.at(2).at(0), 4)$.
-    - $V_0 approx #_fijo(_putA3.V.at(0).at(0), 4)$; europea: $approx #_fijo(_putE3.V.at(0).at(0), 4)$.
-  ],
-)
-
 === Resumen
 
 - Opción americana: en cada nodo, $max$(ejercer, mantener).
@@ -540,6 +424,12 @@ Respecto a la europea (semana 9), solo cambia el `max`.
   ¿Qué es «toda la información hasta $t$»? #v(0.6em)
   #text(size: 0.6em, fill: acento-claro)[Próxima clase: filtraciones.]
 ]
+
+=== Ejercicios para casa
+
+#para-casa(
+  ("6.8", [Programar la opción americana y marcar en el árbol dónde se ejerce.]),
+)
 
 // ===========================================================================
 == Filtraciones y valoración en tiempo $t$
@@ -598,30 +488,11 @@ $
   $
 ]
 
-#ejercicio[
-  + Construir $cal(F)_(2 Delta t)$.
-  + Comprobar que lo construido anteriormente es una filtración.
-]
-
-#pause
-
-*Solución.* $cal(F)_(2 Delta t)$ está formada por las $2^4 = 16$ uniones de $A_11, A_10, A_01, A_00$. Como $A_1 = A_11 union A_10$ y $A_0 = A_01 union A_00$, se tiene $cal(F)_(Delta t) subset cal(F)_(2 Delta t)$.
+#ejercicio-apuntes("6.9")
 
 === Procesos adaptados
 
-#ejercicio[
-  Sea $H_t : Omega -> RR$. Comprobar que son equivalentes:
-  + $H_t = bold(F)_t (S_0, dots, S_t)$.
-  + $H_t$ es medible respecto de $cal(F)_t$.
-]
-
-#definicion[
-  Un proceso estocástico $H_t$ que cumple esto para todo $t$ se dice *adaptado* a $cal(F)_t$.
-]
-
-#pause
-
-*Intuición:* $H_t$ es medible respecto de $cal(F)_t$ si y solo si es *constante en cada bloque* de la partición: solo depende de lo ocurrido hasta $t$.
+#ejercicio-apuntes("6.11")
 
 === Derivados y carteras
 
@@ -758,3 +629,9 @@ Es una función de distribución discreta. Buscamos el menor $v$ con
   ¿Qué le ocurre al árbol cuando $Delta t -> 0$? #v(0.6em)
   #text(size: 0.6em, fill: acento-claro)[Próxima semana: paseos aleatorios y movimiento browniano.]
 ]
+
+=== Ejercicios para casa
+
+#para-casa(
+  ("6.10", [Comprobar que $cal(F)_0 subset cal(F)_(Delta t) subset dots.c subset cal(F)_T$ es una filtración.]),
+)

@@ -136,56 +136,21 @@ Esta semana la usamos para *resolver* ecuaciones: hallar $X_t$ a partir de $dif 
 - Es el browniano con deriva de la semana 11.
 - $X_t tilde Normal(X_0 + mu t, sigma^2 t)$.
 
-=== Ejercicio: ecuación sin _drift_
+=== La ecuación sin _drift_
 
-#ejercicio[Ecuación sin _drift_][
-  Considerar el problema de valor inicial
-  $
-    dif X_t = g(t) X_t dif W_t quad "para" t > 0, quad quad X_0 = 1.
-  $
-  + Utilizar cálculo de Itô para escribir la ecuación de $log X_t$.
-  + Deducir que la solución viene dada por
-    $
-      X_t = exp(-1/2 integral_0^t g(s)^2 dif s + integral_0^t g(s) dif W_s).
-    $
-]
-
-=== Solución: la ecuación de $log X_t$
-
-Aplicamos la regla de Itô con $A_t = 0$, $B_t = g(t) X_t$ y $u(x) = log x$:
+Consideramos el problema de valor inicial
 $
-  (partial u) / (partial t) = 0, quad quad (partial u) / (partial x) = 1 / x, quad quad (partial^2 u) / (partial x^2) = -1 / x^2 .
+  dif X_t = g(t) X_t dif W_t quad "para" t > 0, quad quad X_0 = 1.
 $
 
-#pause
-
-$
-  dif (log X_t) & = (0 + 0 + (g(t)^2 X_t^2) / 2 dot (-1 / X_t^2)) dif t + g(t) X_t dot 1 / X_t dif W_t \
-  & = -1 / 2 g(t)^2 dif t + g(t) dif W_t .
-$
-
-#pause
-
-#destacado[El lado derecho ya no depende de $X_t$: podemos integrar.]
-
-=== Solución: integración
-
-Integrando entre $0$ y $t$, con $log X_0 = log 1 = 0$:
-$
-  log X_t = -1 / 2 integral_0^t g(s)^2 dif s + integral_0^t g(s) dif W_s .
-$
-
-#pause
-
+Su solución (Ejercicio 7.4, para casa) es
 #destacado[
   $
     X_t = exp(-1 / 2 integral_0^t g(s)^2 dif s + integral_0^t g(s) dif W_s).
   $
 ]
 
-#pause
-
-*Caso $g = sigma$ constante:* $quad X_t = e^(sigma W_t - sigma^2 t \/ 2)$. Con $sigma = 1$ es el ejercicio de la semana pasada.
+*Caso $g = sigma$ constante:* $quad X_t = e^(sigma W_t - sigma^2 t \/ 2)$.
 
 === La media de $X_t$
 
@@ -228,6 +193,12 @@ Unas pocas trayectorias muy grandes compensan a la mayoría.
   #text(size: 0.6em, fill: acento-claro)[Próxima clase: el movimiento browniano geométrico.]
 ]
 
+=== Ejercicios para casa
+
+#para-casa(
+  ("7.4", [Ecuación sin _drift_ $dif X_t = g(t) X_t dif W_t$: ecuación de $log X_t$ y solución explícita.]),
+)
+
 // ===========================================================================
 == El movimiento browniano geométrico
 // ===========================================================================
@@ -266,65 +237,12 @@ $
 
 #pause
 
-#ejercicio[Movimiento browniano geométrico][
-  + Usar la regla de Itô para probar que $dif log S_t = (mu - sigma^2 \/ 2) dif t + sigma dif W_t$.
-  + Integrar para deducir que $S_t = S_0 exp((mu - sigma^2 \/ 2) t + sigma W_t)$ es la única solución.
-]
-
-=== Paso 1: la ecuación de $log S_t$
-
-Regla de Itô con $A_t = mu S_t$, $B_t = sigma S_t$ y $u(x) = log x$:
-$
-  (partial u) / (partial t) = 0, quad quad (partial u) / (partial x) = 1 / x, quad quad (partial^2 u) / (partial x^2) = -1 / x^2 .
-$
-
-#pause
-
-$
-  dif (log S_t) = (0 + mu S_t dot 1 / S_t + (sigma^2 S_t^2) / 2 dot (-1 / S_t^2)) dif t + sigma S_t dot 1 / S_t dif W_t .
-$
-
+Con la regla de Itô (Ejercicio 7.5, para casa), $dif (log S_t) = (mu - sigma^2 \/ 2) dif t + sigma dif W_t$, y la única solución es
 #destacado[
   $
-    dif (log S_t) = (mu - sigma^2 / 2) dif t + sigma dif W_t .
+    S_t = S_0 exp((mu - sigma^2 / 2) t + sigma W_t) .
   $
 ]
-
-=== Paso 2: integrar
-
-El lado derecho tiene coeficientes constantes. Integrando entre $0$ y $t$:
-$
-  log S_t - log S_0 = (mu - sigma^2 / 2) t + sigma W_t .
-$
-
-#pause
-
-#destacado[
-  $
-    S_t = S_0 exp((mu - sigma^2 / 2) t + sigma W_t)
-  $
-]
-
-#pause
-
-*Unicidad.* $a(t, x) = mu x$ y $b(t, x) = sigma x$ son lipschitzianas (con $L = |mu| + sigma$): no hay otra solución.
-
-=== Paso 3: comprobación directa
-
-Sea $u(t, x) = S_0 exp((mu - sigma^2 \/ 2) t + sigma x)$, de modo que $S_t = u(t, W_t)$. Ahora $X_t = W_t$, es decir, $A = 0$ y $B = 1$:
-$
-  (partial u) / (partial t) = (mu - sigma^2 / 2) u, quad quad
-  (partial u) / (partial x) = sigma u, quad quad
-  (partial^2 u) / (partial x^2) = sigma^2 u .
-$
-
-#pause
-
-Por la regla de Itô:
-$
-  dif S_t = ((mu - sigma^2 / 2) + 0 + 1 / 2 sigma^2) S_t dif t + sigma S_t dif W_t
-  = S_t (mu dif t + sigma dif W_t). space checkmark
-$
 
 === Distribución de $S_t$
 
@@ -345,25 +263,6 @@ $
 $
 
 $mu$ es la rentabilidad *media*; $mu - sigma^2 \/ 2$, la *típica*.
-
-=== Ejercicio
-
-#ejercicio[
-  Comprobar $EE[S_t] = S_0 e^(mu t)$ sin usar la log-normal: tomar esperanzas en la forma integral
-  $
-    S_t = S_0 + integral_0^t mu S_s dif s + integral_0^t sigma S_s dif W_s .
-  $
-]
-
-#pause
-
-*Solución.* Sea $m(t) = EE[S_t]$. La integral de Itô tiene media cero:
-$
-  m(t) = S_0 + mu integral_0^t m(s) dif s
-  quad ==> quad
-  m'(t) = mu m(t), quad m(0) = S_0 .
-$
-Luego $m(t) = S_0 e^(mu t)$. #h(0.3em) $checkmark$
 
 === Ejemplo numérico
 
@@ -435,6 +334,12 @@ Menos de la mitad de las trayectorias supera la media.
   #text(size: 0.6em, fill: acento-claro)[Próxima clase: puente browniano y el método de Euler--Maruyama.]
 ]
 
+=== Ejercicios para casa
+
+#para-casa(
+  ("7.5", [Browniano geométrico: ecuación de $log S_t$ y solución explícita.]),
+)
+
 // ===========================================================================
 == Puente browniano y resolución numérica
 // ===========================================================================
@@ -448,29 +353,7 @@ $
 
 - La deriva empuja hacia $0$, cada vez con más fuerza cuando $t -> 1$.
 
-#ejercicio[Puente browniano][
-  Usar la regla de la cadena de Itô para deducir que
-  $
-    B_t = (1 - t) integral_0^t 1 / (1 - s) dif W_s .
-  $
-]
-
-=== Solución
-
-Probamos $Y_t = u(t, B_t)$ con $u(t, x) = x \/ (1 - t)$. Aquí $A_t = -B_t \/ (1 - t)$ y el coeficiente de $dif W_t$ es $1$:
-$
-  (partial u) / (partial t) = x / (1 - t)^2, quad quad (partial u) / (partial x) = 1 / (1 - t), quad quad (partial^2 u) / (partial x^2) = 0 .
-$
-
-#pause
-
-$
-  dif Y_t = (B_t / (1 - t)^2 - B_t / (1 - t) dot 1 / (1 - t) + 0) dif t + 1 / (1 - t) dif W_t = 1 / (1 - t) dif W_t .
-$
-
-#pause
-
-Integrando, con $Y_0 = 0$: $quad Y_t = integral_0^t 1 / (1 - s) dif W_s$, es decir,
+Con la regla de la cadena de Itô se deduce (Ejercicio 7.6, para casa)
 #destacado[
   $
     B_t = (1 - t) integral_0^t 1 / (1 - s) dif W_s .
@@ -653,19 +536,6 @@ Error medio en $T = 1$, sobre $4000$ trayectorias simuladas (mismos parámetros)
 - Multiplicar $N$ por $10$ divide el error por $approx sqrt(10) approx 3.2$.
 - Error de orden $sqrt(Delta t)$: es el *orden fuerte* $1\/2$ de Euler--Maruyama.
 
-=== Ejercicio
-
-#ejercicio[
-  + Para el GBM, ¿puede la solución de Euler--Maruyama hacerse negativa? Con los parámetros del ejemplo, ¿con qué probabilidad en un paso?
-  + Aplicar Euler--Maruyama a la ecuación de $log S_t$. ¿Qué se obtiene?
-]
-
-#pause
-
-*Solución.*
-+ $S_(k + 1) = S_k (1 + mu Delta t + sigma sqrt(Delta t) thin xi_k) < 0$ si $xi_k < -(1 + mu Delta t) \/ (sigma sqrt(Delta t)) = -1.25 \/ 0.3 approx -4.17$. Probabilidad $Phi(-4.17) approx 1.5 dot 10^(-5)$: pequeña, pero la exacta *nunca* es negativa.
-+ $log S_(k + 1) = log S_k + (mu - sigma^2 \/ 2) Delta t + sigma Delta W_k$: coincide con la solución exacta en los nodos.
-
 === Hacia Black--Scholes
 
 El movimiento browniano geométrico
@@ -696,3 +566,9 @@ La próxima semana:
   ¿Cómo se calcula entonces? #v(0.6em)
   #text(size: 0.6em, fill: acento-claro)[Próxima semana: el modelo de Black--Scholes.]
 ]
+
+=== Ejercicios para casa
+
+#para-casa(
+  ("7.6", [Puente browniano: deducir $B_t = (1 - t) integral_0^t (1 - s)^(-1) dif W_s$ con la regla de Itô.]),
+)

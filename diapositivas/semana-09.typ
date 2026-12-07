@@ -164,20 +164,7 @@ Bajo $QQ$, el precio descontado no sube ni baja *en media*.
 
 === Martingalas
 
-#ejercicio[
-  Demostrar por inducción que si $t > s$ entonces
-  $
-    EE^QQ [tilde(S)_t | tilde(S)_s] = tilde(S)_s.
-  $
-]
-
-#pause
-
-*Esbozo.* El futuro de $tilde(S)$ solo depende de su valor presente, así que
-$
-  EE^QQ [tilde(S)_t | tilde(S)_s] = EE^QQ [EE^QQ [tilde(S)_t | tilde(S)_(t - Delta t)] | tilde(S)_s]
-  = EE^QQ [tilde(S)_(t - Delta t) | tilde(S)_s] = dots.c = tilde(S)_s.
-$
+#ejercicio-apuntes("6.5")
 
 #destacado[$tilde(S)_t$ es una *martingala* bajo $QQ$: la mejor predicción del futuro es el presente.]
 
@@ -307,25 +294,6 @@ Así $EE^QQ [tilde(V)_(t + Delta t)] = EE^QQ [tilde(V)_t] = dots.c = V_0$. #h(1f
     H_0 = V_0 = EE^QQ [tilde(V)_T] = EE^QQ [tilde(H)_T] = e^(-r T) EE^QQ [H_T].
   $
 ]
-
-=== Ejercicio: el contrato a plazo
-
-#ejercicio[
-  En el árbol binomial, un contrato a plazo tiene $H_0 = 0$ y $H_T = S_T - F_0$. \
-  Calcular el precio a plazo $F_0$ libre de arbitraje.
-]
-
-#pause
-
-*Solución.* Por el corolario,
-$
-  0 = H_0 = e^(-r T) (EE^QQ [S_T] - F_0).
-$
-Como $tilde(S)$ es martingala, $EE^QQ [S_T] = e^(r T) EE^QQ [tilde(S)_T] = e^(r T) S_0$. Por tanto
-$
-  F_0 = S_0 e^(r T),
-$
-el mismo resultado que obtuvimos en la semana 4 *sin ningún modelo*.
 
 #focus-slide[
   Ya sabemos que $C_0 = e^(-r T) EE^QQ [(S_T - K)_+]$. \
@@ -463,54 +431,6 @@ $
 
 #observacion[La fórmula de Black–Scholes (semana 14) tiene exactamente esta estructura.]
 
-=== Ejercicio
-
-#ejercicio[
-  Valorar una opción _call_ europea con
-  $
-    S_0 = 1, quad u = 1.2, quad d = 0.9, quad K = 1, quad r = 0, quad T = 1, quad N = 2.
-  $
-]
-
-#pause
-
-*Solución.* $Delta t = 1\/2$ y $q = (1 - 0.9) \/ (1.2 - 0.9) = 1\/3$.
-
-#table(
-  columns: 4,
-  align: center,
-  table.header[$j$][$S_T$][$(S_T - 1)_+$][$QQ(S_T)$],
-  [$2$], [$1.44$], [$0.44$], [$1\/9$],
-  [$1$], [$1.08$], [$0.08$], [$4\/9$],
-  [$0$], [$0.81$], [$0$], [$4\/9$],
-)
-
-$
-  C_0 = (0.44 + 4 dot 0.08) / 9 = 0.76 / 9 = 19 / 225 approx 0.0844.
-$
-
-=== Con la fórmula cerrada
-
-$
-  a = ceil((log 1 - 2 log 0.9) / (log 1.2 - log 0.9)) = ceil(0.7325) = 1,
-  quad quad
-  rho = 1.2 dot 1 / 3 = 0.4.
-$
-
-#pause
-
-$
-  op("B")(1; 2, 0.4) = 1 - 0.6^2 = 0.64,
-  quad quad
-  op("B")(1; 2, 1\/3) = 1 - (2\/3)^2 = 5 / 9.
-$
-
-#pause
-
-$
-  C_0 = 1 dot 0.64 - 1 dot e^0 dot 5 / 9 = 0.0844. quad checkmark
-$
-
 === Hacia atrás en el árbol
 
 #let _C = _valores(1, 1.2, 0.9, 0, 0.5, 2, s => calc.max(s - 1, 0))
@@ -561,23 +481,6 @@ En cada nodo: $theta^((1)) = (C^"sube" - C^"baja") \/ ((u - d) S_t)$ acciones y 
 
 Autofinanciada: si sube, la cartera inicial vale $0.578 dot 1.2 - 0.493 = 0.2$, justo lo que cuesta la nueva, $1 dot 1.2 - 1 = 0.2$.
 
-=== Ejercicio: la _put_
-
-#ejercicio[
-  Con los mismos datos, valorar la _put_ europea con $K = 1$ y comprobar la paridad #box[_put-call_]
-  $
-    C_0 - P_0 = S_0 - K e^(-r T).
-  $
-]
-
-#pause
-
-*Solución.* Los pagos son $(1 - S_T)_+ in {0, thin 0, thin 0.19}$, luego
-$
-  P_0 = 4 / 9 dot 0.19 = 0.76 / 9 approx 0.0844.
-$
-Como $S_0 = K$ y $r = 0$, la paridad dice $C_0 = P_0$. $quad checkmark$
-
 === Resumen
 
 #destacado[
@@ -596,6 +499,12 @@ Tres formas de calcular el mismo número:
   ¿Cómo elegir $u$ y $d$ para que \ el árbol se parezca al mercado? #v(0.6em)
   #text(size: 0.6em, fill: acento-claro)[Próxima clase: los modelos de Cox–Ross–Rubinstein y Jarrow–Rudd.]
 ]
+
+=== Ejercicios para casa
+
+#para-casa(
+  ("6.6", [Valorar una _call_ europea con $S_0 = K = 1$, $u = 1.2$, $d = 0.9$, $r = 0$, $T = 1$, $N = 2$, y programar la valoración.]),
+)
 
 // ===========================================================================
 == Calibrar $u$ y $d$: CRR y Jarrow–Rudd
@@ -793,14 +702,13 @@ end
 
 #v(0.3em)
 
-+ Compara `B(a, N, p)` (con `Distributions.jl`) con la suma explícita `B2`. \
-  *Ejercicio:* explicar las discrepancias que aparecen.
++ Compara `B(a, N, p)` (con `Distributions.jl`) con la suma explícita `B2`: aparecen discrepancias.
 + `B2(25, 100, 0.1)` falla: $binom(100, 25) approx 2.4 dot 10^23$ no cabe en un entero de 64 bits ($approx 9.2 dot 10^18$).
 + Dibuja $C_0$ como función de $K$.
 
 #pause
 
-#nota[Pista para el ejercicio: cuando $op("B")(a; N, p)$ es muy pequeño, $1 - F(a - 1)$ resta dos números casi iguales y pierde precisión relativa.]
+#nota[Las discrepancias: cuando $op("B")(a; N, p)$ es muy pequeño, $1 - F(a - 1)$ resta dos números casi iguales y pierde precisión relativa.]
 
 === Precio en función de $K$
 
@@ -829,15 +737,6 @@ end
     - Lineal a trozos: cambia de pendiente en los nodos finales $u^j d^(N - j) S_0$.
   ],
 )
-
-=== Ejercicio de programación
-
-#ejercicio[
-  + Escribir un programa que valore opciones europeas de manera automática, para cualquier pago $phi.alt(S_T)$.
-  + Valorar una _put_ con los modelos CRR y Jarrow–Rudd para $N = 1, dots, 100$ y dibujar ambas sucesiones.
-  + Comprobar numéricamente la paridad #box[_put-call_].
-  + Dibujar el árbol de la _call_ del ejemplo con $N = 4$, indicando en cada nodo el precio y la cartera de cobertura.
-]
 
 #focus-slide[
   ¿Y si el poseedor puede ejercer \ la opción *antes* de $T$? #v(0.6em)

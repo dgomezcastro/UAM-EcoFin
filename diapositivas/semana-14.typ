@@ -192,24 +192,7 @@ Bajo la medida de riesgo neutro $q = (e^(r Delta t) - d) \/ (u - d)$, que *depen
 $
   q = 1 / 2 + (r - sigma^2 \/ 2) / (2 sigma) sqrt(Delta t) + O(Delta t).
 $
-Es el caso $p^((Delta t)) -> 1\/2$ de la diapositiva anterior.
-
-=== Ejercicio: el árbol CRR bajo $QQ$
-
-#ejercicio[
-  Sea $u = e^(sigma sqrt(Delta t))$, $d = 1\/u$.
-  + Desarrollar por Taylor el numerador y el denominador de $q$ para obtener la expresión anterior.
-  + Deducir que, bajo $QQ$, el límite del árbol es $S_t = S_0 exp((r - sigma^2 \/ 2) t + sigma W_t)$.
-]
-
-#pause
-
-*Solución.*
-$
-  e^(r Delta t) - e^(-sigma sqrt(Delta t)) = sigma sqrt(Delta t) + (r - sigma^2 / 2) Delta t + O((Delta t)^(3\/2)), quad
-  u - d = 2 sigma sqrt(Delta t) + O((Delta t)^(3\/2)).
-$
-Luego $(2 q - 1) \/ sqrt(Delta t) -> theta = (r - sigma^2 \/ 2) \/ sigma$ y $kappa = 0 + sigma theta = r - sigma^2 \/ 2$.
+Es el caso $p^((Delta t)) -> 1\/2$ de la diapositiva anterior, con $theta = (r - sigma^2 \/ 2) \/ sigma$ y $kappa = r - sigma^2 \/ 2$.
 
 === El modelo de Jarrow–Rudd
 
@@ -295,9 +278,6 @@ plot!(x -> exp(-((x - μ̂) / σ̂)^2 / 2) / (sqrt(2π) * σ̂))
 ```]
 
 #notebook("log-normality.jl")[Comprobando la log-normalidad en datos de mercado (semana 1)]
-
-#v(0.3em)
-*Para casa:* repetir con el Euro Stoxx 50 (`^STOXX50E`) y con $Delta t$ = 1 día y 1 mes.
 
 === Resumen
 
@@ -391,21 +371,21 @@ Por la paridad _put_-_call_, $P_0 = C_0 - S_0 + K e^(-r T) approx 10.45 - 100 + 
 
     Una integral gaussiana.
 
-    #text(fill: gris)[Hoy, completa.]
+    #text(fill: gris)[Ejercicio 7.7.]
   ],
   _caja(color: acento)[Vía 2: límite del árbol][
     $op("B")(a; N, rho) -> op("N")(d_1)$, $op("B")(a; N, q) -> op("N")(d_2)$.
 
     Teorema central del límite.
 
-    #text(fill: gris)[Hoy, las cuentas.]
+    #text(fill: gris)[Ejercicio 7.8.]
   ],
   _caja(color: verde)[Vía 3: una EDP][
     Cartera autofinanciada + Itô $=>$ EDP de Black–Scholes.
 
     Ecuación del calor.
 
-    #text(fill: gris)[Hoy, esbozo.]
+    #text(fill: gris)[Ejercicio 7.9, para casa.]
   ],
 )
 
@@ -413,108 +393,13 @@ Por la paridad _put_-_call_, $P_0 = C_0 - S_0 + K e^(-r T) approx 10.45 - 100 + 
 
 #destacado[Tres razonamientos distintos, *el mismo* precio: señal de que el modelo es coherente.]
 
-=== Vía 1: planteamiento
+=== Vía 1: riesgo neutro
 
-Bajo $QQ$: $S_T = S_0 e^(X_T)$ con
-$
-  X_T = (r - sigma^2 / 2) T + sigma W_T^QQ ~ Normal(mu_T, sigma_T^2), quad mu_T = (r - sigma^2 / 2) T, quad sigma_T = sigma sqrt(T).
-$
-
-#pause
-
-Con $phi(x; mu, s) = 1 / sqrt(2 pi s^2) e^(-(x - mu)^2 \/ (2 s^2))$ la densidad normal:
-$
-  C_0 = e^(-r T) integral_(-oo)^oo (S_0 e^x - K)_+ phi(x; mu_T, sigma_T) dif x.
-$
-
-#pause
-
-Si $y = log(K \/ S_0)$, el integrando se anula para $x <= y$:
-$
-  C_0 = underbrace(e^(-r T) S_0 integral_y^oo e^x phi(x; mu_T, sigma_T) dif x, I_1)
-  - underbrace(e^(-r T) K integral_y^oo phi(x; mu_T, sigma_T) dif x, I_2).
-$
-
-=== Vía 1: el término en $K$
-
-$
-  integral_y^oo phi(x; mu_T, sigma_T) dif x = QQ(X_T > y) = 1 - op("N")((y - mu_T) / sigma_T) = op("N")((mu_T - y) / sigma_T).
-$
-
-#pause
-
-Y
-$
-  (mu_T - y) / sigma_T = (log(S_0 \/ K) + (r - sigma^2 \/ 2) T) / (sigma sqrt(T)) = d_2.
-$
-
-#pause
-
-#destacado[$ I_2 = K e^(-r T) op("N")(d_2), quad quad op("N")(d_2) = QQ(S_T > K). $]
-
-$op("N")(d_2)$ es la probabilidad (de riesgo neutro) de que la _call_ se ejerza.
-
-=== Vía 1: el término en $S_0$
-
-Completamos el cuadrado en el exponente:
-$
-  x - (x - mu)^2 / (2 s^2) = mu + s^2 / 2 - (x - mu - s^2)^2 / (2 s^2)
-  quad ==> quad
-  e^x phi(x; mu, s) = e^(mu + s^2 \/ 2) phi(x; mu + s^2, s).
-$
-
-#pause
-
-Como $mu_T + sigma_T^2 \/ 2 = r T$ y $mu_T + sigma_T^2 = (r + sigma^2 \/ 2) T$:
-$
-  I_1 = e^(-r T) S_0 e^(r T) integral_y^oo phi(x; mu_T + sigma_T^2, sigma_T) dif x
-  = S_0 op("N")((mu_T + sigma_T^2 - y) / sigma_T) = S_0 op("N")(d_1).
-$
-
-#pause
-
-#destacado[$ C_0 = I_1 - I_2 = S_0 op("N")(d_1) - K e^(-r T) op("N")(d_2). $]
+#ejercicio-apuntes("7.7", tam: 0.85em)
 
 === Vía 2: límite del árbol (Hsia, 1983)
 
-#ejercicio[
-  + Si $J ~ "Bin"(N, p)$, $mu_J = N p$, $sigma_J = sqrt(N p (1 - p))$, observar que
-    $
-      op("B")(a; N, p) = PP(J >= a) = PP((J - mu_J) / sigma_J >= (a - mu_J) / sigma_J).
-    $
-  + Con $u = e^(sigma sqrt(Delta t))$, $d = e^(-sigma sqrt(Delta t))$, usar el TCL para deducir que $op("B")(a; N, rho) -> op("N")(d_1)$ y $op("B")(a; N, q) -> op("N")(d_2)$.
-]
-
-#pause
-
-*Idea.* Por el TCL, $op("B")(a; N, p) approx 1 - op("N")((a - mu_J) \/ sigma_J) = op("N")((N p - a) \/ sigma_J)$.
-
-Basta ver que $(N q - a) \/ sqrt(N q (1 - q)) -> d_2$ (y lo mismo con $rho$ y $d_1$).
-
-=== Vía 2: las cuentas
-
-Con $Delta t = T \/ N$ y $log u = -log d = sigma sqrt(Delta t)$:
-$
-  a = (log(K \/ S_0) + N sigma sqrt(Delta t)) / (2 sigma sqrt(Delta t)) + O(1), quad
-  q = 1 / 2 + (r - sigma^2 \/ 2) / (2 sigma) sqrt(Delta t) + O(Delta t).
-$
-
-#pause
-
-$
-  N q - a = (log(S_0 \/ K) + (r - sigma^2 \/ 2) T) / (2 sigma sqrt(Delta t)) + O(1), quad
-  sqrt(N q (1 - q)) approx sqrt(N) / 2 = sqrt(T) / (2 sqrt(Delta t)).
-$
-
-#pause
-
-$
-  (N q - a) / sqrt(N q (1 - q)) -> (log(S_0 \/ K) + (r - sigma^2 \/ 2) T) / (sigma sqrt(T)) = d_2.
-$
-
-Con $rho = e^(-r Delta t) u q = 1\/2 + (r + sigma^2\/2) sqrt(Delta t) \/ (2 sigma) + O(Delta t)$ sale $d_1$.
-
-#nota[Rigurosamente: TCL para sucesiones con $p$ dependiente de $N$ (Lindeberg o Berry–Esseen).]
+#ejercicio-apuntes("7.8")
 
 === Convergencia numérica
 
@@ -568,45 +453,6 @@ y $C_0 = u(0, S_0)$.
 
 #destacado[Idea: con un cambio de variables se convierte en la *ecuación del calor*.]
 
-=== Vía 3: cambio de variables
-
-*Paso 1.* $x = log s$, $tau = T - t$, $U(tau, x) = u(T - tau, e^x)$. Como $s u_s = U_x$ y $s^2 u_(s s) = U_(x x) - U_x$:
-$
-  U_tau = sigma^2 / 2 U_(x x) + (r - sigma^2 / 2) U_x - r U, quad U(0, x) = (e^x - K)_+.
-$
-
-#pause
-
-*Paso 2.* Quitamos el descuento y el transporte: $U(tau, x) = e^(-r tau) V(tau, x + (r - sigma^2 \/ 2) tau)$. Entonces
-$
-  V_tau = sigma^2 / 2 V_(y y), quad V(0, y) = (e^y - K)_+.
-$
-
-#pause
-
-*Paso 3.* Solución fundamental de la ecuación del calor:
-$
-  V(tau, y) = integral_(-oo)^oo (e^z - K)_+ phi(z; y, sigma sqrt(tau)) dif z.
-$
-
-=== Vía 3: de vuelta a la vía 1
-
-Deshaciendo los cambios, con $tau = T$:
-$
-  C_0 = u(0, S_0) = e^(-r T) V(T, log S_0 + mu_T)
-  = e^(-r T) integral_(-oo)^oo (e^z - K)_+ phi(z; log S_0 + mu_T, sigma_T) dif z.
-$
-
-#pause
-
-Con $z = log S_0 + x$:
-$
-  C_0 = e^(-r T) integral_(-oo)^oo (S_0 e^x - K)_+ phi(x; mu_T, sigma_T) dif x,
-$
-*exactamente* la integral de la vía 1.
-
-#observacion[La solución fundamental del calor es la densidad de $sigma W_tau$: la EDP y la esperanza bajo $QQ$ son dos caras de la misma moneda (fórmula de Feynman–Kac).]
-
 === Resumen
 
 #destacado[$ C_0 = S_0 op("N")(d_1) - K e^(-r T) op("N")(d_2), quad d_(1,2) = (log(S_0 \/ K) + (r plus.minus sigma^2 \/ 2) T) / (sigma sqrt(T)). $]
@@ -621,6 +467,12 @@ $
   salvo $sigma$. ¿Cómo la elegimos? #v(0.6em)
   #text(size: 0.6em, fill: acento-claro)[Próxima clase: la volatilidad implícita.]
 ]
+
+=== Ejercicios para casa
+
+#para-casa(
+  ("7.9", [La _call_ mediante la EDP de Black–Scholes y la ecuación del calor.]),
+)
 
 // ===========================================================================
 == Volatilidad implícita
@@ -749,19 +601,6 @@ $
 #pause
 
 #destacado[$sigma_"BS"$ es la volatilidad que hay que poner en Black–Scholes para obtener el precio de mercado.]
-
-=== Ejercicio: cotas de no arbitraje
-
-#ejercicio[
-  Demostrar que si el precio de mercado de la _call_ cumple $C_0 >= S_0$ o $C_0 <= (S_0 - K e^(-r T))_+$, hay arbitraje. Por tanto, la volatilidad implícita existe siempre que no haya arbitraje.
-]
-
-#pause
-
-*Solución.*
-- $C_0 >= S_0$: vender la _call_ y comprar la acción. Hoy $C_0 - S_0 >= 0$; en $T$, #box($S_T - (S_T - K)_+ = min(S_T, K) > 0$).
-- $C_0 <= S_0 - K e^(-r T)$: comprar la _call_, vender en corto la acción y prestar $K e^(-r T)$. Hoy $>= 0$; en $T$, $(S_T - K)_+ - S_T + K = (K - S_T)_+ >= 0$, y $> 0$ si $S_T < K$.
-- $C_0 <= 0$: comprar la _call_; su pago es $>= 0$, y $> 0$ con probabilidad positiva.
 
 === Cálculo numérico
 
@@ -907,7 +746,7 @@ Para cada _strike_ y vencimiento obtenemos, entre otras, las columnas `strike`, 
 === Resumen
 
 - $"Call"_"BS"$ es estrictamente creciente en $sigma$: la vega $S_0 sqrt(T) op("N")'(d_1) > 0$.
-- Recorre $((S_0 - K e^(-r T))_+, S_0)$: el mismo intervalo que imponen las cotas de no arbitraje.
+- Recorre $((S_0 - K e^(-r T))_+, S_0)$: cada precio de ese intervalo tiene una única volatilidad implícita.
 - Volatilidad implícita: invertir la fórmula (bisección, Newton).
 - Datos reales: _bid_/_ask_, sonrisas y superficie de volatilidad.
 - $sigma_"BS"$ no es constante: Black–Scholes es un modelo útil, no exacto.
