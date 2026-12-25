@@ -110,7 +110,7 @@ $
 
 === ¿Quién fija los tipos de interés?
 
-Hay diferentes productos con tipos de interés conocidos.
+Hay diferentes productos con tipos de interés conocidos, además de los tipos oficiales que fijan los bancos centrales.
 
 ==== Bonos estatales <sec-bonos-estatales>
 Los bonos estatales son la forma en la que los Estados reciben dinero prestado.
@@ -136,6 +136,15 @@ Los dos ejemplos más relevantes en nuestro contexto son:
 - LIBOR es el acrónimo del _London Interbank Offered Rate_. Era un tipo de préstamo a corto plazo entre bancos, sin garantías, que llegó a calcularse cada día laborable en 10 monedas y 15 periodos (desde 1 día hasta 1 año). Tras los escándalos de manipulación, dejó de publicarse entre 2021 y 2024, y ha sido sustituido por tipos como el SOFR (dólar) o el SONIA (libra). Seguiremos usando el nombre LIBOR para referirnos genéricamente a un tipo interbancario de referencia.
 
 - El euríbor (del inglés euribor), acrónimo de _Euro Interbank Offered Rate_ es un índice de referencia publicado diariamente que indica el tipo de interés promedio al que un gran número de bancos europeos dicen concederse préstamos a corto plazo entre ellos para prestárselo a terceros —particulares y empresas—.
+
+==== Bancos centrales y tipos oficiales
+
+Ni el rendimiento de los bonos estatales ni los índices interbancarios (euríbor o el antiguo LIBOR) los fijan directamente los bancos centrales: son tipos *de mercado*. Cuando se dice que el Banco Central Europeo (BCE) o la Reserva Federal (Fed) «suben o bajan los tipos», se hace referencia a sus *tipos de interés oficiales*, a los que el propio banco central remunera los depósitos de los bancos comerciales o les presta dinero a muy corto plazo:
+
+- El *BCE* fija tres tipos oficiales: la _facilidad de depósito_ (el interés que paga a los bancos por depositar liquidez a un día, referencia principal en la práctica), las _operaciones principales de financiación_ (préstamos a una semana con garantías) y la _facilidad marginal de crédito_ (préstamos a un día).
+- La *Fed* fija un rango objetivo para el tipo interbancario a un día (_federal funds rate_), que mantiene dentro de esa banda ajustando el interés que paga por las reservas bancarias y sus operaciones de liquidez a un día.
+
+Aunque los bancos centrales no fijan directamente los tipos de mercado, sus tipos oficiales actúan como ancla por ausencia de arbitraje: ningún banco prestará a otro a un día por debajo de lo que obtiene sin riesgo en el banco central ni pedirá prestado por encima de lo que este le cobra. Por eso los índices a un día basados en transacciones reales (€STR en euros, SOFR en dólares, SONIA en libras) se mueven casi pegados al tipo oficial de su banco central. Los interbancarios a plazo (como el euríbor a 12 meses o el antiguo LIBOR) añaden las expectativas sobre las próximas decisiones del banco central y una prima de riesgo bancario; y los bonos estatales a largo plazo reflejan las expectativas de tipos e inflación a ese horizonte junto con el riesgo de crédito del Estado emisor.
 
 #figure(
   image("../figures/euribor-vs-bono.pdf"),

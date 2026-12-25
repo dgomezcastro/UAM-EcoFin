@@ -249,10 +249,11 @@ $
 
 === ¿Quién fija los tipos de interés?
 
-Hay productos con tipos de interés *conocidos* que sirven de referencia:
+Conviene distinguir tres referencias:
 
-- *Bonos estatales*: así piden prestado los Estados, a medio y largo plazo.
-- *Préstamos interbancarios*: los bancos se prestan entre sí a corto plazo.
+- *Bonos estatales*: tipos de mercado a medio y largo plazo.
+- *Préstamos interbancarios*: tipos de mercado a corto plazo entre bancos (euríbor, antiguo LIBOR).
+- *Bancos centrales (BCE, Fed)*: fijan los *tipos oficiales* a muy corto plazo.
 
 #pause
 
@@ -310,6 +311,19 @@ Tipos a *corto plazo* con los que los bancos se prestan dinero entre sí:
 
 #nota[El LIBOR dejó de publicarse entre 2021 y 2024; se ha sustituido por tipos como SOFR (EE. UU.) o SONIA (Reino Unido).]
 
+=== Bancos centrales y tipos oficiales
+
+Ni el euríbor ni los bonos estatales los fija el banco central: son tipos *de mercado*. «Subir o bajar tipos» se refiere a los *tipos oficiales*:
+
+- *BCE*: _facilidad de depósito_ (paga por depósitos bancarios a 1 día, referencia principal), financiación a 1 semana y crédito a 1 día.
+- *Fed*: rango objetivo para el tipo interbancario a 1 día (_federal funds rate_).
+
+#pause
+
+#destacado[
+  Anclan el corto plazo: los índices a 1 día (€STR, SOFR, SONIA) van pegados a ellos; el euríbor (y antes el LIBOR) añade expectativas y riesgo bancario; los bonos largos, expectativas y riesgo del Estado.
+]
+
 === Euríbor a 12 meses y bono español a 10 años
 
 #align(center, image("../apuntes/figures/euribor-vs-bono.pdf", width: 88%))
@@ -321,7 +335,7 @@ Tipos a *corto plazo* con los que los bancos se prestan dinero entre sí:
 
 - Componiendo infinitas veces: $C_t = C_0 e^(r t)$, interés *continuo*.
 - Conversión: $e^(r_c) = (1 + r_n \/ n)^n$; en particular $1 + r_"anual" = e^r$.
-- Los tipos de referencia los marcan los *bonos estatales* (rendimiento en el mercado secundario) y los *préstamos interbancarios* (euríbor).
+- Los tipos de mercado (*bonos estatales* y *préstamos interbancarios*) se anclan a corto plazo en los *tipos oficiales* de los bancos centrales (BCE, Fed).
 
 #focus-slide[
   Si pedimos $200 thin 000$ € a 25 años, \
